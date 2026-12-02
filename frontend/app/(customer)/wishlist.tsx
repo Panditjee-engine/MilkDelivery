@@ -1,5 +1,5 @@
 // app/(customer)/wishlist.tsx
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -16,6 +16,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useFocusEffect } from "@react-navigation/native";
 import { api, WishlistRow } from "../../src/services/api";
+import { gaumali, Service } from "../../src/services/gaumali";
 import { Colors } from "../../src/constants/colors";
 import WishlistToast from "../../src/components/WishlistToast";
 
@@ -28,9 +29,15 @@ const PAGE_SIZE = 20;
 
 const resolveId = (p: any) => p?.id || p?._id || p?.product_id || null;
 
+// One list item is either a normal product or a Gaumali service.
+type Item =
+  | { kind: "product"; key: string; row: WishlistRow }
+  | { kind: "service"; key: string; service: Service };
+
 export default function WishlistScreen() {
   const router = useRouter();
   const [rows, setRows] = useState<WishlistRow[]>([]);
+  const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -55,8 +62,22 @@ export default function WishlistScreen() {
       name: name ?? "",
     }));
 
-  // first page (screen focus + pull-to-refresh)
-  const load = useCallback(async () => {
+  // Favorited Gaumali services (all at once, they are few)
+  const loadServices = useCallback(async () => {
+    try {
+      const [ids, catalog] = await Promise.all([
+        api.getServiceWishlistIds(),
+        gaumali.services(),
+      ]);
+      const idSet = new Set(Array.isArray(ids) ? ids : []);
+      setServices(catalog.filter((s) => s.is_active && idSet.has(s.id)));
+    } catch {
+      // keep whatever is on screen; products still work
+    }
+  }, []);
+
+  // first page of products (screen focus + pull-to-refresh)
+  const loadProducts = useCallback(async () => {
     try {
       const page = await api.getWishlist({ limit: PAGE_SIZE });
       setRows((page.items || []).filter((r) => r.product));
@@ -64,13 +85,16 @@ export default function WishlistScreen() {
       setHasMore(page.has_more);
     } catch {
       // keep whatever is on screen
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
     }
   }, []);
 
-  // next pages (when user scrolls near the bottom)
+  const load = useCallback(async () => {
+    await Promise.all([loadProducts(), loadServices()]);
+    setLoading(false);
+    setRefreshing(false);
+  }, [loadProducts, loadServices]);
+
+  // next pages of products (when user scrolls near the bottom)
   const loadMore = useCallback(async () => {
     if (!hasMore || !cursor || loadingMoreRef.current || loading || refreshing)
       return;
@@ -101,7 +125,28 @@ export default function WishlistScreen() {
     }, [load]),
   );
 
-  const remove = async (productId: string, name?: string) => {
+  // Gaumali services first, then products
+  const data = useMemo<Item[]>(
+    () => [
+      ...services.map(
+        (service): Item => ({
+          kind: "service",
+          key: `s:${service.id}`,
+          service,
+        }),
+      ),
+      ...rows.map(
+        (row): Item => ({
+          kind: "product",
+          key: `p:${row.product_id}`,
+          row,
+        }),
+      ),
+    ],
+    [services, rows],
+  );
+
+  const removeProduct = async (productId: string, name?: string) => {
     if (busyId) return;
     setBusyId(productId);
     const previous = rows;
@@ -122,6 +167,28 @@ export default function WishlistScreen() {
     }
   };
 
+  const removeService = async (serviceId: string, name?: string) => {
+    if (busyId) return;
+    setBusyId(serviceId);
+    const previous = services;
+    setServices((list) => list.filter((x) => x.id !== serviceId));
+    showToast("Removed from favourites", name);
+
+    try {
+      const res = await api.toggleServiceWishlist(serviceId);
+      if (res?.wishlisted) {
+        setServices(previous);
+        showToast("Couldn't remove. Try again", name);
+      }
+    } catch {
+      setServices(previous);
+      showToast("Couldn't remove. Try again", name);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  // normal product -> product details
   const openProduct = (product: any) => {
     router.push({
       pathname: "/(customer)/product-details",
@@ -132,9 +199,17 @@ export default function WishlistScreen() {
     } as any);
   };
 
-  const renderItem = ({ item }: { item: WishlistRow }) => {
-    const p = item.product;
-    const id = String(item.product_id);
+  // Gaumali service -> Gaumali details
+  const openService = (service: Service) => {
+    router.push({
+      pathname: "/(customer)/gaumali-details",
+      params: { id: service.id },
+    } as any);
+  };
+
+  const renderProduct = (item: Extract<Item, { kind: "product" }>) => {
+    const p = item.row.product;
+    const id = String(item.row.product_id);
     const out = !p?.is_available || (p?.stock ?? 0) <= 0;
     const img = p?.image || p?.images?.[0];
     return (
@@ -158,7 +233,7 @@ export default function WishlistScreen() {
             style={s.heartBtn}
             onPress={(e) => {
               e.stopPropagation?.();
-              void remove(id, p?.name);
+              void removeProduct(id, p?.name);
             }}
             activeOpacity={0.8}
             hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
@@ -179,6 +254,55 @@ export default function WishlistScreen() {
     );
   };
 
+  const renderService = (item: Extract<Item, { kind: "service" }>) => {
+    const sv = item.service;
+    const img =
+      sv.images?.find(Boolean) || sv.image || undefined;
+    return (
+      <TouchableOpacity
+        style={s.card}
+        activeOpacity={0.88}
+        onPress={() => openService(sv)}
+      >
+        <View style={s.imgBox}>
+          {img ? (
+            <Image source={{ uri: img }} style={s.img} resizeMode="cover" />
+          ) : (
+            <Ionicons name="leaf-outline" size={28} color="#9BBFA3" />
+          )}
+          <View style={s.svcBadge}>
+            <Text style={s.svcBadgeTxt}>Service</Text>
+          </View>
+          <TouchableOpacity
+            style={s.heartBtn}
+            onPress={(e) => {
+              e.stopPropagation?.();
+              void removeService(sv.id, sv.name);
+            }}
+            activeOpacity={0.8}
+            hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+          >
+            <Ionicons name="heart" size={16} color="#EF4444" />
+          </TouchableOpacity>
+        </View>
+        <View style={s.body}>
+          <Text style={s.name} numberOfLines={2}>
+            {sv.name}
+          </Text>
+          <View style={s.priceRow}>
+            <Text style={s.price}>₹{sv.price}</Text>
+            <Text style={s.unit}>
+              {sv.duration_hours} {sv.duration_hours === 1 ? "hr" : "hrs"}
+            </Text>
+          </View>
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
+  const renderItem = ({ item }: { item: Item }) =>
+    item.kind === "service" ? renderService(item) : renderProduct(item);
+
   return (
     <SafeAreaView style={s.container} edges={["top"]}>
       <View style={s.header}>
@@ -186,9 +310,9 @@ export default function WishlistScreen() {
           <Ionicons name="arrow-back" size={18} color="#111" />
         </TouchableOpacity>
         <Text style={s.title}>Favourites</Text>
-        {rows.length > 0 && (
+        {data.length > 0 && (
           <View style={s.countPill}>
-            <Text style={s.countTxt}>{rows.length}</Text>
+            <Text style={s.countTxt}>{data.length}</Text>
           </View>
         )}
       </View>
@@ -199,8 +323,8 @@ export default function WishlistScreen() {
         </View>
       ) : (
         <FlatList
-          data={rows}
-          keyExtractor={(r) => String(r.product_id)}
+          data={data}
+          keyExtractor={(i) => i.key}
           renderItem={renderItem}
           numColumns={2}
           onEndReached={loadMore}
@@ -239,7 +363,7 @@ export default function WishlistScreen() {
               </View>
               <Text style={s.emptyTitle}>No favourites yet</Text>
               <Text style={s.emptySub}>
-                Tap the heart on any product to save it here.
+                Tap the heart on any product or service to save it here.
               </Text>
               <TouchableOpacity
                 style={s.shopBtn}
@@ -325,6 +449,16 @@ const s = StyleSheet.create({
     paddingVertical: 2,
   },
   oosTxt: { color: "#fff", fontSize: 9, fontWeight: "700" },
+  svcBadge: {
+    position: "absolute",
+    left: 6,
+    top: 6,
+    backgroundColor: "#166534",
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+  },
+  svcBadgeTxt: { color: "#fff", fontSize: 9, fontWeight: "700" },
   heartBtn: {
     position: "absolute",
     right: 6,

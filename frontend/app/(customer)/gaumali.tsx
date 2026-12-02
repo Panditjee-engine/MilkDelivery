@@ -5,7 +5,9 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { AccessibilityInfo, Animated,
+import {
+  AccessibilityInfo,
+  Animated,
   ActivityIndicator,
   Alert,
   BackHandler,
@@ -100,7 +102,13 @@ const historyTime = (value: string) => {
   return `${hour % 12 || 12}:${match[2]} ${hour >= 12 ? "PM" : "AM"}`;
 };
 const label = (value?: string) => (value || "Unknown").replace(/_/g, " ");
-function AppointmentWindow({ service, overlay = false }: { service: Service; overlay?: boolean }) {
+function AppointmentWindow({
+  service,
+  overlay = false,
+}: {
+  service: Service;
+  overlay?: boolean;
+}) {
   const window = service.appointment_window;
   const pulse = useRef(new Animated.Value(1)).current;
   useEffect(() => {
@@ -111,23 +119,79 @@ function AppointmentWindow({ service, overlay = false }: { service: Service; ove
       animation?.stop();
       pulse.setValue(1);
       if (reduce || !overlay || !window?.is_active) return;
-      animation = Animated.loop(Animated.sequence([
-        Animated.timing(pulse, { toValue: 0.82, duration: 1200, useNativeDriver: true, isInteraction: false }),
-        Animated.timing(pulse, { toValue: 1, duration: 1200, useNativeDriver: true, isInteraction: false }),
-      ]));
+      animation = Animated.loop(
+        Animated.sequence([
+          Animated.timing(pulse, {
+            toValue: 0.82,
+            duration: 1200,
+            useNativeDriver: true,
+            isInteraction: false,
+          }),
+          Animated.timing(pulse, {
+            toValue: 1,
+            duration: 1200,
+            useNativeDriver: true,
+            isInteraction: false,
+          }),
+        ]),
+      );
       animation.start();
     };
-    void AccessibilityInfo.isReduceMotionEnabled().then(update).catch(() => {});
-    const listener = AccessibilityInfo.addEventListener('reduceMotionChanged', update);
-    return () => { mounted = false; animation?.stop(); listener.remove(); };
+    void AccessibilityInfo.isReduceMotionEnabled()
+      .then(update)
+      .catch(() => {});
+    const listener = AccessibilityInfo.addEventListener(
+      "reduceMotionChanged",
+      update,
+    );
+    return () => {
+      mounted = false;
+      animation?.stop();
+      listener.remove();
+    };
   }, [overlay, window?.is_active, pulse]);
   if (!window) return null;
-  return <Animated.View pointerEvents="none" style={{ flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: overlay ? (window.is_active ? "#166534" : "#4B5563") : "#FFF1E8", borderRadius: 6, padding: 6, marginVertical: overlay ? 0 : 4, opacity: pulse }}>
-    <Ionicons name="time-outline" size={13} color={overlay ? "#FFFFFF" : Colors.primaryDark} />
-    <Text numberOfLines={1} ellipsizeMode="tail" style={{ minWidth: 0, flexShrink: 1, fontSize: 10, lineHeight: 14, fontWeight: "700", color: overlay ? "#FFFFFF" : Colors.primaryDark }}>
-      {window.is_active ? `Daily ${historyTime(window.start_time)} - ${historyTime(window.end_time)} IST` : "Appointments currently closed"}
-    </Text>
-  </Animated.View>;
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 5,
+        backgroundColor: overlay
+          ? window.is_active
+            ? "#166534"
+            : "#4B5563"
+          : "#FFF1E8",
+        borderRadius: 6,
+        padding: 6,
+        marginVertical: overlay ? 0 : 4,
+        opacity: pulse,
+      }}
+    >
+      <Ionicons
+        name="time-outline"
+        size={13}
+        color={overlay ? "#FFFFFF" : Colors.primaryDark}
+      />
+      <Text
+        numberOfLines={1}
+        ellipsizeMode="tail"
+        style={{
+          minWidth: 0,
+          flexShrink: 1,
+          fontSize: 10,
+          lineHeight: 14,
+          fontWeight: "700",
+          color: overlay ? "#FFFFFF" : Colors.primaryDark,
+        }}
+      >
+        {window.is_active
+          ? `Daily ${historyTime(window.start_time)} - ${historyTime(window.end_time)} IST`
+          : "Appointments currently closed"}
+      </Text>
+    </Animated.View>
+  );
 }
 const message = (e: unknown) =>
   e instanceof Error
@@ -213,8 +277,19 @@ function ServiceImage({
           ))}
         </ScrollView>
       )}
-      <View pointerEvents="none" style={{ position: "absolute", top: 6, left: 6, right: large ? 12 : 48, alignItems: "flex-start" }}><AppointmentWindow service={service} overlay /></View>
-    {slides.length > 1 && (
+      <View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          top: 6,
+          left: 6,
+          right: large ? 60 : 48,
+          alignItems: "flex-start",
+        }}
+      >
+        <AppointmentWindow service={service} overlay />
+      </View>
+      {slides.length > 1 && (
         <View
           pointerEvents="none"
           style={{
@@ -259,9 +334,6 @@ export default function GaumaliScreen({
   const [step, setStep] = useState<"details" | "slot" | "payment">(
     startBooking ? "slot" : "details",
   );
-  const [collection, setCollection] = useState<"all" | "favorites" | "cart">(
-    "all",
-  );
   const [historyFilter, setHistoryFilter] = useState("All");
   const [expandedBooking, setExpandedBooking] = useState<string | null>(null);
   useEffect(() => {
@@ -273,25 +345,21 @@ export default function GaumaliScreen({
       : ["cancelled", "canceled", "rejected", "expired"].includes(status)
         ? "Cancelled"
         : "Active";
-  const [saved, setSaved] = useState<{ favorites: string[]; cart: string[] }>({
-    favorites: [],
-    cart: [],
-  });
+
+  // ── Cart: still stored locally ───────────────────────────
+  const [saved, setSaved] = useState<{ cart: string[] }>({ cart: [] });
   const [savedReady, setSavedReady] = useState(false);
   const savedKey = `gaumali-saved:${user?.id}:${user?.admin_id || user?.referral_admin_id || ""}`;
   useEffect(() => {
     let active = true;
     setSavedReady(false);
-    setSaved({ favorites: [], cart: [] });
+    setSaved({ cart: [] });
     AsyncStorage.getItem(savedKey)
       .then((value) => {
         if (!active) return;
         try {
           const parsed = JSON.parse(value || "{}");
-          setSaved({
-            favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
-            cart: Array.isArray(parsed.cart) ? parsed.cart : [],
-          });
+          setSaved({ cart: Array.isArray(parsed.cart) ? parsed.cart : [] });
         } catch {}
         setSavedReady(true);
       })
@@ -302,8 +370,63 @@ export default function GaumaliScreen({
       active = false;
     };
   }, [savedKey, focused]);
-  const toggleSaved = async (kind: "favorites" | "cart", id: string) => {
-    if (kind === "cart" && saved.cart.length >= 10) {
+
+  // ── Favorites: stored on the server (wishlist API) ───────
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const favPending = useRef(new Set<string>());
+
+  // clear when the logged-in user changes
+  useEffect(() => {
+    setFavorites([]);
+    favPending.current.clear();
+  }, [user?.id]);
+
+  // load from server whenever the screen is focused
+  useEffect(() => {
+    let active = true;
+    if (!focused || !user?.id || historyOnly) return;
+    api
+      .getServiceWishlistIds()
+      .then((ids) => {
+        if (active) setFavorites(Array.isArray(ids) ? ids : []);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [focused, user?.id, historyOnly]);
+
+  const toggleFavorite = async (id: string) => {
+    if (favPending.current.has(id)) return; // ignore double taps
+    favPending.current.add(id);
+    const wasFav = favorites.includes(id);
+    // optimistic update
+    setFavorites((cur) =>
+      wasFav ? cur.filter((v) => v !== id) : [...cur.filter((v) => v !== id), id],
+    );
+    try {
+      const res = await api.toggleServiceWishlist(id);
+      // trust the server's final answer
+      setFavorites((cur) => {
+        const without = cur.filter((v) => v !== id);
+        return res.wishlisted ? [...without, id] : without;
+      });
+    } catch (e) {
+      // rollback
+      setFavorites((cur) =>
+        wasFav
+          ? [...cur.filter((v) => v !== id), id]
+          : cur.filter((v) => v !== id),
+      );
+      if ((e as Error)?.message !== "UNAUTHORIZED")
+        Alert.alert("Could not update favorites", "Please try again.");
+    } finally {
+      favPending.current.delete(id);
+    }
+  };
+
+  const addToCart = async (id: string) => {
+    if (saved.cart.length >= 10) {
       Alert.alert(
         "Cart limit",
         "You can book up to 10 services in one checkout.",
@@ -311,15 +434,7 @@ export default function GaumaliScreen({
       return;
     }
     if (!savedReady) return;
-    const next = {
-      ...saved,
-      [kind]:
-        kind === "cart"
-          ? [...saved.cart, id]
-          : saved[kind].includes(id)
-            ? saved[kind].filter((value) => value !== id)
-            : [...saved[kind], id],
-    };
+    const next = { cart: [...saved.cart, id] };
     setSavedReady(false);
     try {
       await AsyncStorage.setItem(savedKey, JSON.stringify(next));
@@ -330,12 +445,13 @@ export default function GaumaliScreen({
       setSavedReady(true);
     }
   };
+
   const [date, setDate] = useState(today);
   const removeCart = async (id: string) => {
     if (!savedReady) return;
     const index = saved.cart.indexOf(id);
     if (index < 0) return;
-    const next = { ...saved, cart: saved.cart.filter((_, i) => i !== index) };
+    const next = { cart: saved.cart.filter((_, i) => i !== index) };
     setSavedReady(false);
     try {
       await AsyncStorage.setItem(savedKey, JSON.stringify(next));
@@ -365,7 +481,7 @@ export default function GaumaliScreen({
           disabled={!savedReady}
           accessibilityLabel="Add appointment to cart"
           style={s.counterButton}
-          onPress={() => void toggleSaved("cart", id)}
+          onPress={() => void addToCart(id)}
         >
           {!count && !compact ? (
             <Text style={s.title}>Add to Cart</Text>
@@ -374,6 +490,31 @@ export default function GaumaliScreen({
           )}
         </TouchableOpacity>
       </View>
+    );
+  };
+  const heartButton = (id: string, large = false) => {
+    const isFav = favorites.includes(id);
+    return (
+      <TouchableOpacity
+        accessibilityRole="button"
+        accessibilityLabel={isFav ? "Remove favorite" : "Add favorite"}
+        accessibilityState={{ selected: isFav }}
+        onPress={() => void toggleFavorite(id)}
+        style={{
+          position: "absolute",
+          top: 6,
+          right: 6,
+          padding: large ? 11 : 9,
+          backgroundColor: "#fffffff0",
+          borderRadius: 24,
+        }}
+      >
+        <Ionicons
+          name={isFav ? "heart" : "heart-outline"}
+          size={large ? 24 : 19}
+          color={isFav ? "#DC3545" : Colors.primaryDark}
+        />
+      </TouchableOpacity>
     );
   };
   const [showDate, setShowDate] = useState(false);
@@ -799,50 +940,49 @@ export default function GaumaliScreen({
               marginRight: 12,
             }}
           >
-            {(["favorites", "cart"] as const).map((kind) => (
-              <TouchableOpacity
-                key={kind}
-                accessibilityRole="button"
-                accessibilityLabel={kind === "favorites" ? "Favorites" : "Cart"}
-                onPress={() =>
-                  kind === "cart"
-                    ? router.push("/(customer)/gaumali-cart" as any)
-                    : setCollection((current) =>
-                        current === kind ? "all" : kind,
-                      )
-                }
-                style={{
-                  padding: 12,
-                  backgroundColor:
-                    collection === kind
-                      ? Colors.surfaceSecondary
-                      : "transparent",
-                  borderRadius: 8,
-                }}
-              >
-                <Ionicons
-                  name={kind === "favorites" ? "heart-outline" : "cart-outline"}
-                  size={23}
-                  color={Colors.primaryDark}
-                />
-                {saved[kind].length > 0 && (
-                  <Text
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      right: 1,
-                      backgroundColor: Colors.primaryDark,
-                      color: "white",
-                      borderRadius: 8,
-                      paddingHorizontal: 4,
-                      fontSize: 10,
-                    }}
-                  >
-                    {saved[kind].length}
-                  </Text>
-                )}
-              </TouchableOpacity>
-            ))}
+            {(["favorites", "cart"] as const).map((kind) => {
+              const count =
+                kind === "favorites" ? favorites.length : saved.cart.length;
+              return (
+                <TouchableOpacity
+                  key={kind}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    kind === "favorites" ? "Wishlist" : "Cart"
+                  }
+                  onPress={() =>
+                    router.push(
+                      (kind === "cart"
+                        ? "/(customer)/gaumali-cart"
+                        : "/(customer)/wishlist") as any,
+                    )
+                  }
+                  style={{ padding: 12, borderRadius: 8 }}
+                >
+                  <Ionicons
+                    name={kind === "favorites" ? "heart-outline" : "cart-outline"}
+                    size={23}
+                    color={Colors.primaryDark}
+                  />
+                  {count > 0 && (
+                    <Text
+                      style={{
+                        position: "absolute",
+                        top: 0,
+                        right: 1,
+                        backgroundColor: Colors.primaryDark,
+                        color: "white",
+                        borderRadius: 8,
+                        paddingHorizontal: 4,
+                        fontSize: 10,
+                      }}
+                    >
+                      {count}
+                    </Text>
+                  )}
+                </TouchableOpacity>
+              );
+            })}
           </View>
         )}
       </View>
@@ -855,6 +995,11 @@ export default function GaumaliScreen({
             onRefresh={() => {
               setRevision((r) => r + 1);
               void load();
+              if (user?.id && !historyOnly)
+                api
+                  .getServiceWishlistIds()
+                  .then((ids) => setFavorites(Array.isArray(ids) ? ids : []))
+                  .catch(() => {});
             }}
             tintColor={Colors.primary}
           />
@@ -875,21 +1020,6 @@ export default function GaumaliScreen({
           <>
             {!detailId && (
               <>
-                {collection !== "all" && (
-                  <View style={s.row}>
-                    <Text style={s.section}>
-                      {collection === "cart" ? "Saved services" : "Favorites"}
-                    </Text>
-                    <TouchableOpacity onPress={() => setCollection("all")}>
-                      <Text style={s.link}>All services</Text>
-                    </TouchableOpacity>
-                  </View>
-                )}
-                {collection !== "all" &&
-                  !services.some(
-                    (row) =>
-                      row.is_active && saved[collection].includes(row.id),
-                  ) && <Text style={s.muted}>No saved services yet.</Text>}
                 {!loading &&
                   !error &&
                   !services.some((row) => row.is_active) && (
@@ -904,12 +1034,7 @@ export default function GaumaliScreen({
                   }}
                 >
                   {services
-                    .filter(
-                      (row) =>
-                        row.is_active &&
-                        (collection === "all" ||
-                          saved[collection].includes(row.id)),
-                    )
+                    .filter((row) => row.is_active)
                     .map((row) => (
                       <View
                         key={row.id}
@@ -923,37 +1048,7 @@ export default function GaumaliScreen({
                         }}
                       >
                         <ServiceImage service={row} />
-                        <TouchableOpacity
-                          disabled={!savedReady}
-                          accessibilityLabel={
-                            saved.favorites.includes(row.id)
-                              ? "Remove favorite"
-                              : "Add favorite"
-                          }
-                          onPress={() => void toggleSaved("favorites", row.id)}
-                          style={{
-                            position: "absolute",
-                            top: 6,
-                            right: 6,
-                            padding: 9,
-                            backgroundColor: "#fffffff0",
-                            borderRadius: 20,
-                          }}
-                        >
-                          <Ionicons
-                            name={
-                              saved.favorites.includes(row.id)
-                                ? "heart"
-                                : "heart-outline"
-                            }
-                            size={19}
-                            color={
-                              saved.favorites.includes(row.id)
-                                ? "#DC3545"
-                                : Colors.primaryDark
-                            }
-                          />
-                        </TouchableOpacity>
+                        {heartButton(row.id)}
                         <TouchableOpacity
                           accessibilityRole="button"
                           style={{ padding: 8, gap: 3 }}
@@ -1007,7 +1102,10 @@ export default function GaumaliScreen({
             )}
             {!!detailId && !!service && step === "details" && (
               <>
-                <ServiceImage service={service} large />
+                <View>
+                  <ServiceImage service={service} large />
+                  {heartButton(service.id, true)}
+                </View>
                 <Text style={[s.heading, { padding: 0 }]}>{service.name}</Text>
                 <Text style={s.price}>
                   {money(service.price)}{" "}
