@@ -58,21 +58,11 @@ const getLocalDateKey = (date = new Date()) => {
 
 const PAID_STATUSES = [
   "paid",
-  "success",
-  "successful",
-  "completed",
-  "captured",
-  "approved",
 ];
 
 const isPaidOrder = (order: any) => {
   const status = String(order.payment_status || "").toLowerCase();
-  const method = String(order.payment_method || "").toLowerCase();
-  if (PAID_STATUSES.includes(status)) return true;
-  return (
-    ["wallet", "online", "razorpay"].includes(method) &&
-    !["pending", "failed", "rejected", "unpaid", "refunded"].includes(status)
-  );
+  return PAID_STATUSES.includes(status.trim());
 };
 
 const orderDateKey = (order: any) => {
@@ -109,27 +99,26 @@ const parseDateKey = (dateKey?: string) => {
   if (!dateKey) return null;
   const [year, month, day] = dateKey.split("-").map(Number);
   if (!year || !month || !day) return null;
-  return new Date(year, month - 1, day);
+  const date = new Date(year, month - 1, day);
+  return getLocalDateKey(date) === dateKey ? date : null;
 };
 
 const cleanStatus = (value: any) => String(value || "").trim().toLowerCase();
 
 const isDeliverableStatus = (value: any) =>
-  !["cancelled", "canceled", "rejected", "refunded", "failed"].includes(
+  !["cancelled", "canceled", "rejected", "refunded", "failed", "skipped", "inactive", "paused"].includes(
     cleanStatus(value),
   );
 
 const getItemQuantity = (item: any) => {
-  const value = Number.parseFloat(
-    String(
+  const raw =
       item?.quantity ??
       item?.total_quantity ??
       item?.qty ??
       item?.count ??
-      "",
-    ),
-  );
-  return Number.isFinite(value) && value > 0 ? value : 1;
+      null;
+  const value = typeof raw === 'number' || typeof raw === 'string' ? Number(raw) : NaN;
+  return Number.isFinite(value) && value > 0 ? value : 0;
 };
 
 const formatQty = (value: number) =>
@@ -230,17 +219,12 @@ const getProductMeta = (item: any, products: any[]) => {
   });
   if (byName) return byName;
 
-  const itemPrice = Number(item?.price || item?.amount || item?.total_amount || 0);
-  if (!itemPrice) return undefined;
-  return products.find((product: any) => Number(product.price || 0) === itemPrice);
+  return undefined;
 };
 
 const getItemName = (item: any, products: any[]) =>
-  item?.product_name ||
-  item?.product?.name ||
-  item?.name ||
-  getProductMeta(item, products)?.name ||
-  "Product";
+  [item?.product_name, item?.product?.name, item?.name, getProductMeta(item, products)?.name]
+    .find(value => typeof value === 'string' && value.trim()) || `Unnamed product${item?.product_id ? ` (${item.product_id})` : ''}`;
 
 const getItemUnit = (item: any, products: any[]) => {
   const meta = getProductMeta(item, products);
@@ -336,7 +320,7 @@ const isMilkItem = (item: any, products: any[]) => {
 
 const shouldSubscriptionDeliverOn = (sub: any, dateKey: string) => {
   const status = cleanStatus(sub?.status);
-  if (["cancelled", "canceled", "inactive", "paused", "rejected"].includes(status)) {
+  if (sub?.is_active === false || ["cancelled", "canceled", "inactive", "paused", "rejected", "expired", "skipped"].includes(status)) {
     return false;
   }
 
@@ -351,7 +335,7 @@ const shouldSubscriptionDeliverOn = (sub: any, dateKey: string) => {
   if (!target || !start) return false;
 
   const daysDiff = Math.floor(
-    (target.getTime() - start.getTime()) / (24 * 60 * 60 * 1000),
+    (Date.UTC(target.getFullYear(), target.getMonth(), target.getDate()) - Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) / 86400000,
   );
   const mondayZeroDay = (target.getDay() + 6) % 7;
   const customDays = Array.isArray(sub?.custom_days) ? sub.custom_days : [];
@@ -476,7 +460,7 @@ const buildTomorrowDeliverySummary = (
     .filter((item) => item.isMilk)
     .reduce((sum, item) => sum + toMilkBaseMl(item), 0);
   const sortedProducts = allProducts.sort((a, b) => b.qty - a.qty);
-  const topProducts = sortedProducts.slice(0, 6);
+  const topProducts = sortedProducts;
   const otherProducts = allProducts.filter((item) => !item.isMilk);
   const otherTypes = otherProducts.length;
   const otherQty = otherProducts.reduce((sum, item) => sum + item.qty, 0);
@@ -624,8 +608,7 @@ const buildTodayDeliveredSummary = (
 
   const topProducts = Array.from(productMap.entries())
     .map(([name, item]) => ({ name, ...item }))
-    .sort((a, b) => b.qty - a.qty)
-    .slice(0, 8);
+    .sort((a, b) => b.qty - a.qty);
 
   return {
     dateKey,
@@ -1325,6 +1308,8 @@ export default function AdminDashboard() {
     return scheduledDate ? scheduledDate === todayKey : orderDateKey(order) === todayKey;
   });
   const totalOrdersToday = todayOrders.length;
+  const todayPaidOrders = todayOrders.filter(isPaidOrder);
+  const todayPaidDeliveredCount = orders.filter(order => cleanStatus(order.status) === 'delivered' && isPaidOrder(order) && orderDateKey(order) === todayKey).length;
   const recurringSubscriptions = subscriptions.filter((sub: any) => {
     const pattern = String(sub.pattern || "").toLowerCase();
     return pattern !== "buy_once" && pattern !== "";
@@ -1415,7 +1400,9 @@ export default function AdminDashboard() {
         item.name ||
         products.find((p: any) => p.id === item.product_id)?.name ||
         "Product";
-      const value = Number(item.amount || 0) || Number(item.price || 0) * Number(item.quantity || 1);
+      const rawAmount = item.amount ?? (Number(item.price || 0) * getItemQuantity(item));
+      const parsedAmount = Number(rawAmount);
+      const value = Number.isFinite(parsedAmount) && parsedAmount >= 0 ? parsedAmount : 0;
       productRevenueMap.set(label, (productRevenueMap.get(label) || 0) + value);
     });
   });
@@ -1427,17 +1414,17 @@ export default function AdminDashboard() {
     { label: "Products", value: activeProducts, color: C.dark },
     { label: "Inactive", value: inactiveProducts, color: C.textLight },
     { label: "Pending", value: pending, color: C.secondary },
-    { label: "Paid", value: paidOrders.length, color: C.primary },
+    { label: "Paid today", value: todayPaidOrders.length, color: C.primary },
   ];
   const funnelData = [
     { label: "Orders", value: totalOrdersToday },
-    { label: "Paid", value: paidOrders.length },
+    { label: "Paid", value: todayPaidOrders.length },
     { label: "Delivered", value: deliveredToday },
     { label: "Pending", value: pending },
   ];
   const radarMetrics = [
     { label: "Delivery", value: deliveryRate },
-    { label: "Payment", value: pct(paidOrders.length, totalOrdersToday) },
+    { label: "Payment", value: pct(todayPaidOrders.length, totalOrdersToday) },
     { label: "Catalog", value: pct(activeProducts, products.length) },
     { label: "Customers", value: Math.min(customers.length * 8, 100) },
     { label: "Wallet", value: pendingRechargeRequests.length ? 65 : 95 },
@@ -1530,7 +1517,7 @@ export default function AdminDashboard() {
             <View style={styles.revenueBadge}>
               <Ionicons name="checkmark-circle-outline" size={11} color={C.deep} />
               <Text style={styles.revenueBadgeText}>
-                {paidOrders.length} paid
+                {todayPaidDeliveredCount} paid today
               </Text>
             </View>
           </View>
@@ -1670,10 +1657,10 @@ export default function AdminDashboard() {
               </View>
             </View>
             <View style={styles.deliveredTotalPill}>
-              <Text style={styles.deliveredTotalValue}>{feedbackSummaries.length}</Text>
+              <Text style={styles.deliveredTotalValue}>{todayDeliveredSummary.productCount}</Text>
               <Text style={styles.deliveredTotalLabel}>Products</Text>
             </View>
-            <Ionicons name={feedbackExpanded ? "chevron-up" : "chevron-down"} size={17} color={C.dark} />
+            <Ionicons name={deliveredProductsExpanded ? "chevron-up" : "chevron-down"} size={17} color={C.dark} />
           </TouchableOpacity>
 
           {deliveredProductsExpanded ? (
@@ -1974,7 +1961,7 @@ export default function AdminDashboard() {
           />
           <KpiCard
             label="Payment Rate"
-            value={`${pct(paidOrders.length, totalOrdersToday)}%`}
+            value={`${pct(todayPaidOrders.length, totalOrdersToday)}%`}
             icon="card-outline"
             color={C.accent}
             sub={`${paidPendingOrders.length} paid pending`}
@@ -2023,7 +2010,7 @@ export default function AdminDashboard() {
 
         <View style={styles.chartGrid}>
           <View style={styles.chartHalf}>
-            <SectionTitle title="Status" subtitle={`${paidOrders.length} paid orders`} />
+            <SectionTitle title="Status" subtitle={`${todayPaidOrders.length} paid orders today`} />
             <FunnelChart values={funnelData} />
           </View>
           <View style={styles.chartHalf}>

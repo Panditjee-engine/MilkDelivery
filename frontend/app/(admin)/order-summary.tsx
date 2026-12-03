@@ -16,6 +16,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { api } from "../../src/services/api";
+import { customerIdentity, customerFilterOptions } from "../../src/utils/adminOrderPolicy";
 
 type Product = {
   id?: string;
@@ -92,7 +93,7 @@ const dateFromKey = (dateKey?: string) => {
   return new Date(year, month - 1, day);
 };
 
-const STATUS_FILTERS = ["ALL", "PENDING", "DELIVERED", "CANCEL"] as const;
+const STATUS_FILTERS = ["ALL", "PENDING", "UNASSIGNED", "ASSIGNED", "OUT_FOR_DELIVERY", "DELIVERED", "PAUSED", "SKIPPED", "CANCEL"] as const;
 const DATE_FILTERS = ["ALL", "TODAY", "TOMORROW", "CUSTOM"] as const;
 
 const normalizeStatus = (status?: string) => {
@@ -125,7 +126,7 @@ const orderStatusMeta = (status?: string) => {
     };
   }
   return {
-    label: value ? value.replace(/_/g, " ") : "Pending",
+    label: value ? value.replace(/_/g, " ") : "Unknown status",
     icon: "time-outline" as const,
     color: "#D97706",
     bg: "#FEF3C7",
@@ -145,8 +146,8 @@ const itemProductId = (item: OrderItem) =>
   "";
 const qty = (item: OrderItem) => {
   const raw = item.quantity;
-  const value = Number.parseFloat(String(raw ?? ""));
-  return Number.isFinite(value) && value > 0 ? value : 1;
+  const value = typeof raw === "number" || typeof raw === "string" ? Number(raw) : 0;
+  return Number.isFinite(value) && value > 0 ? value : 0;
 };
 const formatQuantity = (value: number) =>
   Number.isInteger(value)
@@ -208,20 +209,7 @@ const matchesProduct = (
   productMeta?: Product,
 ) => {
   if (product === "All") return true;
-  const metaId = productId(productMeta);
-  const itemId = itemProductId(item);
-  if (metaId && itemId && metaId === itemId) return true;
-  const itemValue = normalizeName(itemName(item));
-  const productValue = normalizeName(product);
-  const metaValue = normalizeName(productMeta?.name || product);
-  return (
-    itemValue === productValue ||
-    itemValue === metaValue ||
-    itemValue.includes(productValue) ||
-    productValue.includes(itemValue) ||
-    itemValue.includes(metaValue) ||
-    metaValue.includes(itemValue)
-  );
+  return itemProductId(item) === product;
 };
 
 const addressText = (order: Order) => {
@@ -330,46 +318,27 @@ export default function AdminOrderSummaryScreen() {
 
   const productTabs = useMemo(
     () => [
-      { id: "all", name: "All" },
-      ...products.map((p) => ({ id: p.id || p._id || p.name, name: p.name })),
+      { id: "All", name: "All" },
+      ...products.filter(p => productId(p)).map((p) => ({ id: productId(p), name: p.name })),
     ],
     [products],
   );
 
   const customerOptions = useMemo(() => {
-    const names = orders
-      .map(
-        (order) =>
-          order.customer_name || order.customer_phone || "Unknown Customer",
-      )
-      .filter(Boolean);
-    return ["ALL", ...Array.from(new Set(names))];
+    return customerFilterOptions(orders);
   }, [orders]);
 
-  const selectedProductMeta = products.find((p) => {
-    const productValue = normalizeName(p.name);
-    const selectedValue = normalizeName(selectedProduct);
-    return (
-      productValue === selectedValue ||
-      productValue.includes(selectedValue) ||
-      selectedValue.includes(productValue)
-    );
-  });
+  const selectedProductMeta = products.find((p) => productId(p) === selectedProduct);
 
   const filteredOrders = useMemo(() => {
     return orders.filter((order) => {
       const status = normalizeStatus(order.status);
       const statusMatch =
         statusFilter === "ALL" ||
-        (statusFilter === "DELIVERED"
-          ? status === "delivered"
-          : statusFilter === "CANCEL"
-          ? status === "cancel"
-          : status !== "delivered" && status !== "cancel");
+        status === statusFilter.toLowerCase();
       const customerMatch =
         selectedCustomer === "ALL" ||
-        order.customer_name === selectedCustomer ||
-        order.customer_phone === selectedCustomer;
+        customerIdentity(order) === selectedCustomer;
       const dateMatch =
         dateFilter === "ALL" ||
         (dateFilter === "CUSTOM"
@@ -464,8 +433,7 @@ export default function AdminOrderSummaryScreen() {
   const unit =
     selectedProduct === "All"
       ? "items"
-      : selectedProductMeta?.unit ||
-        (selectedProduct.toLowerCase().includes("milk") ? "L" : "qty");
+      : selectedProductMeta?.unit || "units (unspecified)";
 
   const renderOrder = ({ item }: { item: Order }) => {
     const visibleItems =
@@ -533,7 +501,7 @@ export default function AdminOrderSummaryScreen() {
             </Text>
             <View style={s.productSummaryMeta}>
               <Text style={s.productSummaryQty}>
-                {formatQuantity(totalQty || visibleItems.length)} qty
+                {formatQuantity(totalQty)} qty
               </Text>
               <Ionicons
                 name={expanded ? "chevron-up" : "chevron-down"}
@@ -648,7 +616,7 @@ export default function AdminOrderSummaryScreen() {
               <Text style={s.customerDropdownText} numberOfLines={1}>
                 {selectedCustomer === "ALL"
                   ? "All Customers"
-                  : selectedCustomer}
+                  : customerOptions.find(option => option.id === selectedCustomer)?.label || "Customer"}
               </Text>
               <Ionicons
                 name={customerDropdownOpen ? "chevron-up" : "chevron-down"}
@@ -663,16 +631,16 @@ export default function AdminOrderSummaryScreen() {
                   showsVerticalScrollIndicator={false}
                 >
                   {customerOptions.map((customer) => {
-                    const active = selectedCustomer === customer;
+                    const active = selectedCustomer === customer.id;
                     return (
                       <TouchableOpacity
-                        key={customer}
+                        key={customer.id}
                         style={[
                           s.customerOption,
                           active && s.customerOptionActive,
                         ]}
                         onPress={() => {
-                          setSelectedCustomer(customer);
+                          setSelectedCustomer(customer.id);
                           setCustomerDropdownOpen(false);
                         }}
                       >
@@ -683,7 +651,7 @@ export default function AdminOrderSummaryScreen() {
                           ]}
                           numberOfLines={1}
                         >
-                          {customer === "ALL" ? "All Customers" : customer}
+                          {customer.label}
                         </Text>
                         {active ? (
                           <Ionicons name="checkmark" size={16} color={C.dark} />
@@ -815,7 +783,7 @@ export default function AdminOrderSummaryScreen() {
           <Text style={s.totalLabel}>
             {selectedProduct === "All"
               ? "Total ordered quantity"
-              : `Total ${selectedProduct}`}
+              : `Total ${selectedProductMeta?.name || "Product"}`}
           </Text>
           <Text style={s.totalValue}>
             {selectedProduct === "All"
@@ -836,12 +804,12 @@ export default function AdminOrderSummaryScreen() {
         contentContainerStyle={s.chipRow}
       >
         {productTabs.map((tab) => {
-          const active = selectedProduct === tab.name;
+          const active = selectedProduct === tab.id;
           return (
             <TouchableOpacity
               key={tab.id}
               style={[s.chip, active && s.chipActive]}
-              onPress={() => setSelectedProduct(tab.name)}
+              onPress={() => setSelectedProduct(tab.id)}
             >
               <Text style={[s.chipText, active && s.chipTextActive]}>
                 {tab.name}

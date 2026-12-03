@@ -67,7 +67,7 @@ interface ExtraTaskResponse {
 }
 
 function todayStr() {
-  return new Date().toISOString().split("T")[0];
+  return localTaskDate();
 }
 
 function formatDateLabel(value?: string) {
@@ -144,7 +144,7 @@ export default function AdminExtraTasksScreen() {
   const [bonusOpen, setBonusOpen] = useState(false);
   const [workerPickerOpen, setWorkerPickerOpen] = useState(false);
   const [selectedWorkerId, setSelectedWorkerId] = useState("");
-  const [pointsValue, setPointsValue] = useState("10");
+  const [pointsValue, setPointsValue] = useState("");
   const [bonusNote, setBonusNote] = useState("");
   const [bonusMode, setBonusMode] = useState<"bonus" | "penalty">("bonus");
   const [toast, setToast] = useState<{ msg: string; kind: "success" | "error" } | null>(null);
@@ -243,7 +243,7 @@ const handleBack = useCallback(() => {
       return;
     }
     const numeric = Number(pointsValue);
-    if (!Number.isFinite(numeric) || numeric <= 0) {
+    if (!Number.isSafeInteger(numeric) || numeric <= 0 || numeric > 1000000) {
       showToast("Enter valid points", "error");
       return;
     }
@@ -261,7 +261,7 @@ const handleBack = useCallback(() => {
       );
       setBonusOpen(false);
       setSelectedWorkerId("");
-      setPointsValue("10");
+      setPointsValue("");
       setBonusNote("");
       setBonusMode("bonus");
     } catch (error: any) {
@@ -369,7 +369,13 @@ const handleBack = useCallback(() => {
           <Text style={styles.headerTitle}>Extra Tasks</Text>
           <Text style={styles.headerSub}>Review worker tasks and manage bonus points</Text>
         </View>
-        <TouchableOpacity style={styles.headerAction} onPress={() => setBonusOpen(true)}>
+        <TouchableOpacity style={styles.headerAction} onPress={async () => {
+          try {
+            const config = await api['request']<{default_bonus_points:number}>('/admin/points/bonus-default');
+            setPointsValue(String(config.default_bonus_points));
+            setBonusOpen(true);
+          } catch { showToast('Could not load bonus settings. Please retry.', 'error'); }
+        }}>
           <Ionicons name="gift-outline" size={18} color={C.dark} />
         </TouchableOpacity>
       </View>
@@ -994,3 +1000,4 @@ const styles = StyleSheet.create({
   toastError: { backgroundColor: "#fef2f2", borderLeftColor: "#dc2626" },
   toastText: { flex: 1, fontSize: 13, fontWeight: "700" },
 });
+import { localTaskDate } from '../../src/utils/localTaskDate';

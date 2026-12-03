@@ -20,6 +20,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useFocusEffect } from "@react-navigation/native";
 import * as ImagePicker from "expo-image-picker";
+import * as ImageManipulator from "expo-image-manipulator";
 import { api, InvoiceTemplateSettings } from "../../src/services/api";
 
 const C = {
@@ -212,7 +213,8 @@ export default function InvoiceTemplateScreen() {
       router.replace("/(admin)/settings" as any);
       return;
     }
-    router.back();
+    if (router.canGoBack()) router.back();
+    else router.replace("/(admin)/settings" as any);
   }, [params.from, router]);
 
   useFocusEffect(
@@ -230,6 +232,7 @@ export default function InvoiceTemplateScreen() {
   };
 
   const pickLogo = async () => {
+    try {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
       Alert.alert("Permission needed", "Please allow photo access to add a logo.");
@@ -237,13 +240,20 @@ export default function InvoiceTemplateScreen() {
     }
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.65,
-      base64: true,
+      allowsEditing: false,
     });
-    if (!result.canceled && result.assets?.[0]?.base64) {
-      setField("logo_base64")(`data:image/jpeg;base64,${result.assets[0].base64}`);
+    if (!result.canceled && result.assets?.[0]) {
+      const asset = result.assets[0];
+      const image = await ImageManipulator.manipulateAsync(asset.uri,
+        [{ resize: asset.width >= asset.height ? { width: 512 } : { height: 512 } }],
+        { format: ImageManipulator.SaveFormat.PNG, base64: true });
+      if (!image.base64 || image.base64.length > 2796204) {
+        throw new Error("Please select a logo smaller than 2 MB.");
+      }
+      setField("logo_base64")(`data:image/png;base64,${image.base64}`);
+    }
+    } catch (error: any) {
+      Alert.alert("Could not select logo", error?.message || "Please try another image.");
     }
   };
 
