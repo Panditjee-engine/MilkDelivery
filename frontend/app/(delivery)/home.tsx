@@ -145,9 +145,9 @@ export default function DeliveryHome() {
               <Ionicons name="notifications-outline" size={22} color={C.text} />
               {pendingCount > 0 && <View style={styles.notificationDot} />}
             </TouchableOpacity>
-            <TouchableOpacity style={styles.menuBtn}>
+            {/* <TouchableOpacity style={styles.menuBtn}>
               <Ionicons name="menu" size={24} color={C.text} />
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
         </View>
 

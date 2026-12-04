@@ -606,8 +606,8 @@ function MiniCalendar({
                   calS.day,
                   (isS || isE) && { color: "#fff", fontWeight: "800" },
                   isTod &&
-                    !isS &&
-                    !isE && { color: accentColor, fontWeight: "700" },
+                  !isS &&
+                  !isE && { color: accentColor, fontWeight: "700" },
                 ]}
               >
                 {day}
@@ -1447,9 +1447,12 @@ function ProductCard({
               }}
               activeOpacity={0.7}
             >
-              <Ionicons name="flash-outline" size={10} color="#fff" />
-              <Text style={[cardS.halfTxt, { color: "#fff" }]}>
-                Add to cart
+              <Text
+                style={[cardS.halfTxt, cardS.actionTextEllipsis, { color: "#fff" }]}
+                numberOfLines={1}
+                ellipsizeMode="tail"
+              >
+              Add to cart
               </Text>
             </TouchableOpacity>
           )}
@@ -1462,7 +1465,6 @@ function ProductCard({
               }}
               activeOpacity={0.7}
             >
-              <Ionicons name="repeat-outline" size={10} color="#fff" />
               <Text
                 style={[
                   cardS.halfTxt,
@@ -1675,17 +1677,19 @@ const cardS = StyleSheet.create({
   actionRow: {
     flexDirection: "row",
     gap: 5,
-    paddingHorizontal: 10,
+    paddingHorizontal: 6,
     paddingBottom: 10,
     paddingTop: 2,
   },
   halfBtn: {
     flex: 1,
+    minWidth: 0,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 3,
     paddingVertical: 6,
+    paddingHorizontal: 2,
     borderRadius: T.radius.sm,
   },
   halfOutline: { borderWidth: 1.5, backgroundColor: "transparent" },
@@ -2092,13 +2096,13 @@ function SubscribeModal({
   const loyalty = useLoyaltyQuote(
     product
       ? [
-          {
-            product_id: resolveProductId(product),
-            quantity: qty,
-            price: unitPrice,
-            amount: unitPrice * qty,
-          },
-        ]
+        {
+          product_id: resolveProductId(product),
+          quantity: qty,
+          price: unitPrice,
+          amount: unitPrice * qty,
+        },
+      ]
       : [],
   );
   const total = loyalty.data?.total ?? unitPrice * qty;
@@ -2307,7 +2311,7 @@ function SubscribeModal({
         Alert.alert(
           "Order cut-off time passed",
           e?.message ||
-            "Please place this order before the product cut-off time.",
+          "Please place this order before the product cut-off time.",
           [{ text: "Got it" }],
         );
         return;
@@ -2706,28 +2710,28 @@ function SubscribeModal({
                       "Schedule",
                       subscriptionPatterns.find((p) => p.value === pattern)
                         ?.label +
-                        (pattern === "custom" && customDays.length > 0
-                          ? ` · ${customDays.map((d) => weekDays[d].label).join(", ")}`
-                          : ""),
+                      (pattern === "custom" && customDays.length > 0
+                        ? ` · ${customDays.map((d) => weekDays[d].label).join(", ")}`
+                        : ""),
                     ],
                     [
                       "Slot",
                       isServiceProduct(product)
                         ? slot
                         : DELIVERY_SLOTS.find((s) => s.value === slot)?.label +
-                          " (" +
-                          DELIVERY_SLOTS.find((s) => s.value === slot)?.time +
-                          ")",
+                        " (" +
+                        DELIVERY_SLOTS.find((s) => s.value === slot)?.time +
+                        ")",
                     ],
                     ["Start", formatDate(startDate ?? "")],
                     ["End", endDate ? formatDate(endDate) : "Open-ended"],
                     ...(deliveries > 0
                       ? [
-                          [
-                            "Deliveries",
-                            `~${deliveries}${!endDate ? " (est.)" : ""}`,
-                          ],
-                        ]
+                        [
+                          "Deliveries",
+                          `~${deliveries}${!endDate ? " (est.)" : ""}`,
+                        ],
+                      ]
                       : []),
                   ].map(([k, v]) => (
                     <View key={k} style={reviewS.row}>
@@ -3239,25 +3243,25 @@ function PaymentMethodSelector({
     sub: string;
     icon: keyof typeof Ionicons.glyphMap;
   }> = [
-    {
-      key: "wallet",
-      title: "Wallet",
-      sub: `Balance ₹${walletBalance.toFixed(2)}`,
-      icon: "wallet-outline",
-    },
-    {
-      key: "online",
-      title: "Online",
-      sub: "UPI, card, netbanking",
-      icon: "card-outline",
-    },
-    {
-      key: "cash_on_delivery",
-      title: "Cash on Delivery",
-      sub: "Pay at delivery",
-      icon: "cash-outline",
-    },
-  ];
+      {
+        key: "wallet",
+        title: "Wallet",
+        sub: `Balance ₹${walletBalance.toFixed(2)}`,
+        icon: "wallet-outline",
+      },
+      {
+        key: "online",
+        title: "Online",
+        sub: "UPI, card, netbanking",
+        icon: "card-outline",
+      },
+      {
+        key: "cash_on_delivery",
+        title: "Cash on Delivery",
+        sub: "Pay at delivery",
+        icon: "cash-outline",
+      },
+    ];
   const options = allOptions.filter((option) => enabledMethods[option.key]);
 
   return (
@@ -4779,11 +4783,15 @@ export default function CatalogScreen() {
   const {
     addToCartProduct,
     addToCartQty,
+    openSubscribeProduct,   // <-- add
+    openSubscribeTs,
     category: routeCategory,
     collection,
   } = useLocalSearchParams<{
     addToCartProduct?: string;
     addToCartQty?: string;
+    openSubscribeProduct?: string;   // <-- add
+    openSubscribeTs?: string;
     category?: string;
     collection?: string;
   }>();
@@ -4868,7 +4876,7 @@ export default function CatalogScreen() {
       setActiveSubscriptions(
         (subs || []).filter((s: any) => s.status === "active" || !s.status),
       );
-    } catch {}
+    } catch { }
   }, []);
 
   useEffect(() => {
@@ -4876,7 +4884,7 @@ export default function CatalogScreen() {
     api
       .getWishlistIds()
       .then((ids) => setWishlistIds(new Set((ids || []).map(String))))
-      .catch(() => {});
+      .catch(() => { });
   }, [isFocused, userId]);
 
   const fetchPaymentMethods = useCallback(async () => {
@@ -5048,13 +5056,13 @@ export default function CatalogScreen() {
     setQuickAddProduct((previous) =>
       previous
         ? rows.find((row) => getProductId(row) === getProductId(previous)) ||
-          null
+        null
         : null,
     );
     setSubscribeProduct((previous) =>
       previous
         ? rows.find((row) => getProductId(row) === getProductId(previous)) ||
-          null
+        null
         : null,
     );
   });
@@ -5211,7 +5219,7 @@ export default function CatalogScreen() {
       });
       showToast(p.name, false);
       setTimeout(() => setCartVisible(true), 400);
-    } catch {}
+    } catch { }
   }, [addToCartProduct, addToCartQty, getProductId]);
 
   const onRefresh = () => {
@@ -5417,6 +5425,16 @@ export default function CatalogScreen() {
     }
     startNewSubscription(p);
   };
+
+  useEffect(() => {
+    if (!openSubscribeProduct) return;
+    try {
+      const p = JSON.parse(decodeURIComponent(String(openSubscribeProduct)));
+      if (!p) return;
+      const t = setTimeout(() => handleSubscribe(p), 400);
+      return () => clearTimeout(t);
+    } catch { }
+  }, [openSubscribeTs, openSubscribeProduct]);
 
   const handleEditSubscriptionQty = async (
     qty: number,
@@ -5733,7 +5751,7 @@ export default function CatalogScreen() {
       api
         .getWallet()
         .then((w) => setWalletBalance(w.available_balance ?? w.balance ?? 0))
-        .catch(() => {});
+        .catch(() => { });
       await fetchData();
       router.push({
         pathname: "/(customer)/order-success",
@@ -5750,7 +5768,7 @@ export default function CatalogScreen() {
         Alert.alert(
           "Order cut-off time passed",
           e?.message ||
-            "Please place this order before the product cut-off time.",
+          "Please place this order before the product cut-off time.",
           [{ text: "Got it" }],
         );
         return;
@@ -6099,10 +6117,10 @@ export default function CatalogScreen() {
             onViewAll={
               !selectedCategory && !discoveryView
                 ? () => {
-                    if (item.value.startsWith("__"))
-                      setDiscoveryView(item.value);
-                    else setSelectedCategory(item.value);
-                  }
+                  if (item.value.startsWith("__"))
+                    setDiscoveryView(item.value);
+                  else setSelectedCategory(item.value);
+                }
                 : undefined
             }
           />
@@ -6198,7 +6216,7 @@ export default function CatalogScreen() {
         visible={subscribeVisible}
         product={subscribeProduct}
         walletBalance={walletBalance}
-        paymentMethods={paymentMethods}
+        paymentMethods={{ ...paymentMethods, online: false }} // disable online payments for subscriptions
         cutoffRules={orderCutoffs}
         tomorrow={tomorrow}
         onClose={() => setSubscribeVisible(false)}
