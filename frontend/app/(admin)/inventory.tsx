@@ -28,6 +28,7 @@ import {
 } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
+import * as ImageManipulator from "expo-image-manipulator";
 import { useFocusEffect, useRouter } from "expo-router";
 import SwipeToConfirm from "../../src/components/SwipeToConfirm";
 import { api } from "../../src/services/api";
@@ -754,7 +755,9 @@ export default function InventoryScreen() {
   });
 
   // ── Image Picker Helper
+  const [imageQuality, setImageQuality] = useState(0.8);
   const pickImage = async (onPicked: (base64Uri: string) => void) => {
+    try {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
       showAlert(
@@ -765,11 +768,20 @@ export default function InventoryScreen() {
     }
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      quality: 0.6,
-      base64: true,
+      allowsEditing: false,
     });
-    if (!result.canceled && result.assets[0].base64) {
-      onPicked(`data:image/jpeg;base64,${result.assets[0].base64}`);
+    if (!result.canceled && result.assets?.[0]) {
+      const asset = result.assets[0];
+      const maxSize = imageQuality === 1 ? 2048 : 1280;
+      const image = await ImageManipulator.manipulateAsync(asset.uri,
+        Math.max(asset.width, asset.height) > maxSize
+          ? [{ resize: asset.width >= asset.height ? { width: maxSize } : { height: maxSize } }] : [],
+        { format: ImageManipulator.SaveFormat.JPEG, compress: imageQuality, base64: true });
+      if (!image.base64 || image.base64.length > 6990508) throw new Error("Image must be under 5 MB. Select Standard quality or another image.");
+      onPicked(`data:image/jpeg;base64,${image.base64}`);
+    }
+    } catch (error: any) {
+      showAlert("Could not select image", error?.message || "Please try another image.");
     }
   };
 
@@ -784,14 +796,15 @@ export default function InventoryScreen() {
   // Only Name and Price are required. Category, Unit, Image, and Stock
   // are all optional and can be filled in later by editing the product.
   const isFormValid = useMemo(() => {
-    const price = parseFloat(formData.price);
+    const price = Number(formData.price);
     if (!formData.name.trim()) return false;
     if (!Number.isFinite(price) || price <= 0) return false;
     if (
       formData.stock.trim() &&
-      !Number.isInteger(parseInt(formData.stock, 10))
+      (!Number.isSafeInteger(Number(formData.stock)) || Number(formData.stock) < 0)
     )
       return false;
+    if (formData.mrp.trim() && (!Number.isFinite(Number(formData.mrp)) || Number(formData.mrp) < price)) return false;
     return true;
   }, [formData]);
 
@@ -920,6 +933,13 @@ export default function InventoryScreen() {
   // ── Save Edited Product
   const handleSaveEdit = async () => {
     if (isSavingEdit) return;
+    const price = Number(editForm.price);
+    const stock = Number(editForm.stock);
+    const mrp = editForm.mrp.trim() ? Number(editForm.mrp) : price;
+    if (!editForm.name.trim() || !Number.isFinite(price) || price <= 0 || !Number.isFinite(mrp) || mrp < price || !Number.isSafeInteger(stock) || stock < 0) {
+      showAlert("Invalid product", "Enter a positive price, MRP at least equal to price, and non-negative whole-number stock.");
+      return;
+    }
     const productId = getProductId(selectedProduct);
     if (!productId) {
       showSnackbar("Product id missing. Please refresh inventory.", "error");
@@ -1111,6 +1131,14 @@ export default function InventoryScreen() {
       return (
         <View>
           <Text style={styles.sectionHeader}>Product Images</Text>
+          <View style={{ flexDirection: "row", gap: 12, marginBottom: 12 }}>
+            {[{ label: "Standard", value: 0.8 }, { label: "High", value: 1 }].map(option => (
+              <TouchableOpacity key={option.label} accessibilityRole="radio" accessibilityState={{ checked: imageQuality === option.value }} onPress={() => setImageQuality(option.value)} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+                <Ionicons name={imageQuality === option.value ? "radio-button-on" : "radio-button-off"} size={20} color={C.dark} />
+                <Text>{option.label}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
           <TouchableOpacity
             style={styles.thumbnailPicker}
             onPress={() => pickImage((uri) => update("image", uri))}

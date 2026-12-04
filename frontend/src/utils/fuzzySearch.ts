@@ -1,6 +1,6 @@
 
-const normalize = (s: string) =>
-  s
+const normalize = (s: unknown) =>
+  (typeof s === 'string' ? s : '')
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -70,7 +70,7 @@ export function fuzzyScoreProduct(product: any, query: string): number | null {
 
   const nameWords = normalize(product?.name || "").split(" ").filter(Boolean);
   const otherWords = normalize(
-    [product?.category, product?.description, product?.unit].filter(Boolean).join(" "),
+    [product?.category, product?.description, product?.unit].filter(value => typeof value === 'string').join(" "),
   )
     .split(" ")
     .filter(Boolean);

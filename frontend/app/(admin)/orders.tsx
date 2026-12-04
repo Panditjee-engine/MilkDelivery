@@ -85,6 +85,8 @@ interface Order {
   subscription_id?: string;
 }
 
+import { canActOnOrder, matchesOrderStatus, normalizeOrderStatus, customerIdentity, customerFilterOptions } from "../../src/utils/adminOrderPolicy";
+
 interface SubscriptionItem {
   product_id: string;
   product_name?: string; // ← stored on backend
@@ -121,10 +123,14 @@ interface Subscription {
 }
 
 // ─── Helpers
+const safeQuantity = (value: unknown): number => {
+  const quantity = typeof value === "number" || typeof value === "string" ? Number(value) : 0;
+  return Number.isFinite(quantity) && quantity > 0 ? quantity : 0;
+};
 //for get all subscription order till end dat eto check mark delivered order
 const getSubscriptionDeliveryDates = (
   sub: Subscription,
-  maxDates = 60,
+  maxDates = Number.POSITIVE_INFINITY,
 ): string[] => {
   const startKey = getOrderDateKey(sub.start_date);
   if (!startKey) return [];
@@ -132,8 +138,8 @@ const getSubscriptionDeliveryDates = (
     getOrderDateKey(sub.end_date) ||
     getLocalDateKey(
       (() => {
-        const d = dateFromKey(startKey);
-        d.setDate(d.getDate() + 89); // cap ~90 days ahead if no end_date
+        const d = new Date();
+        d.setDate(d.getDate() + 1); // Open-ended subscriptions show dates through tomorrow.
         return d;
       })(),
     );
@@ -226,7 +232,7 @@ const formatOrderItemQuantity = (
   item: Order["items"][number],
   products: any[],
 ) => {
-  const quantity = Number(item.quantity || 1);
+  const quantity = safeQuantity(item.quantity);
   const unit = getOrderItemUnit(item, products);
   const parsed = parseUnitDescriptor(unit);
   if (!parsed) return `${formatQuantity(quantity)} ${unit}`;
@@ -319,7 +325,7 @@ const formatSubscriptionItemQuantity = (
   productNames: Record<string, string>,
   products: any[],
 ) => {
-  const quantity = Number(item.quantity || 1);
+  const quantity = safeQuantity(item.quantity);
   const unit = getSubscriptionItemUnit(item, productNames, products);
   const parsed = parseUnitDescriptor(unit);
   if (!parsed) return `${formatQuantity(quantity)} ${unit}`;
@@ -469,18 +475,28 @@ const shouldSubscriptionDeliverOn = (sub: Subscription, dateKey: string) => {
 
 //new helper for cehck status not is active true false
 const isSubscriptionActive = (sub: Subscription) =>
-  String(sub.status || "").toLowerCase() === "active";
+  sub.is_active !== false && ["active", "pending", "assigned", "out_for_delivery"].includes(String(sub.status || "").toLowerCase());
 
 const subscriptionDeliveryAmount = (sub: Subscription) => {
   const itemTotal = (sub.items || []).reduce(
-    (sum, item) => sum + Number(item.amount || 0),
+    (sum, item) => {
+      if (safeQuantity(item.quantity) === 0) return sum;
+      const amount = item.amount == null ? Number(item.price) * safeQuantity(item.quantity) : Number(item.amount);
+      return sum + (Number.isFinite(amount) && amount >= 0 ? amount : 0);
+    },
     0,
   );
-  return Number(itemTotal || sub.total_amount || 0);
+  return itemTotal;
 };
 
 const isWalletSubscription = (sub: Subscription) =>
   String(sub.payment_method || "").toLowerCase() === "wallet";
+
+const canDeliverSubscription = (sub: Subscription) =>
+  isSubscriptionActive(sub) && !sub.on_vacation_today &&
+  shouldSubscriptionDeliverOn(sub, getLocalDateKey()) &&
+  (!sub.delivery_status || canActOnOrder(sub.delivery_status)) &&
+  !getSubscriptionWalletBlock(sub);
 
 const getSubscriptionWalletBlock = (sub: Subscription) => {
   if (!isWalletSubscription(sub)) return null;
@@ -548,6 +564,11 @@ async function resolveProductNames(
 const ORDER_FILTERS = [
   "ACTIVE",
   "PENDING",
+  "UNASSIGNED",
+  "ASSIGNED",
+  "OUT_FOR_DELIVERY",
+  "PAUSED",
+  "SKIPPED",
   "DELIVERED",
   "CANCELLED",
   "ALL",
@@ -818,16 +839,19 @@ function SubscriptionDetailModal({
     rating?: number | null;
   };
   const [orderRecords, setOrderRecords] = useState<OrderRecord[]>([]);
+  const [calendarError, setCalendarError] = useState("");
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [feedbackOrderId, setFeedbackOrderId] = useState<string | null>(null);
 
   useEffect(() => {
     if (visible && subscription?.id) {
+      setCalendarError("");
+      setOrderRecords([]);
       setOrdersLoading(true);
       api
         .getAdminSubscriptionOrders(subscription.id)
         .then(setOrderRecords)
-        .catch(() => setOrderRecords([]))
+        .catch(() => setCalendarError("Could not load delivery calendar. Close and reopen to retry."))
         .finally(() => setOrdersLoading(false));
     } else {
       setOrderRecords([]);
@@ -1108,7 +1132,7 @@ function SubscriptionDetailModal({
                       {calendarRows.length === 0 ? (
                         <View style={{ padding: 14 }}>
                           <Text style={{ fontSize: 12, color: "#8B6854" }}>
-                            {ordersLoading ? "Loading…" : "No orders generated yet."}
+                            {ordersLoading ? "Loading…" : calendarError || "No orders generated yet."}
                           </Text>
                         </View>
                       ) : (
@@ -1218,14 +1242,17 @@ function FeedbackViewModal({
 }) {
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<Record<string, any>>({});
+  const [feedbackError, setFeedbackError] = useState("");
 
   useEffect(() => {
     if (visible && orderId) {
+      setFeedbackError("");
+      setFeedback({});
       setLoading(true);
       api
         .getAdminOrderFeedback(orderId)
         .then((data) => setFeedback(data || {}))
-        .catch(() => setFeedback({}))
+        .catch(() => setFeedbackError("Could not load feedback. Close and reopen to retry."))
         .finally(() => setLoading(false));
     }
   }, [visible, orderId]);
@@ -1252,7 +1279,7 @@ function FeedbackViewModal({
               style={{ marginVertical: 20 }}
             />
           ) : Object.keys(feedback).length === 0 ? (
-            <Text style={fm.empty}>No feedback for this delivery yet.</Text>
+            <Text style={fm.empty}>{feedbackError || "No feedback for this delivery yet."}</Text>
           ) : (
             Object.values(feedback).map((fb: any) => (
               <View key={fb.id} style={fm.feedbackItem}>
@@ -1440,14 +1467,7 @@ function SubscriptionRow({
   const notStartedYet = !!startKey && todayKey < startKey;
   const walletBlock = getSubscriptionWalletBlock(item);
 
-  const canDeliver =
-    isSubscriptionActive(item) &&
-    !item.on_vacation_today &&
-    !notStartedYet &&
-    !walletBlock &&
-    !["delivered", "cancelled", "skipped"].includes(
-      String(item.delivery_status || item.status || "").toLowerCase(),
-    );
+  const canDeliver = canDeliverSubscription(item);
 
   const isDeliveredToday =
     String(item.delivery_status || "").toLowerCase() === "delivered";
@@ -1844,7 +1864,7 @@ export default function AdminOrdersScreen() {
   const [allSubscriptions, setAllSubscriptions] = useState<Subscription[]>(() => api.getScreenSnapshot<Subscription[]>("admin-subscriptions") || []);
   const [subsLoading, setSubsLoading] = useState(false);
   const [subsRefreshing, setSubsRefreshing] = useState(false);
-  const [subFilter, setSubFilter] = useState<"ALL" | "ACTIVE" | "INACTIVE">(
+  const [subFilter, setSubFilter] = useState<string>(
     "ACTIVE",
   );
   const [expandedSubIds, setExpandedSubIds] = useState<Set<string>>(new Set());
@@ -1908,11 +1928,12 @@ export default function AdminOrdersScreen() {
       setProducts(productsData);
     } catch (e: any) {
       console.error("[AdminOrders] fetchOrders FAILED:", e?.message ?? e);
+      Alert.alert("Could not load orders", e?.message || "Please try again.");
     } finally {
       setOrdersLoading(false);
       setOrdersRefreshing(false);
     }
-  }, [currentAdmin, dateFilter, customStartDate, customEndDate]);
+  }, [currentAdmin, dateFilter]);
 
   // ── Fetch subscriptions
   const fetchSubscriptions = useCallback(async () => {
@@ -1947,7 +1968,7 @@ export default function AdminOrdersScreen() {
       ]);
       const customerMap = new Map<string, any>();
       (Array.isArray(customers) ? customers : []).forEach((customer) => {
-        [customer.id, customer._id, customer.phone, customer.name]
+        [customer.id, customer._id, customer.linked_user_id]
           .filter(Boolean)
           .forEach((key) => customerMap.set(String(key), customer));
       });
@@ -1957,8 +1978,6 @@ export default function AdminOrdersScreen() {
             customer.id,
             customer._id,
             customer.linked_user_id,
-            customer.phone,
-            customer.name,
           ]
             .filter(Boolean)
             .forEach((key) => customerMap.set(String(key), customer));
@@ -1967,9 +1986,7 @@ export default function AdminOrdersScreen() {
 
       const withAddress = recurring.map((sub) => {
         const customer =
-          customerMap.get(String(sub.user_id || "")) ||
-          customerMap.get(String(sub.customer_phone || "")) ||
-          customerMap.get(String(sub.customer_name || ""));
+          customerMap.get(String(sub.user_id || ""));
         const address = pickUserAddress(customer);
         const currentAddress = buildAddressText(sub.customer_address)
           ? sub.customer_address
@@ -2129,75 +2146,42 @@ export default function AdminOrdersScreen() {
         ),
       );
       setCancelTarget(null);
-    } catch (e) {
+    } catch (e: any) {
       console.error("Cancel failed:", e);
+      Alert.alert("Could not cancel order", e?.message || "Please try again.");
     } finally {
       setCancelLoading(false);
     }
   };
 
-  const isCancellable = (o: Order) => {
-    const s = o.status?.toLowerCase();
-    return s !== "delivered" && s !== "cancelled";
-  };
+  const isCancellable = (o: Order) => canActOnOrder(o.status);
   const isDelivered = (o: Order) => o.status?.toLowerCase() === "delivered";
-  const isCancelled = (o: Order) => o.status?.toLowerCase() === "cancelled";
+  const isCancelled = (o: Order) => normalizeOrderStatus(o.status) === "cancelled";
 
   const productTabs = useMemo(() => {
-    const fromOrders = allOrders.flatMap((order) =>
-      (order.items || []).map((item) => getOrderItemName(item)).filter(Boolean),
-    );
-    return [
-      "ALL",
-      ...Array.from(new Set([...products.map((p) => p.name), ...fromOrders])),
-    ];
+    const options = new Map(products.filter(p => getProductId(p)).map(p => [getProductId(p), p.name]));
+    allOrders.forEach(order => order.items?.forEach(item => {
+      const id = getOrderItemProductId(item);
+      if (id && !options.has(id)) options.set(id, getOrderItemName(item) || id);
+    }));
+    return [{ id: "ALL", label: "All Products" }, ...Array.from(options, ([id, label]) => ({ id, label }))];
   }, [allOrders, products]);
 
   const customerOptions = useMemo(() => {
     const source = activeTab === "orders" ? allOrders : allSubscriptions;
-    const names = source
-      .map(
-        (item) =>
-          item.customer_name || item.customer_phone || "Unknown Customer",
-      )
-      .filter(Boolean);
-    return ["ALL", ...Array.from(new Set(names))];
+    return customerFilterOptions(source);
   }, [activeTab, allOrders, allSubscriptions]);
 
   const filteredOrders = useMemo(() => {
-    const selectedProductMeta = products.find((product) => {
-      const productValue = normalizeName(product.name || "");
-      const selectedValue = normalizeName(productFilter);
-      return (
-        productValue === selectedValue ||
-        productValue.includes(selectedValue) ||
-        selectedValue.includes(productValue)
-      );
-    });
     return allOrders.filter((order) => {
-      const status = order.status?.toLowerCase();
-      const isCancelled =
-        status === "cancelled" ||
-        status === "canceled" ||
-        status === "rejected" ||
-        status === "skipped";
-      const statusMatch =
-        filter === "ALL" ||
-        (filter === "ACTIVE"
-          ? !isCancelled
-          : filter === "DELIVERED"
-            ? status === "delivered"
-            : filter === "CANCELLED"
-              ? isCancelled
-              : status !== "delivered" && !isCancelled);
+      const statusMatch = matchesOrderStatus(order.status, filter);
       const customerMatch =
         selectedCustomer === "ALL" ||
-        order.customer_name === selectedCustomer ||
-        order.customer_phone === selectedCustomer;
+        customerIdentity(order) === selectedCustomer;
       const productMatch =
         productFilter === "ALL" ||
         order.items?.some((item) =>
-          itemMatchesProduct(item, productFilter, selectedProductMeta),
+          getOrderItemProductId(item) === productFilter,
         );
       const dateMatch =
         dateFilter === "ALL" ||
@@ -2228,11 +2212,10 @@ export default function AdminOrdersScreen() {
       subFilter === "ALL" ||
       (subFilter === "ACTIVE"
         ? isSubscriptionActive(s)
-        : !isSubscriptionActive(s));
+        : normalizeOrderStatus(s.status) === subFilter.toLowerCase());
     const customerMatch =
       selectedCustomer === "ALL" ||
-      s.customer_name === selectedCustomer ||
-      s.customer_phone === selectedCustomer;
+      customerIdentity(s) === selectedCustomer;
     const dateMatch =
       dateFilter === "ALL" ||
       (dateFilter === "CUSTOM"
@@ -2285,7 +2268,7 @@ export default function AdminOrdersScreen() {
         productMap.set(key, {
           ...current,
           subscriptions: current.subscriptions + (seenInSub.has(key) ? 0 : 1),
-          quantity: current.quantity + Number(item.quantity || 1),
+          quantity: current.quantity + safeQuantity(item.quantity),
           unit: current.unit || unit,
           isMilk:
             current.isMilk ||
@@ -2323,14 +2306,7 @@ export default function AdminOrdersScreen() {
 
   const selectableOrders = useMemo(
     () =>
-      filteredOrders.filter((order) => {
-        const status = String(order.status || "").toLowerCase();
-        return (
-          status !== "delivered" &&
-          status !== "cancelled" &&
-          status !== "skipped"
-        );
-      }),
+      filteredOrders.filter((order) => canActOnOrder(order.status)),
     [filteredOrders],
   );
 
@@ -2344,21 +2320,7 @@ export default function AdminOrdersScreen() {
 
   const selectableSubs = useMemo(
     () =>
-      filteredSubs.filter((sub) => {
-        const status = String(
-          sub.delivery_status || sub.status || "",
-        ).toLowerCase();
-        const startKey = getOrderDateKey(sub.start_date);
-        const notStartedYet = !!startKey && getLocalDateKey() < startKey;
-        return (
-          status !== "delivered" &&
-          status !== "cancelled" &&
-          status !== "skipped" &&
-          isSubscriptionActive(sub) &&
-          !notStartedYet &&
-          !getSubscriptionWalletBlock(sub)
-        );
-      }),
+      filteredSubs.filter(canDeliverSubscription),
     [filteredSubs],
   );
 
@@ -2371,6 +2333,14 @@ export default function AdminOrdersScreen() {
   );
 
   useEffect(() => {
+    const allowed = new Set(selectableOrders.map(order => order.id));
+    setSelectedOrderIds(prev => {
+      const next = new Set([...prev].filter(id => allowed.has(id)));
+      return next.size === prev.size ? prev : next;
+    });
+  }, [selectableOrders]);
+
+  useEffect(() => {
     if (activeTab !== "subscriptions") return;
     const allowed = new Set(selectableSubs.map((sub) => sub.id));
     setSelectedSubIds((prev) => {
@@ -2380,11 +2350,11 @@ export default function AdminOrdersScreen() {
   }, [activeTab, selectableSubs]);
 
   const setSelectedOrders = (ids: string[]) =>
-    setSelectedOrderIds(new Set(ids));
+    setSelectedOrderIds(new Set(ids.filter(id => selectableOrders.some(order => order.id === id))));
   const setSelectedSubs = (ids: string[]) => setSelectedSubIds(new Set(ids));
 
   const handleSingleOrderDelivered = async (order: Order) => {
-    if (bulkLoading) return;
+    if (bulkLoading || !canActOnOrder(order.status)) return;
     setBulkLoading(true);
     try {
       await api.updateAdminOrderStatus(order.id, "delivered");
@@ -2414,6 +2384,10 @@ export default function AdminOrdersScreen() {
       );
       return;
     }
+    if (!canDeliverSubscription(sub)) {
+      Alert.alert("Delivery unavailable", "This subscription is not eligible for delivery today. Refresh and check its schedule and status.");
+      return;
+    }
     setBulkLoading(true);
     try {
       await api.updateAdminSubscriptionStatus(sub.id, "delivered");
@@ -2438,6 +2412,7 @@ export default function AdminOrdersScreen() {
     const isOrders = activeTab === "orders";
     let skippedCount = 0;
     let ids = Array.from(isOrders ? selectedOrderIds : selectedSubIds);
+    if (isOrders) ids = ids.filter(id => selectableOrders.some(order => order.id === id));
     if (!isOrders) {
       const allowedIds = new Set(selectableSubs.map((sub) => sub.id));
       const blockedCount = ids.filter((id) => !allowedIds.has(id)).length;
@@ -2525,10 +2500,7 @@ export default function AdminOrdersScreen() {
     }
   };
 
-  const ordersCount = allOrders.filter((o) => {
-    const s = o.status?.toLowerCase();
-    return s !== "delivered" && s !== "cancelled";
-  }).length;
+  const ordersCount = allOrders.filter((o) => canActOnOrder(o.status)).length;
 
   const tabCount =
     activeTab === "orders" ? filteredOrders.length : filteredSubs.length;
@@ -2551,7 +2523,7 @@ export default function AdminOrdersScreen() {
   // ── Render order card
   const renderOrder = ({ item }: { item: Order }) => {
     const sc =
-      statusConfig[item.status?.toLowerCase()] ?? statusConfig["unassigned"];
+      statusConfig[item.status?.toLowerCase()] ?? { color: "#6B7280", bg: "#F3F4F6", icon: "help-circle", label: item.status ? `Unknown: ${item.status}` : "Unknown status" };
     const expanded = expandedOrderIds.has(item.id);
     const delivered = isDelivered(item);
     const cancelled = isCancelled(item);
@@ -2944,7 +2916,7 @@ export default function AdminOrdersScreen() {
           )}
           {activeTab === "orders" && ordersCount > 0 && (
             <View style={styles.urgentBadge}>
-              <Text style={styles.urgentBadgeText}>{ordersCount} pending</Text>
+              <Text style={styles.urgentBadgeText}>{ordersCount} awaiting delivery</Text>
             </View>
           )}
           {activeTab === "subscriptions" && resolvingNames && (
@@ -3134,23 +3106,23 @@ export default function AdminOrdersScreen() {
               >
                 {productTabs.map((product) => (
                   <TouchableOpacity
-                    key={product}
+                    key={product.id}
                     style={[
                       styles.productFilterChip,
-                      productFilter === product &&
+                      productFilter === product.id &&
                         styles.productFilterChipActive,
                     ]}
-                    onPress={() => setProductFilter(product)}
+                    onPress={() => setProductFilter(product.id)}
                     activeOpacity={0.82}
                   >
                     <Text
                       style={[
                         styles.productFilterText,
-                        productFilter === product &&
+                        productFilter === product.id &&
                           styles.productFilterTextActive,
                       ]}
                     >
-                      {product}
+                      {product.label}
                     </Text>
                   </TouchableOpacity>
                 ))}
@@ -3320,7 +3292,7 @@ export default function AdminOrdersScreen() {
               <Text style={styles.customerDropdownText} numberOfLines={1}>
                 {selectedCustomer === "ALL"
                   ? "All Customers"
-                  : selectedCustomer}
+                  : customerOptions.find(option => option.id === selectedCustomer)?.label || "Customer"}
               </Text>
               <Ionicons
                 name={customerDropdownOpen ? "chevron-up" : "chevron-down"}
@@ -3335,16 +3307,16 @@ export default function AdminOrdersScreen() {
                   showsVerticalScrollIndicator={false}
                 >
                   {customerOptions.map((customer) => {
-                    const active = selectedCustomer === customer;
+                    const active = selectedCustomer === customer.id;
                     return (
                       <TouchableOpacity
-                        key={customer}
+                        key={customer.id}
                         style={[
                           styles.customerOption,
                           active && styles.customerOptionActive,
                         ]}
                         onPress={() => {
-                          setSelectedCustomer(customer);
+                          setSelectedCustomer(customer.id);
                           setCustomerDropdownOpen(false);
                         }}
                       >
@@ -3355,7 +3327,7 @@ export default function AdminOrdersScreen() {
                           ]}
                           numberOfLines={1}
                         >
-                          {customer === "ALL" ? "All Customers" : customer}
+                          {customer.label}
                         </Text>
                         {active && (
                           <Ionicons
@@ -3375,7 +3347,7 @@ export default function AdminOrdersScreen() {
             <View style={styles.filterRowSheet}>
               {(activeTab === "orders"
                 ? ORDER_FILTERS
-                : (["ACTIVE", "INACTIVE", "ALL"] as const)
+                : (["ACTIVE", "PENDING", "ASSIGNED", "OUT_FOR_DELIVERY", "DELIVERED", "PAUSED", "SKIPPED", "CANCELLED", "INACTIVE", "ALL"] as const)
               ).map((f) => {
                 const active =
                   activeTab === "orders" ? filter === f : subFilter === f;

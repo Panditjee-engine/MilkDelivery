@@ -99,7 +99,7 @@ const TABS: { key: TabKey; label: string; statuses?: Status[] }[] = [
 ];
 
 const MAX_PHOTOS = 3;
-const todayStr = () => new Date().toISOString().split("T")[0];
+const todayStr = () => localTaskDate();
 const fmtDate = (x?: string | null) =>
   x ? new Date(x).toLocaleString("en-IN") : "";
 const isOverdue = (it: WorkAssignment) =>
@@ -1347,3 +1347,4 @@ const s = StyleSheet.create({
   },
   dialog: { backgroundColor: C.white, borderRadius: 18, padding: 18 },
 });
+import { localTaskDate } from '../../src/utils/localTaskDate';

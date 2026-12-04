@@ -34,6 +34,8 @@ const GRID_GAP = 12;
 const CARD_WIDTH = (SCREEN_WIDTH - 40 - GRID_GAP) / 2;
 const DAIRY_CATEGORIES = ["milk", "dairy"];
 const CATEGORY_PRIORITY: Record<string, number> = { milk: 0, dairy: 1 };
+const safeText = (value: unknown) => typeof value === 'string' ? value.trim() : '';
+const searchProducts = (value: any) => (Array.isArray(value) ? value : []).filter(p => p && typeof p === 'object' && typeof p.id === 'string').map(p => ({...p, name: safeText(p.name), category: safeText(p.category), unit: safeText(p.unit), description: safeText(p.description)}));
 const weekDays = [
   { value: 0, label: "M" },
   { value: 1, label: "T" },
@@ -109,7 +111,7 @@ function ProductSearchCard({
       </View>
       <View style={s.productBody}>
         <NewProductBadge product={product} />
-        <Text style={s.productName} numberOfLines={2}>{product.name}</Text>
+        <Text style={s.productName} numberOfLines={2}>{safeText(product.name) || 'Unnamed product'}</Text>
         <View style={s.productFooter}>
           <Text style={[s.price, { color: theme.accent }]}>₹{product.price}</Text>
           <Text style={[s.unit, { color: theme.accent + "99" }]}>{formatUnit(product.unit)}</Text>
@@ -165,8 +167,9 @@ export default function ProductSearchScreen() {
 
   useProductVisibilitySync((user as any)?.admin_id ?? (user as any)?.referral_admin_id, async () => {
     const rows = await api.getCatalogProducts((user as any)?.admin_id ?? (user as any)?.referral_admin_id);
-    setProducts(rows);
-    setSelectedProduct(previous => previous ? rows.find(row => row.id === previous.id) || null : null);
+    const normalized = searchProducts(rows);
+    setProducts(normalized);
+    setSelectedProduct(previous => previous ? normalized.find(row => row.id === previous.id) || null : null);
   });
 
   const loadData = useCallback(async () => {
@@ -177,9 +180,9 @@ export default function ProductSearchScreen() {
         api.getCategories(),
         api.getProductSearchHistory().catch(() => []),
       ]);
-      setProducts(Array.isArray(productData) ? productData : []);
-      setCategories(Array.isArray(categoryData) ? categoryData : []);
-      setRecentSearches(Array.isArray(recentRaw) ? recentRaw : []);
+      setProducts(searchProducts(productData));
+      setCategories(Array.isArray(categoryData) ? categoryData.filter(c => typeof c === 'string' && c.trim()) : []);
+      setRecentSearches(Array.isArray(recentRaw) ? recentRaw.filter(q => typeof q === 'string' && q.trim()) : []);
     } catch (error) {
       console.error("Product search load failed:", error);
     } finally {
@@ -456,7 +459,7 @@ export default function ProductSearchScreen() {
             <View style={s.sheetHandle} />
             <View style={s.sheetHeader}>
               <View style={{ flex: 1 }}>
-                <Text style={s.sheetTitle}>{selectedProduct?.name}</Text>
+                <Text style={s.sheetTitle}>{safeText(selectedProduct?.name) || 'Unnamed product'}</Text>
                 <Text style={s.sheetSub}>
                   ₹{selectedProduct?.price} · {formatUnit(selectedProduct?.unit)}
                 </Text>
