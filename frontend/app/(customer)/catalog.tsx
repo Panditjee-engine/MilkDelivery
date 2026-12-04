@@ -146,7 +146,7 @@ type PaymentMethodSettings = {
 
 const DEFAULT_PAYMENT_METHODS: PaymentMethodSettings = {
   wallet: true,
-  online: true,
+  online: false,
   cash_on_delivery: false,
 };
 
@@ -154,7 +154,6 @@ function getFirstEnabledPaymentMethod(
   settings: PaymentMethodSettings,
 ): PaymentMethod {
   if (settings.wallet) return "wallet";
-  if (settings.online) return "online";
   return "cash_on_delivery";
 }
 
@@ -162,6 +161,7 @@ function normalizePaymentMethods(settings: any): PaymentMethodSettings {
   return {
     ...DEFAULT_PAYMENT_METHODS,
     ...(settings?.payment_methods || settings || {}),
+    online: false,
   };
 }
 

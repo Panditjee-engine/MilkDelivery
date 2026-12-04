@@ -1211,7 +1211,7 @@ class ApiService {
       silentErrorLog: true,
     });
   }
-
+//product wishlist
   async toggleWishlist(product_id: string): Promise<WishlistToggleResult> {
     return this.fetchRequest<WishlistToggleResult>(
       `/wishlist/${encodeURIComponent(product_id)}/toggle`,
@@ -1243,6 +1243,20 @@ class ApiService {
       { silentErrorLog: true },
     );
   }
+
+  //gaumali wishlist
+  async toggleServiceWishlist(service_id: string) {
+  return this.fetchRequest<{ success: boolean; wishlisted: boolean; service_id: string }>(
+    `/wishlist/services/${encodeURIComponent(service_id)}/toggle`,
+    { method: "POST", silentErrorLog: true },
+  );
+}
+
+async getServiceWishlistIds(): Promise<string[]> {
+  return this.fetchRequest<string[]>("/wishlist/services/ids", {
+    silentErrorLog: true,
+  });
+}
 
   async updateProfile(data: any) {
     return this.request<any>("/auth/profile", {
