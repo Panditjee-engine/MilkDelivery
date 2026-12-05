@@ -161,7 +161,7 @@ function normalizePaymentMethods(settings: any): PaymentMethodSettings {
   return {
     ...DEFAULT_PAYMENT_METHODS,
     ...(settings?.payment_methods || settings || {}),
-    online: false,
+   // online: false,
   };
 }
 
