@@ -35,6 +35,7 @@ import {
   Alert,
   NativeModules,
   AppState,
+   Platform,
 } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
 import { useProductVisibilitySync } from "../../src/hooks/useProductVisibilitySync";
@@ -77,8 +78,7 @@ import {
 const SCREEN_WIDTH = Dimensions.get("window").width;
 const GRID_PADDING = 20;
 const GRID_GAP = 12;
-const CARD_WIDTH = Math.floor((SCREEN_WIDTH - GRID_PADDING * 2 - GRID_GAP) / 2);
-const IMG_W = CARD_WIDTH - 2;
+const CARD_WIDTH = Math.floor((SCREEN_WIDTH - GRID_PADDING * 2 - GRID_GAP) / 2); 
 const NEW_BANNER_WIDTH = SCREEN_WIDTH;
 const BANNER_H = 240; // banner height below the status bar; adjust to taste
 const DAIRY_CATEGORIES = ["milk", "dairy"];
@@ -161,7 +161,7 @@ function normalizePaymentMethods(settings: any): PaymentMethodSettings {
   return {
     ...DEFAULT_PAYMENT_METHODS,
     ...(settings?.payment_methods || settings || {}),
-   // online: false,
+    online: false,
   };
 }
 
@@ -606,8 +606,8 @@ function MiniCalendar({
                   calS.day,
                   (isS || isE) && { color: "#fff", fontWeight: "800" },
                   isTod &&
-                  !isS &&
-                  !isE && { color: accentColor, fontWeight: "700" },
+                    !isS &&
+                    !isE && { color: accentColor, fontWeight: "700" },
                 ]}
               >
                 {day}
@@ -1211,7 +1211,6 @@ const ssS = StyleSheet.create({
 function ProductCard({
   product,
   onOpenDetails,
-  onBuyOnce,
   onSubscribe,
   onAddToCart,
   cartQty,
@@ -1224,9 +1223,9 @@ function ProductCard({
 }: {
   product: any;
   onOpenDetails: () => void;
-  onBuyOnce: () => void;
-  onSubscribe: () => void;
-  onAddToCart: () => void;
+  onSubscribe: (qty: number) => void;
+  onAddToCart: (qty: number) => void;
+  onBuyOnce?: () => void; // no longer used by the card
   cartQty: number;
   cutoffRule?: OrderCutoffRule | null;
   deliveryWindow?: DeliveryWindowRule | null;
@@ -1240,11 +1239,25 @@ function ProductCard({
   const noStock = !product.is_available || productStock(product) === 0;
 
   const purchaseType = product.purchase_type || "both";
-  const showOnce =
-    purchaseType === "one_time" || (purchaseType === "both" && isDairy);
-  const showSub =
+  const canOnce = purchaseType === "one_time" || purchaseType === "both";
+  const canSub =
     purchaseType === "subscription" || (purchaseType === "both" && isDairy);
-  const showAdd = purchaseType === "both" && !isDairy;
+
+  const [mode, setMode] = useState<"once" | "sub">(canOnce ? "once" : "sub");
+  const [qty, setQty] = useState(1);
+  const isSub = mode === "sub" && canSub;
+  const maxQty = productStock(product, Infinity);
+
+  const cardW = CARD_WIDTH;
+  const imgW = cardW - 2;
+  const imgH = 100;
+
+  const basePrice = Number(product.price) || 0;
+  const discountPct = Number(product.subscription_discount_percent) || 0;
+  const subPrice =
+    discountPct > 0 ? basePrice * (1 - discountPct / 100) : basePrice;
+  const shownPrice = isSub ? subPrice : basePrice;
+  const money = (n: number) => `₹${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
   const images = [product.image, ...(product.images || [])].filter(
     Boolean,
@@ -1255,17 +1268,25 @@ function ProductCard({
   const cutoffPassed = isOrderCutoffPassed(cutoffRule);
   const deliveryText = getDeliveryWindowBadgeText(deliveryWindow);
 
+  const desc = String(
+    product.short_description || product.description || "",
+  ).trim();
+  const subLine = [desc, formatUnit(product.unit)].filter(Boolean).join(" · ");
+
+  const stop = (e: any) => e?.stopPropagation?.();
+
   return (
     <TouchableOpacity
       style={[
         cardS.card,
-        compact && { width: Math.min(140, CARD_WIDTH) },
+        { width: cardW },
         cutoffText && cardS.cutoffCard,
         cutoffPassed && cardS.cutoffCardBlocked,
       ]}
-      activeOpacity={0.88}
+      activeOpacity={0.92}
       onPress={onOpenDetails}
     >
+      {/* ── Image ── */}
       <View style={[cardS.imgBox, { backgroundColor: theme.bg }]}>
         {images.length > 0 ? (
           <>
@@ -1274,16 +1295,16 @@ function ProductCard({
               pagingEnabled
               nestedScrollEnabled
               showsHorizontalScrollIndicator={false}
-              style={{ width: IMG_W, height: 112 }}
+              style={{ width: imgW, height: imgH }}
               onMomentumScrollEnd={(e) =>
-                setImgIndex(Math.round(e.nativeEvent.contentOffset.x / IMG_W))
+                setImgIndex(Math.round(e.nativeEvent.contentOffset.x / imgW))
               }
             >
               {images.map((uri, i) => (
                 <TouchableWithoutFeedback key={i} onPress={onOpenDetails}>
                   <Image
                     source={{ uri }}
-                    style={{ width: IMG_W, height: 112 }}
+                    style={{ width: imgW, height: imgH }}
                     resizeMode="cover"
                   />
                 </TouchableWithoutFeedback>
@@ -1304,209 +1325,188 @@ function ProductCard({
           <View
             style={[cardS.iconBox, { backgroundColor: theme.accent + "18" }]}
           >
-            <Ionicons name={theme.icon as any} size={22} color={theme.accent} />
+            <Ionicons name={theme.icon as any} size={34} color={theme.accent} />
           </View>
         )}
-        {noStock && (
-          <View style={cardS.oosBadge}>
-            <Text style={cardS.oosTxt}>Out of stock</Text>
-          </View>
-        )}
-        {cutoffText ? (
-          <View
-            style={[
-              cardS.cutoffRibbon,
-              cutoffPassed && cardS.cutoffRibbonBlocked,
-            ]}
-          >
-            <Ionicons
-              name={cutoffPassed ? "alert-circle" : "time"}
-              size={10}
-              color="#fff"
-            />
-            <Text style={cardS.cutoffRibbonText} numberOfLines={1}>
-              {cutoffText}
-            </Text>
-          </View>
-        ) : null}
-        {deliveryText && !cutoffText ? (
-          <View style={cardS.deliveryRibbon}>
-            <Ionicons name="bicycle" size={10} color="#fff" />
-            <Text style={cardS.deliveryRibbonText} numberOfLines={1}>
-              {deliveryText}
-            </Text>
-          </View>
-        ) : null}
-        {showSub && !noStock && (
-          <View style={cardS.subBadge}>
-            <Ionicons name="repeat-outline" size={8} color="#fff" />
-          </View>
-        )}
-        {showAdd && cartQty > 0 && (
-          <View style={[cardS.qtyBadge, { backgroundColor: theme.accent }]}>
-            <Text style={cardS.qtyBadgeTxt}>{cartQty}</Text>
-          </View>
-        )}
+
+        <View style={cardS.badgeSlot} pointerEvents="none">
+          <NewProductBadge product={product} />
+        </View>
+
         <TouchableOpacity
           style={cardS.heartBtn}
           activeOpacity={0.8}
           hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
-          onPress={(event) => {
-            event.stopPropagation?.();
+          onPress={(e) => {
+            stop(e);
             onToggleWishlist?.();
           }}
         >
           <Ionicons
             name={isWishlisted ? "heart" : "heart-outline"}
-            size={15}
-            color={isWishlisted ? "#EF4444" : "#555"}
+            size={18}
+            color={isWishlisted ? "#EF4444" : "#333"}
           />
         </TouchableOpacity>
+
+                {rating && rating.total > 0 ? (
+          <View style={cardS.imgRating} pointerEvents="none">
+            <Ionicons name="star" size={9} color="#FBBF24" />
+            <Text style={cardS.imgRatingTxt}>{rating.average.toFixed(1)}</Text>
+          </View>
+        ) : null}
+
+        {noStock && (
+          <View style={cardS.oosBadge}>
+            <Text style={cardS.oosTxt}>Out of stock</Text>
+          </View>
+        )}
+        {!noStock && cartQty > 0 && (
+          <View style={cardS.cartBadge}>
+            <Ionicons name="cart" size={10} color="#fff" />
+            <Text style={cardS.cartBadgeTxt}>{cartQty} in cart</Text>
+          </View>
+        )}
       </View>
+
+           {/* ── Body ── */}
       <View style={cardS.body}>
-        <NewProductBadge product={product} />
-        <View style={cardS.nameRow}>
-          <Text style={cardS.name} numberOfLines={2}>
+        <View style={cardS.titleRow}>
+          <Text style={cardS.name} numberOfLines={1}>
             {product.name}
           </Text>
-          {rating && rating.total > 0 ? (
-            <View style={cardS.ratingPill}>
-              <Ionicons name="star" size={9} color="#F59E0B" />
-              <Text style={cardS.ratingTxt}>{rating.average.toFixed(1)}</Text>
-            </View>
-          ) : null}
+          <View style={cardS.priceCol}>
+            <Text style={cardS.price}>{money(shownPrice)}</Text>
+            {isSub && discountPct > 0 && (
+              <Text style={cardS.oldPrice}>{money(basePrice)}</Text>
+            )}
+          </View>
         </View>
-        <View style={cardS.priceRow}>
-          <Text style={[cardS.price, { color: theme.accent }]}>
-            ₹{product.price}
-          </Text>
-          <Text style={[cardS.unit, { color: theme.accent + "88" }]}>
-            {formatUnit(product.unit)}
-          </Text>
-        </View>
+
         {cutoffText ? (
-          <View
-            style={[
-              cardS.cutoffBadge,
-              cutoffPassed && cardS.cutoffBadgeBlocked,
-            ]}
+          <Text
+            style={[cardS.metaTxt, cutoffPassed && { color: T.red }]}
+            numberOfLines={1}
           >
-            <Ionicons
-              name={cutoffPassed ? "alert-circle-outline" : "time-outline"}
-              size={9}
-              color={cutoffPassed ? T.red : T.amber}
-            />
-            <Text
-              style={[
-                cardS.cutoffText,
-                cutoffPassed && cardS.cutoffTextBlocked,
-              ]}
-              numberOfLines={1}
-            >
-              {cutoffText}
-            </Text>
-          </View>
+            {cutoffText}
+          </Text>
+        ) : deliveryText ? (
+          <Text style={[cardS.metaTxt, { color: T.green }]} numberOfLines={1}>
+            {deliveryText}
+          </Text>
         ) : null}
-        {deliveryText ? (
-          <View style={cardS.deliveryBadge}>
-            <Ionicons name="bicycle-outline" size={10} color={T.green} />
-            <Text style={cardS.deliveryText} numberOfLines={1}>
-              {deliveryText}
-            </Text>
-          </View>
-        ) : null}
-      </View>
-      {noStock ? (
-        <View style={cardS.actionRow}>
-          <View style={cardS.oosBtn}>
-            <Text style={cardS.oosBtnTxt}>Out of Stock</Text>
-          </View>
-        </View>
-      ) : showAdd ? (
-        <View style={cardS.actionRow}>
-          <TouchableOpacity
-            style={[cardS.fullBtn, { backgroundColor: theme.accent }]}
-            onPress={(event) => {
-              event.stopPropagation?.();
-              onAddToCart();
-            }}
-            activeOpacity={0.7}
-          >
-            <Ionicons name="add" size={12} color="#fff" />
-            <Text style={cardS.fullTxt}>Add</Text>
-          </TouchableOpacity>
-        </View>
-      ) : (
-        <View style={cardS.actionRow}>
-          {showOnce && (
+
+        {canOnce && canSub && (
+          <View style={cardS.toggle}>
             <TouchableOpacity
-              style={[cardS.halfBtn, cardS.onceBtn]}
-              onPress={(event) => {
-                event.stopPropagation?.();
-                onBuyOnce();
+              style={[cardS.opt, !isSub && cardS.optActive]}
+              activeOpacity={0.85}
+              onPress={(e) => {
+                stop(e);
+                setMode("once");
               }}
-              activeOpacity={0.7}
             >
-              <Text
-                style={[cardS.halfTxt, cardS.actionTextEllipsis, { color: "#fff" }]}
-                numberOfLines={1}
-                ellipsizeMode="tail"
-              >
-              Add to cart
+              <Text style={cardS.optTitle} numberOfLines={1}>
+                One-time
+              </Text>
+              <Text style={cardS.optSub} numberOfLines={1}>
+                {money(basePrice)}
               </Text>
             </TouchableOpacity>
-          )}
-          {showSub && (
             <TouchableOpacity
-              style={[cardS.halfBtn, { backgroundColor: T.amber }]}
-              onPress={(event) => {
-                event.stopPropagation?.();
-                onSubscribe();
+              style={[cardS.opt, isSub && cardS.optActive]}
+              activeOpacity={0.85}
+              onPress={(e) => {
+                stop(e);
+                setMode("sub");
               }}
-              activeOpacity={0.7}
             >
-              <Text
-                style={[
-                  cardS.halfTxt,
-                  cardS.actionTextEllipsis,
-                  { color: "#fff" },
-                ]}
-                numberOfLines={1}
-                ellipsizeMode="tail"
-              >
+              <Text style={cardS.optTitle} numberOfLines={1}>
                 Subscribe
               </Text>
+              <Text style={cardS.optSub} numberOfLines={1}>
+                {money(subPrice)}
+                {discountPct > 0 ? ` · -${discountPct}%` : ""}
+              </Text>
             </TouchableOpacity>
-          )}
-        </View>
-      )}
+          </View>
+        )}
+      </View>
+
+      {/* ── Actions ── */}
+      <View style={cardS.actions}>
+        {noStock ? (
+          <View style={[cardS.mainBtn, cardS.mainBtnOff]}>
+            <Text style={cardS.mainBtnOffTxt}>Out of Stock</Text>
+          </View>
+        ) : (
+          <>
+            <View style={cardS.stepper}>
+              <TouchableOpacity
+                hitSlop={8}
+                onPress={(e) => {
+                  stop(e);
+                  setQty((q) => Math.max(1, q - 1));
+                }}
+              >
+                <Ionicons name="remove" size={12} color={T.text} />
+              </TouchableOpacity>
+              <Text style={cardS.stepNum}>{qty}</Text>
+              <TouchableOpacity
+                hitSlop={8}
+                onPress={(e) => {
+                  stop(e);
+                  if (qty >= maxQty) {
+                    alert(`Only ${maxQty} available`);
+                    return;
+                  }
+                  setQty((q) => q + 1);
+                }}
+              >
+                <Ionicons name="add" size={12} color={T.text} />
+              </TouchableOpacity>
+            </View>
+
+            <TouchableOpacity
+              style={cardS.mainBtn}
+              activeOpacity={0.85}
+              onPress={(e) => {
+                stop(e);
+                if (isSub) onSubscribe(qty);
+                else onAddToCart(qty);
+              }}
+            >
+              <Ionicons
+                name={isSub ? "repeat" : "cart-outline"}
+                size={12}
+                color="#fff"
+              />
+              <Text style={cardS.mainBtnTxt} numberOfLines={1}>
+                {isSub ? "Subscribe" : "Add"}
+              </Text>
+            </TouchableOpacity>
+          </>
+        )}
+      </View>
     </TouchableOpacity>
   );
 }
+
 const cardS = StyleSheet.create({
   card: {
-    width: CARD_WIDTH,
     backgroundColor: T.surface,
-    borderRadius: T.radius.md,
+    borderRadius: 14,
     overflow: "hidden",
     borderWidth: 1,
     borderColor: "transparent",
     shadowColor: "#000",
-    shadowOpacity: 0.04,
+    shadowOpacity: 0.05,
     shadowRadius: 8,
     elevation: 2,
   },
-  cutoffCard: {
-    borderColor: T.amberBorder,
-    shadowColor: T.amber,
-    shadowOpacity: 0.16,
-  },
-  cutoffCardBlocked: {
-    borderColor: "#FECACA",
-    shadowColor: T.red,
-  },
-  imgBox: { height: 76, justifyContent: "center", alignItems: "center" },
-  img: { width: "100%", height: "100%" },
+  cutoffCard: { borderColor: T.amberBorder },
+  cutoffCardBlocked: { borderColor: "#FECACA" },
+  imgBox: { height: 100, justifyContent: "center", alignItems: "center" },
   iconBox: {
     width: 44,
     height: 44,
@@ -1514,215 +1514,58 @@ const cardS = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+  badgeSlot: { position: "absolute", top: 6, left: 6, maxWidth: "65%", zIndex: 2 },
+  heartBtn: {
+    position: "absolute",
+    top: 6,
+    right: 6,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: "#fff",
+    justifyContent: "center",
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOpacity: 0.12,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  imgRating: {
+    position: "absolute",
+    top: 34,
+    right: 6,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 2,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    borderRadius: 999,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+  },
+  imgRatingTxt: { fontSize: 9.5, fontWeight: "800", color: "#fff" },
   oosBadge: {
     position: "absolute",
     bottom: 5,
-    left: 5,
-    backgroundColor: "rgba(0,0,0,0.45)",
+    left: 6,
+    backgroundColor: "rgba(0,0,0,0.55)",
     paddingHorizontal: 5,
     paddingVertical: 2,
     borderRadius: 5,
   },
   oosTxt: { color: "#fff", fontSize: 8, fontWeight: "700" },
-  cutoffRibbon: {
+  cartBadge: {
     position: "absolute",
-    top: 6,
+    bottom: 5,
     left: 6,
-    right: 24,
     flexDirection: "row",
     alignItems: "center",
     gap: 3,
-    backgroundColor: T.amber,
-    paddingHorizontal: 7,
-    paddingVertical: 4,
-    borderRadius: 8,
-    shadowColor: "#000",
-    shadowOpacity: 0.18,
-    shadowRadius: 5,
-    elevation: 3,
-  },
-  cutoffRibbonBlocked: { backgroundColor: T.red },
-  cutoffRibbonText: {
-    flex: 1,
-    color: "#fff",
-    fontSize: 8.5,
-    fontWeight: "900",
-  },
-  deliveryRibbon: {
-    position: "absolute",
-    top: 6,
-    left: 6,
-    right: 24,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 3,
-    backgroundColor: T.green,
-    paddingHorizontal: 7,
-    paddingVertical: 4,
-    borderRadius: 8,
-    shadowColor: "#000",
-    shadowOpacity: 0.18,
-    shadowRadius: 5,
-    elevation: 3,
-  },
-  deliveryRibbonText: {
-    flex: 1,
-    color: "#fff",
-    fontSize: 8.5,
-    fontWeight: "900",
-  },
-  subBadge: {
-    position: "absolute",
-    top: 5,
-    right: 5,
-    backgroundColor: T.amber,
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  qtyBadge: {
-    position: "absolute",
-    top: 5,
-    right: 5,
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  qtyBadgeTxt: { fontSize: 9, fontWeight: "800", color: "#fff" },
-  body: { padding: 6, paddingBottom: 4 },
-  nameRow: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 5,
-    marginBottom: 5,
-  },
-  name: {
-    flex: 1,
-    minHeight: 32,
-    fontSize: 12,
-    fontWeight: "700",
-    color: T.text,
-    lineHeight: 16,
-  },
-
-  ratingPill: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 2,
-    backgroundColor: "#FFFBEB",
-    borderWidth: 1,
-    borderColor: "#FDE68A",
-    borderRadius: T.radius.full,
+    backgroundColor: Colors.primary,
     paddingHorizontal: 5,
     paddingVertical: 2,
-    marginTop: 1,
+    borderRadius: 5,
   },
-  ratingTxt: { fontSize: 9, fontWeight: "900", color: "#B45309" },
-  priceRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  price: { fontSize: 14, fontWeight: "800" },
-  unit: { fontSize: 9, fontWeight: "600" },
-  cutoffBadge: {
-    marginTop: 6,
-    alignSelf: "flex-start",
-    maxWidth: "100%",
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 3,
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderRadius: T.radius.full,
-    backgroundColor: T.amberLight,
-    borderWidth: 1,
-    borderColor: T.amberBorder,
-  },
-  cutoffBadgeBlocked: {
-    backgroundColor: T.redLight,
-    borderColor: "#FECACA",
-  },
-  cutoffText: {
-    flexShrink: 1,
-    fontSize: 8.5,
-    fontWeight: "900",
-    color: T.amber,
-  },
-  cutoffTextBlocked: { color: T.red },
-  deliveryBadge: {
-    marginTop: 6,
-    alignSelf: "flex-start",
-    maxWidth: "100%",
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 3,
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderRadius: T.radius.full,
-    backgroundColor: T.greenLight,
-    borderWidth: 1,
-    borderColor: "#BBF7D0",
-  },
-  deliveryText: {
-    flexShrink: 1,
-    fontSize: 8.5,
-    fontWeight: "900",
-    color: T.green,
-  },
-  actionRow: {
-    flexDirection: "row",
-    gap: 5,
-    paddingHorizontal: 6,
-    paddingBottom: 10,
-    paddingTop: 2,
-  },
-  halfBtn: {
-    flex: 1,
-    minWidth: 0,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 3,
-    paddingVertical: 6,
-    paddingHorizontal: 2,
-    borderRadius: T.radius.sm,
-  },
-  halfOutline: { borderWidth: 1.5, backgroundColor: "transparent" },
-  onceBtn: {
-    backgroundColor: T.green,
-    borderWidth: 1,
-    borderColor: "#15803D",
-    shadowColor: T.green,
-    shadowOpacity: 0.22,
-    shadowRadius: 5,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
-  },
-  halfTxt: { fontSize: 10, fontWeight: "800" },
-  actionTextEllipsis: { flexShrink: 1, maxWidth: "100%" },
-  fullBtn: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 3,
-    paddingVertical: 7,
-    borderRadius: T.radius.sm,
-  },
-  fullTxt: { fontSize: 11, fontWeight: "800", color: "#fff" },
-  oosBtn: {
-    flex: 1,
-    paddingVertical: 7,
-    borderRadius: T.radius.sm,
-    backgroundColor: "#F0EFED",
-    alignItems: "center",
-  },
-  oosBtnTxt: { fontSize: 10, fontWeight: "700", color: T.faint },
+  cartBadgeTxt: { color: "#fff", fontSize: 8, fontWeight: "800" },
   imgDots: {
     position: "absolute",
     bottom: 5,
@@ -1739,21 +1582,79 @@ const cardS = StyleSheet.create({
     backgroundColor: "rgba(255,255,255,0.55)",
   },
   imgDotActive: { backgroundColor: "#fff", width: 12 },
-  heartBtn: {
-    position: "absolute",
-    right: 6,
-    bottom: 6,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: "#fff",
-    justifyContent: "center",
+
+  body: { paddingHorizontal: 8, paddingTop: 8, gap: 4 },
+  titleRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "center",
-    shadowColor: "#000",
-    shadowOpacity: 0.15,
-    shadowRadius: 4,
-    elevation: 3,
+    gap: 6,
   },
+  name: { flex: 1, fontSize: 12, fontWeight: "700", color: T.text },
+  priceCol: { alignItems: "flex-end" },
+  price: { fontSize: 15, fontWeight: "900", color: T.text },
+  oldPrice: {
+    fontSize: 9.5,
+    color: T.faint,
+    textDecorationLine: "line-through",
+  },
+  metaTxt: { fontSize: 9, fontWeight: "700", color: T.amber },
+
+  toggle: {
+    flexDirection: "row",
+    gap: 2,
+    padding: 2,
+    borderRadius: 8,
+    backgroundColor: "#F4F2EE",
+  },
+  opt: {
+    flex: 1,
+    paddingVertical: 3,
+    paddingHorizontal: 5,
+    borderRadius: 6,
+  },
+  optActive: {
+    backgroundColor: "#fff",
+    borderWidth: 1,
+    borderColor: "#E6E2D9",
+  },
+  optTitle: { fontSize: 9.5, fontWeight: "800", color: T.text },
+  optSub: { fontSize: 9, color: T.muted, marginTop: 1 },
+
+  actions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    padding: 8,
+    paddingTop: 6,
+  },
+  stepper: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: 58,
+    height: 28,
+    paddingHorizontal: 7,
+    borderRadius: 10,
+    backgroundColor: "#F4F2EE",
+    borderWidth: 1,
+    borderColor: T.border,
+  },
+  stepNum: { fontSize: 12, fontWeight: "800", color: T.text },
+  mainBtn: {
+    flex: 1,
+    height: 28,
+    borderRadius: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 3,
+    paddingHorizontal: 4,
+    backgroundColor: Colors.primary,
+  },
+  mainBtnTxt: { fontSize: 10.5, fontWeight: "800", color: "#fff", flexShrink: 1 },
+  mainBtnOff: { backgroundColor: "#E9E7E3" },
+  mainBtnOffTxt: { fontSize: 10, fontWeight: "800", color: T.faint },
 });
 
 // ─── Category Section
@@ -1778,8 +1679,8 @@ function CategorySection({
   label: string;
   items: any[];
   onBuyOnce: (i: any) => void;
-  onSubscribe: (i: any) => void;
-  onAddToCart: (i: any) => void;
+  onSubscribe: (i: any, qty?: number) => void;
+  onAddToCart: (i: any, qty?: number) => void;
   onOpenDetails: (i: any) => void;
   cart: CartItem[];
   cutoffRules: OrderCutoffRule[];
@@ -1835,9 +1736,9 @@ function CategorySection({
               compact={!expanded}
               cartQty={qty}
               onOpenDetails={() => onOpenDetails(item)}
-              onBuyOnce={() => onBuyOnce(item)}
-              onSubscribe={() => onSubscribe(item)}
-              onAddToCart={() => onAddToCart(item)}
+                   onBuyOnce={() => onBuyOnce(item)}
+              onSubscribe={(qty) => onSubscribe(item, qty)}
+              onAddToCart={(qty) => onAddToCart(item, qty)}
               cutoffRule={getOrderCutoffForProduct(item, cutoffRules)}
               deliveryWindow={getDeliveryWindowForProduct(
                 item,
@@ -2053,10 +1954,11 @@ const qS = StyleSheet.create({
   divLine: { height: 1, backgroundColor: T.border, marginVertical: 10 },
 });
 
-// ─── Subscribe Modal ─────────────────────────────────────────────────────────
+// ─── Subscribe Modal 
 function SubscribeModal({
   visible,
   product,
+   initialQty,
   walletBalance,
   paymentMethods,
   cutoffRules,
@@ -2068,6 +1970,7 @@ function SubscribeModal({
 }: {
   visible: boolean;
   product: any;
+    initialQty?: number;
   walletBalance: number;
   paymentMethods: PaymentMethodSettings;
   cutoffRules: OrderCutoffRule[];
@@ -2096,13 +1999,13 @@ function SubscribeModal({
   const loyalty = useLoyaltyQuote(
     product
       ? [
-        {
-          product_id: resolveProductId(product),
-          quantity: qty,
-          price: unitPrice,
-          amount: unitPrice * qty,
-        },
-      ]
+          {
+            product_id: resolveProductId(product),
+            quantity: qty,
+            price: unitPrice,
+            amount: unitPrice * qty,
+          },
+        ]
       : [],
   );
   const total = loyalty.data?.total ?? unitPrice * qty;
@@ -2124,8 +2027,8 @@ function SubscribeModal({
         prevVisibleRef.current = visible;
         return;
       }
-      setStep(1);
-      setQty(1);
+            setStep(1);
+      setQty(initialQty ?? 1);
       setPattern("daily");
       setCustomDays([]);
       setSlot(isServiceProduct(product) ? "06:00-07:00" : "morning");
@@ -2311,7 +2214,7 @@ function SubscribeModal({
         Alert.alert(
           "Order cut-off time passed",
           e?.message ||
-          "Please place this order before the product cut-off time.",
+            "Please place this order before the product cut-off time.",
           [{ text: "Got it" }],
         );
         return;
@@ -2710,28 +2613,28 @@ function SubscribeModal({
                       "Schedule",
                       subscriptionPatterns.find((p) => p.value === pattern)
                         ?.label +
-                      (pattern === "custom" && customDays.length > 0
-                        ? ` · ${customDays.map((d) => weekDays[d].label).join(", ")}`
-                        : ""),
+                        (pattern === "custom" && customDays.length > 0
+                          ? ` · ${customDays.map((d) => weekDays[d].label).join(", ")}`
+                          : ""),
                     ],
                     [
                       "Slot",
                       isServiceProduct(product)
                         ? slot
                         : DELIVERY_SLOTS.find((s) => s.value === slot)?.label +
-                        " (" +
-                        DELIVERY_SLOTS.find((s) => s.value === slot)?.time +
-                        ")",
+                          " (" +
+                          DELIVERY_SLOTS.find((s) => s.value === slot)?.time +
+                          ")",
                     ],
                     ["Start", formatDate(startDate ?? "")],
                     ["End", endDate ? formatDate(endDate) : "Open-ended"],
                     ...(deliveries > 0
                       ? [
-                        [
-                          "Deliveries",
-                          `~${deliveries}${!endDate ? " (est.)" : ""}`,
-                        ],
-                      ]
+                          [
+                            "Deliveries",
+                            `~${deliveries}${!endDate ? " (est.)" : ""}`,
+                          ],
+                        ]
                       : []),
                   ].map(([k, v]) => (
                     <View key={k} style={reviewS.row}>
@@ -3243,25 +3146,25 @@ function PaymentMethodSelector({
     sub: string;
     icon: keyof typeof Ionicons.glyphMap;
   }> = [
-      {
-        key: "wallet",
-        title: "Wallet",
-        sub: `Balance ₹${walletBalance.toFixed(2)}`,
-        icon: "wallet-outline",
-      },
-      {
-        key: "online",
-        title: "Online",
-        sub: "UPI, card, netbanking",
-        icon: "card-outline",
-      },
-      {
-        key: "cash_on_delivery",
-        title: "Cash on Delivery",
-        sub: "Pay at delivery",
-        icon: "cash-outline",
-      },
-    ];
+    {
+      key: "wallet",
+      title: "Wallet",
+      sub: `Balance ₹${walletBalance.toFixed(2)}`,
+      icon: "wallet-outline",
+    },
+    {
+      key: "online",
+      title: "Online",
+      sub: "UPI, card, netbanking",
+      icon: "card-outline",
+    },
+    {
+      key: "cash_on_delivery",
+      title: "Cash on Delivery",
+      sub: "Pay at delivery",
+      icon: "cash-outline",
+    },
+  ];
   const options = allOptions.filter((option) => enabledMethods[option.key]);
 
   return (
@@ -4655,12 +4558,12 @@ export default function CatalogScreen() {
       const dy = y - lastScrollY.current;
       lastScrollY.current = y;
 
-      const pastBanner = y > BANNER_H - 40;
+      const pastBanner = y > BANNER_H - 60;
       setHeaderSolid((prev) => (prev === pastBanner ? prev : pastBanner));
 
-      if (y <= 10 || dy < -4)
-        setHeaderVisible(true); // top or scrolling up
-      else if (dy > 4) setHeaderVisible(false); // scrolling down
+      if (pastBanner || y <= 10 || dy < -4)
+        setHeaderVisible(true); // keep icons visible once the strip is showing
+      else if (dy > 4) setHeaderVisible(false);
 
       // user stopped scrolling -> bring icons back
       if (idleTimer.current) clearTimeout(idleTimer.current);
@@ -4696,7 +4599,7 @@ export default function CatalogScreen() {
 
   const [subscribeVisible, setSubscribeVisible] = useState(false);
   const [subscribeProduct, setSubscribeProduct] = useState<any>(null);
-
+  const [subscribeQty, setSubscribeQty] = useState(1);
   const [existingSubVisible, setExistingSubVisible] = useState(false);
   const [existingSubProduct, setExistingSubProduct] = useState<any>(null);
   const [existingSub, setExistingSub] = useState<any>(null);
@@ -4783,15 +4686,11 @@ export default function CatalogScreen() {
   const {
     addToCartProduct,
     addToCartQty,
-    openSubscribeProduct,   // <-- add
-    openSubscribeTs,
     category: routeCategory,
     collection,
   } = useLocalSearchParams<{
     addToCartProduct?: string;
     addToCartQty?: string;
-    openSubscribeProduct?: string;   // <-- add
-    openSubscribeTs?: string;
     category?: string;
     collection?: string;
   }>();
@@ -4876,7 +4775,7 @@ export default function CatalogScreen() {
       setActiveSubscriptions(
         (subs || []).filter((s: any) => s.status === "active" || !s.status),
       );
-    } catch { }
+    } catch {}
   }, []);
 
   useEffect(() => {
@@ -4884,7 +4783,7 @@ export default function CatalogScreen() {
     api
       .getWishlistIds()
       .then((ids) => setWishlistIds(new Set((ids || []).map(String))))
-      .catch(() => { });
+      .catch(() => {});
   }, [isFocused, userId]);
 
   const fetchPaymentMethods = useCallback(async () => {
@@ -5056,13 +4955,13 @@ export default function CatalogScreen() {
     setQuickAddProduct((previous) =>
       previous
         ? rows.find((row) => getProductId(row) === getProductId(previous)) ||
-        null
+          null
         : null,
     );
     setSubscribeProduct((previous) =>
       previous
         ? rows.find((row) => getProductId(row) === getProductId(previous)) ||
-        null
+          null
         : null,
     );
   });
@@ -5219,7 +5118,7 @@ export default function CatalogScreen() {
       });
       showToast(p.name, false);
       setTimeout(() => setCartVisible(true), 400);
-    } catch { }
+    } catch {}
   }, [addToCartProduct, addToCartQty, getProductId]);
 
   const onRefresh = () => {
@@ -5290,15 +5189,15 @@ export default function CatalogScreen() {
     }
   };
 
-  const handleAddToCart = (p: any) => {
+   const handleAddToCart = (p: any, qty: number = 1) => {
     if (showCutoffPopupIfBlocked(p)) return;
+    const avail = productStock(p, Infinity);
     if (productStock(p) === 0) {
       alert("Out of stock");
       return;
     }
 
     setCart((prev) => {
-      // Check if product is already in the cart
       const productId = getProductId(p);
       if (!productId) {
         Alert.alert(
@@ -5313,28 +5212,28 @@ export default function CatalogScreen() {
 
       if (existingIndex > -1) {
         const updatedCart = [...prev];
-        const nextQty = updatedCart[existingIndex].quantity + 1;
-
-        if (nextQty > productStock(p, Infinity)) {
-          alert(`Only ${p.stock} items available`);
+        const nextQty = updatedCart[existingIndex].quantity + qty;
+        if (nextQty > avail) {
+          alert(`Only ${avail} items available`);
           return prev;
         }
-
         updatedCart[existingIndex].quantity = nextQty;
         return updatedCart;
-      } else {
-        // Add as brand new entry
-        return [
-          ...prev,
-          {
-            id: `${productId}_${Date.now()}`,
-            product: p,
-            quantity: 1,
-            pattern: "buy_once",
-            customDays: [],
-          },
-        ];
       }
+      if (qty > avail) {
+        alert(`Only ${avail} items available`);
+        return prev;
+      }
+      return [
+        ...prev,
+        {
+          id: `${productId}_${Date.now()}`,
+          product: p,
+          quantity: qty,
+          pattern: "buy_once",
+          customDays: [],
+        },
+      ];
     });
 
     showToast(p.name, false);
@@ -5398,7 +5297,7 @@ export default function CatalogScreen() {
   };
 
   // Original flow: open the subscribe modal for a new subscription
-  const startNewSubscription = (p: any) => {
+    const startNewSubscription = (p: any, qty: number = 1) => {
     if (
       !requireCustomerName(user?.name, () =>
         router.push("/(customer)/edit-profile" as any),
@@ -5410,12 +5309,13 @@ export default function CatalogScreen() {
       alert("Out of stock");
       return;
     }
+        setSubscribeQty(qty);
     setSubscribeProduct(p);
     setSubscribeVisible(true);
   };
 
   // Entry point from the product card
-  const handleSubscribe = (p: any) => {
+  const handleSubscribe = (p: any, qty: number = 1) => {
     const existing = findActiveSubscriptionForProduct(p);
     if (existing) {
       setExistingSubProduct(p);
@@ -5423,18 +5323,8 @@ export default function CatalogScreen() {
       setExistingSubVisible(true);
       return;
     }
-    startNewSubscription(p);
+    startNewSubscription(p, qty);
   };
-
-  useEffect(() => {
-    if (!openSubscribeProduct) return;
-    try {
-      const p = JSON.parse(decodeURIComponent(String(openSubscribeProduct)));
-      if (!p) return;
-      const t = setTimeout(() => handleSubscribe(p), 400);
-      return () => clearTimeout(t);
-    } catch { }
-  }, [openSubscribeTs, openSubscribeProduct]);
 
   const handleEditSubscriptionQty = async (
     qty: number,
@@ -5751,7 +5641,7 @@ export default function CatalogScreen() {
       api
         .getWallet()
         .then((w) => setWalletBalance(w.available_balance ?? w.balance ?? 0))
-        .catch(() => { });
+        .catch(() => {});
       await fetchData();
       router.push({
         pathname: "/(customer)/order-success",
@@ -5768,7 +5658,7 @@ export default function CatalogScreen() {
         Alert.alert(
           "Order cut-off time passed",
           e?.message ||
-          "Please place this order before the product cut-off time.",
+            "Please place this order before the product cut-off time.",
           [{ text: "Got it" }],
         );
         return;
@@ -6117,14 +6007,22 @@ export default function CatalogScreen() {
             onViewAll={
               !selectedCategory && !discoveryView
                 ? () => {
-                  if (item.value.startsWith("__"))
-                    setDiscoveryView(item.value);
-                  else setSelectedCategory(item.value);
-                }
+                    if (item.value.startsWith("__"))
+                      setDiscoveryView(item.value);
+                    else setSelectedCategory(item.value);
+                  }
                 : undefined
             }
           />
         )}
+      />
+          
+      <View
+        pointerEvents="none"
+        style={[
+          mainS.stripBg,
+          { height: insets.top + 52, opacity: headerSolid ? 1 : 0 },
+        ]}
       />
       <Animated.View
         pointerEvents="box-none"
@@ -6150,8 +6048,16 @@ export default function CatalogScreen() {
             activeOpacity={0.7}
             onPress={() => router.push("/(customer)/wallet" as any)}
           >
-            <Ionicons name="wallet-outline" size={15} color="#fff" />
-            <Text style={mainS.walletBtnTxt}>₹{walletBalance.toFixed(0)}</Text>
+            <Ionicons
+              name="wallet-outline"
+              size={15}
+              color={headerSolid ? T.text : "#fff"}
+            />
+            <Text
+              style={[mainS.walletBtnTxt, headerSolid && { color: T.text }]}
+            >
+              ₹{walletBalance.toFixed(0)}
+            </Text>
           </TouchableOpacity>
 
           <View style={mainS.headerBtns}>
@@ -6160,7 +6066,7 @@ export default function CatalogScreen() {
               activeOpacity={0.7}
               onPress={() => router.push("/(customer)/wishlist" as any)}
             >
-              <Ionicons name="heart-outline" size={16} color="#fff" />
+              <Ionicons name="heart-outline" size={16} color={headerSolid ? T.text : "#fff"} />
               {wishlistIds.size > 0 && (
                 <View style={[mainS.dot, { backgroundColor: "#EF4444" }]}>
                   <Text style={mainS.dotTxt}>{wishlistIds.size}</Text>
@@ -6172,14 +6078,14 @@ export default function CatalogScreen() {
               activeOpacity={0.7}
               onPress={() => router.push("/(customer)/product-search" as any)}
             >
-              <Ionicons name="search-outline" size={16} color="#fff" />
+              <Ionicons name="search-outline" size={16} color={headerSolid ? T.text : "#fff"} />
             </TouchableOpacity>
             <TouchableOpacity
               style={[mainS.bannerIconBtn, headerSolid && mainS.btnSolid]}
               activeOpacity={0.7}
               onPress={() => setSubSheetVisible(true)}
             >
-              <Ionicons name="repeat-outline" size={16} color="#fff" />
+              <Ionicons name="repeat-outline" size={16} color={headerSolid ? T.text : "#fff"} />
               {activeSubscriptions.length > 0 && (
                 <View style={[mainS.dot, { backgroundColor: T.amber }]}>
                   <Text style={mainS.dotTxt}>{activeSubscriptions.length}</Text>
@@ -6191,7 +6097,7 @@ export default function CatalogScreen() {
               activeOpacity={0.7}
               onPress={() => setCartVisible(true)}
             >
-              <Ionicons name="cart-outline" size={16} color="#fff" />
+            <Ionicons name="cart-outline" size={16} color={headerSolid ? T.text : "#fff"} />
               {cart.length > 0 && (
                 <View style={[mainS.dot, { backgroundColor: Colors.primary }]}>
                   <Text style={mainS.dotTxt}>{cart.length}</Text>
@@ -6215,8 +6121,9 @@ export default function CatalogScreen() {
       <SubscribeModal
         visible={subscribeVisible}
         product={subscribeProduct}
+        initialQty={subscribeQty}
         walletBalance={walletBalance}
-        paymentMethods={{ ...paymentMethods, online: false }} // disable online payments for subscriptions
+        paymentMethods={paymentMethods}
         cutoffRules={orderCutoffs}
         tomorrow={tomorrow}
         onClose={() => setSubscribeVisible(false)}
@@ -6380,7 +6287,20 @@ const mainS = StyleSheet.create({
     borderRadius: 3,
     backgroundColor: "rgba(255,255,255,0.5)",
   },
-  btnSolid: { backgroundColor: "rgba(17,17,17,0.85)" },
+      btnSolid: {
+    backgroundColor: "#FFFFFF",
+    borderColor: "#EBEBEB",
+  },
+  stripBg: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: "#F9F8F6", // off-white (same as T.bg)
+    borderBottomWidth: 1,
+    borderBottomColor: "#EBEBEB",
+    zIndex: 19, // just below overlayHeader (zIndex 20)
+  },
   newDotLightActive: { width: 18, backgroundColor: "#fff" },
   container: { flex: 1, backgroundColor: T.bg },
   pageHeader: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 8 },
