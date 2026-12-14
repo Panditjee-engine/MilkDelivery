@@ -20,6 +20,7 @@ import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Calendar } from "react-native-calendars";
 import { useAuth } from "../../src/contexts/AuthContext";
 import { api } from "../../src/services/api";
+import { tomorrowDate } from "../../src/utils/localTaskDate";
 import { Colors } from "../../src/constants/colors";
 import Button from "../../src/components/Button";
 import Input from "../../src/components/Input";
@@ -901,6 +902,10 @@ export default function ProfileScreen() {
   };
 
   const handleAddVacation = async () => {
+    if (startDate && startDate < tomorrowDate()) {
+      showToast("Vacation must start tomorrow or later.", "error");
+      return;
+    }
     if (!startDate || !endDate) {
       showAlert({
         icon: "calendar-outline",
@@ -952,8 +957,9 @@ export default function ProfileScreen() {
     const newStart =
       editingVac.field === "start" ? pickedDate : editingVac.start;
     const newEnd = editingVac.field === "end" ? pickedDate : editingVac.end;
-    if (newStart < localToday() && editingVac.field === "start") {
-      showToast("Start date cannot be before today.", "error");
+    if ((editingVac.field === "start" && newStart < tomorrowDate()) ||
+        (editingVac.field === "end" && newEnd < tomorrowDate())) {
+      showToast("Please select tomorrow or a later date.", "error");
       return;
     }
     if (newEnd < newStart) {
@@ -1764,10 +1770,10 @@ export default function ProfileScreen() {
                 current={pickedDate}
                 minDate={
                   editingVac.field === "start"
-                    ? localToday()
-                    : editingVac.start > localToday()
+                    ? tomorrowDate()
+                    : editingVac.start > tomorrowDate()
                       ? editingVac.start
-                      : localToday()
+                      : tomorrowDate()
                 }
                 markedDates={{
                   [pickedDate]: {
@@ -1775,7 +1781,7 @@ export default function ProfileScreen() {
                     selectedColor: Colors.primary,
                   },
                 }}
-                onDayPress={(day: any) => setPickedDate(day.dateString)}
+                onDayPress={(day: any) => { if (day.dateString >= tomorrowDate()) setPickedDate(day.dateString); }}
                 theme={{
                   todayTextColor: Colors.primary,
                   selectedDayBackgroundColor: Colors.primary,
@@ -1846,12 +1852,14 @@ export default function ProfileScreen() {
               </TouchableOpacity>
             </View>
             <Calendar
-              minDate={new Date().toISOString().split("T")[0]}
+              minDate={!selectingStart && startDate > tomorrowDate() ? startDate : tomorrowDate()}
               markedDates={getMarkedDates()}
               markingType="period"
               onDayPress={(day: any) => {
+                if (day.dateString < tomorrowDate()) return;
                 if (selectingStart) {
                   setStartDate(day.dateString);
+                  if (endDate && endDate < day.dateString) setEndDate("");
                   setSelectingStart(false);
                 } else {
                   setEndDate(day.dateString);

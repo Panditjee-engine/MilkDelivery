@@ -1,0 +1,13 @@
+# Bug Report
+- ID / title:
+- Source file and line:
+- Environment / commit / synthetic role:
+- Preconditions:
+- Reproduction command and steps:
+- Expected result:
+- Actual result:
+- Severity / priority / affected scope:
+- Sanitized JUnit/log evidence:
+- Root-cause hypothesis (not confirmed unless reproduced):
+- Fix / retest / regression reference:
+- Status:

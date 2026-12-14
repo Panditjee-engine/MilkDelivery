@@ -1,0 +1,53 @@
+const {chromium}=require('playwright');
+const fs=require('node:fs'), path=require('node:path');
+const docs=path.resolve(__dirname,'../docs/testing');
+const pages=[
+['P0 test results','Duplicate settlement fixed   /   Local verification passed', [
+['55 access and cache checks','Nine route access checks, six cache and isolation checks and forty farm manager checks passed locally. This is a targeted rerun, not 55 additional unique cases. Live services were not contacted.'],
+['18 new finance checks','Five invalid or excessive debits left INR 500 unchanged. Six simultaneous identical requests posted one entry per direction. A changed amount with the same reference returned 409. Replayed payment confirmation credited INR 75 once. Two local signature checks passed.'],
+['Refund evidence and 19 bottle checks','Eight refund cases covered orders and subscriptions. Three concurrent attempts plus a retry restored only INR 100 against INR 150 requested. No matching debit, pending online and unpaid COD gave no credit. All 19 existing deposit and review checks passed separately within the same suite.'],
+['Current run   /   49 replica checks passed','Fresh, stale and concurrent retries produced one credit per order. An interruption before the order marker rolled back both wallets. The earlier managed-cash regression was corrected and retested. The 55 access checks are included in backend totals.']]],
+['Settlement verification','P0   /   Corrected in source, not deployed',[
+['1   Reproduce locally','Run qa/run_replica.py with the backend virtual environment and a local mongod. See test_multi_order_settlement[stale] in qa/replica/test_p0.py. Use only synthetic wallets: customer INR 500 and farm INR 0.'],
+['2   Compare both ledgers','After retries for INR 100 and INR 75 the customer has INR 325 and two debits. The farm has INR 175 and two credits, not the previous INR 350 and four credits. Concurrent callbacks and original snapshots both passed.'],
+['3   Atomic settlement','The server reloads the order in a transaction and commits both ledger changes and the settlement marker together. An existing credit without a matching marker requires review. Historical live balances were not inspected or modified.'],
+['4   Checkout and recovery','A signed capture produced one paid INR 100 order without an app callback. Stock moved from 10 to 8 once. An interrupted stock write still requires review. See the next page for the limits of this test.']]],
+['Payment recovery','5 new API scenarios passed   /   Devices pending',[
+['1   Missing app callback','The real checkout and webhook routes ran against disposable MongoDB with a synthetic provider. Capture alone created one paid order. A late app confirmation and a repeated capture were tested separately. Neither duplicated the order or stock deduction.'],
+['2   Event ordering','Authorization alone created no order. Capture then completed the purchase. In another test a delayed failure after capture did not downgrade the paid intent. No real payment was initiated.'],
+['3   Recovery boundary','This covers a delivered webhook. It does not prove automatic reconciliation when both callbacks are missing. A stock-write interruption still returns review required on retry. Do not charge the customer again. Reconcile the intent against provider evidence before retrying fulfilment.'],
+['4   Android and iOS   /   NOT_TESTED','Free disk space and install Maestro. Provision separate offline QA builds with a fake payment module, synthetic signed-in customer and seeded cart. Run qa/native/checkout.yaml on each platform. Verify one order and stock delta after relaunch. No production build was launched.']]],
+['Release decision','Local tests passed. Release evidence is incomplete.',[
+['01 / First: protect access','Run the five reported access checks on the isolated release candidate. Confirm signed-out requests stop before data access, blocked accounts stay blocked, and only the owner can read vacation details. Do not use production data.'],
+['02 / Then: verify money movement','Exercise payment retries, cancellation, bottle deposits and reconciliation using synthetic orders and a disposable database. Compare the original debit, refund and final available balance.'],
+['03 / Before rollout','Finish native and browser checkout journeys, measure database-backed load, then require the QA gate on the exact release commits. Obtain owner sign-off on any unresolved P0 issue.'],
+['Evidence boundary','370 source entries, 577 route declarations and 1,308 direct database calls inventoried. 1,731 API scenarios are planned, not executed endpoint checks. Security CSV is a subset. No live DB, customer data or release deployment.']]],
+['Security and privacy','P0   /   Verify access before release',[
+['Reported routes   |   Local regression passed','Referral directory, referral lookup and farm catalog require authentication. Blank Excel template requires admin or superadmin. Vacation debug data is owner-only. Nine local tests passed, including blocked and valid owner sessions. Deployed behavior is NOT_TESTED.'],
+['Authorization   |   Remaining work','Use synthetic farms A and B. For each role test view, add, edit and delete separately. Revoke a permission while the page is open. Expect no unauthorized data, stale cached rows or database writes. Confirm allowed actions still work.'],
+['Configuration   |   Owner review','Review the fallback signing secret in core/config.py. In a disposable environment verify missing production signing configuration prevents startup. Do not store secrets in logs or test artifacts. This is a configuration concern, not evidence of compromise.'],
+['Account workflows   |   NOT_TESTED end to end','Verify OTP expiry and reuse, blocked accounts, logout and account switching. Confirm public registration cannot create privileged roles. Inspect audit entries for actor, farm, action and time.']]],
+['Orders and finance','P0   /   Prove the ledger balances',[
+['1   Checkout and refunds','Use a fake gateway and two simultaneous confirmations for one payment. Expect one order and one payment record. Cancel twice: one refund at most, never more than paid. Unpaid COD must not credit a wallet. Repeat after a timeout.'],
+['2   Subscriptions and vacations','Compare web and mobile for active, paused, cancelled and skipped records. Check IST midnight, same-day rejection and tomorrow acceptance. Confirm no delivery during vacation and no double refund when dates overlap.'],
+['3   Bottle lifecycle','First delivery: no hold. On a later day with an outstanding bottle: one INR 50 hold. Return releases it. For damage verify evidence, admin review and customer acceptance. Repeat acceptance and verify only one charge. 19 local transaction tests passed; device workflow pending.'],
+['4   Pricing and reconciliation','Check threshold minus one paisa, exact threshold and expiry. Combine loyalty and coupons; verify usage limits after failed checkout. Reconcile extra quantity and cash twice. Require a single receipt and an attributable adjustment. Full journey NOT_TESTED.']]],
+['UI and operations','P1   /   Complete the missing journeys',[
+['Browser and native','12 Chromium checks passed across desktop and narrow web. Eight utility checks and TypeScript passed. Next: install a separate QA app on clean iOS and Android devices with external traffic blocked. Exercise OTP, catalog, payment, delivery and logout. Mobile web is not a native test.'],
+['Service workflows','Verify GauMali slot conflicts and reassignment, HFC follow-up history, worker points, veterinary records, ticket attachments and invoice rendering. Use synthetic images and identities. Check denied permissions, offline retry and restored state.'],
+['Load and recovery','2,000 synthetic cache reads and 500 mocked OTP rejection requests passed. These do not measure server capacity. Agree throughput and latency budgets, ramp local HTTP traffic against disposable MongoDB, interrupt dependencies and verify recovery and ledger integrity.'],
+['Coverage and evidence','29.50% backend line coverage: isolated core, models and routes only. Replica tests excluded. Prioritize untested money and access paths over aggregate percentage. Record actual results, anonymized evidence and failing steps in the linked QA files.']]],
+['Release checklist','P0   /   Make failures block deployment',[
+['1   Pin the three sources','Configure QA_BACKEND_REPOSITORY, QA_WEB_REPOSITORY and their QA_BACKEND_REF / QA_WEB_REF commit SHAs. Use read-only checkout access. Never supply live runtime credentials to test jobs.'],
+['2   Require evidence','Run isolated-qa on a test branch. Verify backend, browser and utility results and inspect JUnit and coverage. Run replica and native checks separately until automated. Missing results are NOT_TESTED, not passes.'],
+['3   Confirm blocking behavior','Require qa-release-gate in branch protection and connect deployment to the same tested revisions. Deliberately fail a harmless test on a disposable branch; verify no deployment begins. Restore it and rerun. Remote enforcement remains NOT_TESTED.'],
+['4   Sign off','Earlier baseline: 242 isolated backend passes, 49 replica passes including the 19 skipped offline, 8 utility and 12 browser passes. TypeScript passed. No live deployment. Native checkout and production-scale capacity remain unverified.']]]];
+(async()=>{
+ const browser=await chromium.launch();
+ try{
+ const page=await browser.newPage();
+ await page.setContent(`<style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:16px/1.48 Arial;color:#183443}section{height:1122px;padding:62px;position:relative;break-after:page;border-top:12px solid #107264}section:last-child{break-after:auto}header,footer{color:#107264;font-weight:bold;font-size:14px}h1{font-size:37px;margin:30px 0 5px;line-height:1.12}h2{font-size:21px;color:#a34b24;margin:12px 0 28px}article{border-top:1px solid #bdcfcf;padding:18px 0}strong{font-size:18px}p{margin:7px 0 0}footer{position:absolute;bottom:40px}</style>`+pages.map(([title,sub,rows],i)=>`<section><header>GAUSATVA   /   QUALITY ASSURANCE</header><h1>${title}</h1><h2>${sub}</h2>${rows.map(([h,p])=>`<article><strong>${h}</strong><p>${p}</p></article>`).join('')}<footer>LOCAL EVIDENCE ONLY   /   ${i+1} OF ${pages.length}</footer></section>`).join(''));
+ if(await page.locator('section').evaluateAll(ss=>ss.some(s=>s.querySelector('article:last-of-type').getBoundingClientRect().bottom>s.querySelector('footer').getBoundingClientRect().top)))throw Error('Overflow');
+ await page.pdf({path:path.join(docs,'QA_ACTION_PLAN.pdf'),preferCSSPageSize:true,printBackground:true});
+ }finally{await browser.close()}
+})();

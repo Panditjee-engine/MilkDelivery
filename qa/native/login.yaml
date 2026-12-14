@@ -1,0 +1,14 @@
+# Use only on an isolated QA build/device with external egress disabled.
+# QA_APP_ID must identify the separately installed QA application, not production.
+appId: ${QA_APP_ID}
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Welcome to Gausatv"
+- tapOn: "Email or phone number"
+- inputText: "qa@example.invalid"
+- tapOn: "Enter your password"
+- inputText: "synthetic-password"
+- hideKeyboard
+- assertVisible: "Sign In"
+- takeScreenshot: native-login
