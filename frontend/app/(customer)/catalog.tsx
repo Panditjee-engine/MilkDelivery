@@ -35,7 +35,7 @@ import {
   Alert,
   NativeModules,
   AppState,
-   Platform,
+  Platform,
 } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
 import { useProductVisibilitySync } from "../../src/hooks/useProductVisibilitySync";
@@ -44,6 +44,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import {
   SafeAreaView,
   useSafeAreaInsets,
+  SafeAreaProvider,
 } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
@@ -78,7 +79,7 @@ import {
 const SCREEN_WIDTH = Dimensions.get("window").width;
 const GRID_PADDING = 20;
 const GRID_GAP = 12;
-const CARD_WIDTH = Math.floor((SCREEN_WIDTH - GRID_PADDING * 2 - GRID_GAP) / 2); 
+const CARD_WIDTH = Math.floor((SCREEN_WIDTH - GRID_PADDING * 2 - GRID_GAP) / 2);
 const NEW_BANNER_WIDTH = SCREEN_WIDTH;
 const BANNER_H = 240; // banner height below the status bar; adjust to taste
 const DAIRY_CATEGORIES = ["milk", "dairy"];
@@ -471,6 +472,42 @@ function formatDate(s: string): string {
 function dateToString(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
+
+const addDays = (s: string, n: number) => {
+  const d = new Date(s + "T00:00:00");
+  d.setDate(d.getDate() + n);
+  return dateToString(d);
+};
+
+const P = {
+  bg: "#FFF4E6",
+  card: "#FFFAF3",
+  border: "#FCE3C4",
+  coral: "#FF8F6B",
+  amber: "#FFD9A3",
+  amberSoft: "#FFE8C7",
+  brown: "#9A4F25",
+  text: "#2B1A10",
+  muted: "#8C7B6B",
+};
+
+const CADENCES = [
+  {
+    value: "weekly",
+    label: "Weekly",
+    hint: "On your chosen days/week",
+    tag: "Multi",
+  },
+  {
+    value: "monthly",
+    label: "Monthly",
+    hint: "On your chosen dates/month",
+    tag: "Multi",
+  },
+] as const;
+
+const WEEKDAY_CHOICES = weekDays;
+
 function estimateDeliveryCount(
   pattern: string,
   start: string,
@@ -504,6 +541,9 @@ function MiniCalendar({
   accentColor,
   minDate,
   isBuyOnce,
+  rangeColor,
+  multiDates,
+  onToggleDate,
 }: {
   startDate: string | null;
   endDate: string | null;
@@ -511,6 +551,9 @@ function MiniCalendar({
   accentColor: string;
   minDate?: string;
   isBuyOnce?: boolean;
+  rangeColor?: string;
+  multiDates?: string[];
+  onToggleDate?: (s: string) => void;
 }) {
   const today = new Date();
   const init = startDate ? new Date(startDate + "T00:00:00") : today;
@@ -532,6 +575,11 @@ function MiniCalendar({
   const press = (day: number) => {
     const s = ds(day);
     if (s < minStr) return;
+    // multi-select mode (monthly)
+    if (onToggleDate) {
+      onToggleDate(s);
+      return;
+    }
     if (isBuyOnce) {
       onSelect(s, s);
       return;
@@ -577,9 +625,10 @@ function MiniCalendar({
           if (!day) return <View key={`e-${i}`} style={calS.cell} />;
           const str = ds(day);
           const past = str < minStr;
-          const isS = startDate === str;
-          const isE = endDate === str;
+          const isS = multiDates ? multiDates.includes(str) : startDate === str;
+          const isE = multiDates ? false : endDate === str;
           const inR = !!(
+            !multiDates &&
             startDate &&
             endDate &&
             str > startDate &&
@@ -591,7 +640,12 @@ function MiniCalendar({
               key={`d-${day}`}
               style={[
                 calS.cell,
-                inR && calS.cellRange,
+                inR && [
+                  calS.cellRange,
+                  rangeColor
+                    ? { backgroundColor: rangeColor, borderRadius: 8 }
+                    : null,
+                ],
                 (isS || isE) && {
                   backgroundColor: accentColor,
                   borderRadius: 8,
@@ -619,12 +673,14 @@ function MiniCalendar({
           );
         })}
       </View>
-      {!isBuyOnce && (
+      {(onToggleDate || !isBuyOnce) && (
         <View style={calS.hint}>
           <Text style={[calS.hintTxt, { color: accentColor }]}>
-            {sel === "start"
-              ? "Tap to set start date"
-              : "Tap to set end date (or skip)"}
+            {onToggleDate
+              ? "Tap dates to select / unselect - can choose one or more dates"
+              : sel === "start"
+                ? "Tap to set start date"
+                : "Tap to set end date (or skip)"}
           </Text>
         </View>
       )}
@@ -1349,7 +1405,7 @@ function ProductCard({
           />
         </TouchableOpacity>
 
-                {rating && rating.total > 0 ? (
+        {rating && rating.total > 0 ? (
           <View style={cardS.imgRating} pointerEvents="none">
             <Ionicons name="star" size={9} color="#FBBF24" />
             <Text style={cardS.imgRatingTxt}>{rating.average.toFixed(1)}</Text>
@@ -1369,7 +1425,7 @@ function ProductCard({
         )}
       </View>
 
-           {/* ── Body ── */}
+      {/* ── Body ── */}
       <View style={cardS.body}>
         <View style={cardS.titleRow}>
           <Text style={cardS.name} numberOfLines={1}>
@@ -1514,7 +1570,13 @@ const cardS = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  badgeSlot: { position: "absolute", top: 6, left: 6, maxWidth: "65%", zIndex: 2 },
+  badgeSlot: {
+    position: "absolute",
+    top: 6,
+    left: 6,
+    maxWidth: "65%",
+    zIndex: 2,
+  },
   heartBtn: {
     position: "absolute",
     top: 6,
@@ -1652,7 +1714,12 @@ const cardS = StyleSheet.create({
     paddingHorizontal: 4,
     backgroundColor: Colors.primary,
   },
-  mainBtnTxt: { fontSize: 10.5, fontWeight: "800", color: "#fff", flexShrink: 1 },
+  mainBtnTxt: {
+    fontSize: 10.5,
+    fontWeight: "800",
+    color: "#fff",
+    flexShrink: 1,
+  },
   mainBtnOff: { backgroundColor: "#E9E7E3" },
   mainBtnOffTxt: { fontSize: 10, fontWeight: "800", color: T.faint },
 });
@@ -1736,7 +1803,7 @@ function CategorySection({
               compact={!expanded}
               cartQty={qty}
               onOpenDetails={() => onOpenDetails(item)}
-                   onBuyOnce={() => onBuyOnce(item)}
+              onBuyOnce={() => onBuyOnce(item)}
               onSubscribe={(qty) => onSubscribe(item, qty)}
               onAddToCart={(qty) => onAddToCart(item, qty)}
               cutoffRule={getOrderCutoffForProduct(item, cutoffRules)}
@@ -1954,11 +2021,29 @@ const qS = StyleSheet.create({
   divLine: { height: 1, backgroundColor: T.border, marginVertical: 10 },
 });
 
-// ─── Subscribe Modal 
+// ─── Subscribe Modal
+function StepPills({ step, total }: { step: number; total: number }) {
+  return (
+    <View style={{ flexDirection: "row", gap: 4 }}>
+      {Array.from({ length: total }).map((_, i) => (
+        <View
+          key={i}
+          style={{
+            height: 6,
+            width: i === step - 1 ? 22 : 6,
+            borderRadius: 3,
+            backgroundColor: i === step - 1 ? P.coral : P.amber,
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
 function SubscribeModal({
   visible,
   product,
-   initialQty,
+  initialQty,
   walletBalance,
   paymentMethods,
   cutoffRules,
@@ -1970,7 +2055,7 @@ function SubscribeModal({
 }: {
   visible: boolean;
   product: any;
-    initialQty?: number;
+  initialQty?: number;
   walletBalance: number;
   paymentMethods: PaymentMethodSettings;
   cutoffRules: OrderCutoffRule[];
@@ -1986,16 +2071,34 @@ function SubscribeModal({
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [qty, setQty] = useState(1);
   const [pattern, setPattern] = useState("daily");
-  const [customDays, setCustomDays] = useState<number[]>([]);
+  const [customMode, setCustomMode] = useState<"weekly" | "monthly">("weekly");
+  const [weeklyDays, setWeeklyDays] = useState<number[]>([0]); // 0 = Mon … 6 = Sun
+  const [monthDates, setMonthDates] = useState<string[]>([tomorrow]);
   const [slot, setSlot] = useState("morning");
   const [startDate, setStartDate] = useState<string | null>(null);
   const [endDate, setEndDate] = useState<string | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("wallet");
   const [submitting, setSubmitting] = useState(false);
-  const [infoVis, setInfoVis] = useState(false);
 
-  const theme = getCategoryTheme(product?.category);
+  const isCustom = pattern === "custom";
+  const isMonthly = isCustom && customMode === "monthly";
   const unitPrice = product?.price ?? 0;
+
+  const toggleWeekDay = (v: number) =>
+    setWeeklyDays((p) =>
+      p.includes(v)
+        ? p.filter((d) => d !== v)
+        : [...p, v].sort((a, b) => a - b),
+    );
+  const toggleMonthDate = (s: string) =>
+    setMonthDates((p) =>
+      p.includes(s) ? p.filter((d) => d !== s) : [...p, s].sort(),
+    );
+  // day-of-month numbers sent to the server (unique, sorted)
+  const monthDays = [
+    ...new Set(monthDates.map((d) => Number(d.slice(8, 10)))),
+  ].sort((a, b) => a - b);
+
   const loyalty = useLoyaltyQuote(
     product
       ? [
@@ -2009,13 +2112,27 @@ function SubscribeModal({
       : [],
   );
   const total = loyalty.data?.total ?? unitPrice * qty;
+  const subtotal = unitPrice * qty;
+  const discount = Math.max(0, subtotal - total);
   const canAfford = walletBalance >= total;
-  const deliveries = estimateDeliveryCount(
-    pattern,
-    startDate ?? "",
-    endDate,
-    customDays,
-  );
+
+  // What actually gets sent to the server
+  const effStart = isCustom
+    ? isMonthly
+      ? ([...monthDates].sort()[0] ?? tomorrow)
+      : tomorrow
+    : startDate;
+  const effEnd = isCustom ? null : endDate;
+  const deliveries = !effStart
+    ? 0
+    : isMonthly
+      ? monthDays.length
+      : estimateDeliveryCount(
+          isCustom ? "custom" : pattern,
+          effStart,
+          effEnd ?? addDays(effStart, 29),
+          isCustom ? weeklyDays : [],
+        );
 
   const prevVisibleRef = useRef(false);
   const preserveCouponDraft = useRef(false);
@@ -2027,10 +2144,12 @@ function SubscribeModal({
         prevVisibleRef.current = visible;
         return;
       }
-            setStep(1);
+      setStep(1);
       setQty(initialQty ?? 1);
       setPattern("daily");
-      setCustomDays([]);
+      setCustomMode("weekly");
+      setWeeklyDays([0]);
+      setMonthDates([tomorrow]);
       setSlot(isServiceProduct(product) ? "06:00-07:00" : "morning");
       setStartDate(tomorrow);
       setEndDate(null);
@@ -2048,25 +2167,42 @@ function SubscribeModal({
     );
   }, [paymentMethods, visible]);
 
-  const toggleDay = (d: number) =>
-    setCustomDays((p) =>
-      p.includes(d) ? p.filter((x) => x !== d) : [...p, d],
-    );
-
-  const step1Next = () => {
-    if (pattern === "custom" && customDays.length === 0) {
-      setInfoVis(true);
-      return;
+  const changeQty = (delta: number) => {
+    if (delta > 0) {
+      const m = productStock(product, Infinity);
+      if (qty >= m) {
+        alert(`Only ${m} available`);
+        return;
+      }
     }
-    setStep(2);
+    setQty((q) => Math.max(1, q + delta));
   };
-  const step2Next = () => {
-    if (!startDate) {
+
+  const goNext = () => {
+    if (step === 2 && !isCustom && !startDate) {
       alert("Please select a start date.");
       return;
     }
-    setStep(3);
+    if (step === 2 && isCustom && !isMonthly && weeklyDays.length === 0) {
+      alert("Please select at least one day.");
+      return;
+    }
+    if (step === 2 && isMonthly && monthDates.length === 0) {
+      alert("Please select at least one date.");
+      return;
+    }
+    setStep((s) => (s < 3 ? ((s + 1) as 2 | 3) : s));
   };
+
+  const scheduleLabel = isCustom
+    ? isMonthly
+      ? `Monthly · ${monthDays.join(", ")}`
+      : `Weekly · ${weeklyDays.map((d) => weekDays[d].label).join(", ")}`
+    : (subscriptionPatterns.find((p) => p.value === pattern)?.label ?? pattern);
+  const slotMeta = DELIVERY_SLOTS.find((s) => s.value === slot);
+  const slotLabel = isServiceProduct(product)
+    ? slot
+    : (slotMeta?.label ?? slot);
 
   const confirm = async () => {
     if (
@@ -2132,6 +2268,10 @@ function SubscribeModal({
       );
       return;
     }
+    if (!effStart) {
+      alert("Please select a start date.");
+      return;
+    }
     setSubmitting(true);
     try {
       let paymentId: string | undefined;
@@ -2144,7 +2284,6 @@ function SubscribeModal({
         return;
       }
       const payload: Parameters<typeof api.createSubscription>[0] = {
-        // Final payable amount is always recomputed by the server.
         quoted_total: loyalty.data?.total,
         ...loyalty.couponPayload,
         items: [
@@ -2156,9 +2295,10 @@ function SubscribeModal({
           },
         ],
         pattern,
-        custom_days: pattern === "custom" ? customDays : null,
-        start_date: startDate!,
-        end_date: endDate ?? null,
+        custom_days: isCustom && !isMonthly ? weeklyDays : null,
+        custom_month_days: isMonthly ? monthDays : null,
+        start_date: effStart,
+        end_date: effEnd,
         delivery_slot: slot,
         payment_method: paymentMethod,
       };
@@ -2251,302 +2391,271 @@ function SubscribeModal({
 
   if (!product) return null;
 
+  const title =
+    step === 1
+      ? "Subscription Options"
+      : step === 3
+        ? "Review Subscription"
+        : isCustom
+          ? "Choose Cadence"
+          : "Choose Dates";
+
+  // One fixed footer button for all steps (never hides behind the nav bar)
+  const footer =
+    step === 1
+      ? { label: "Next: Choose Dates →", onPress: goNext, disabled: false }
+      : step === 2
+        ? {
+            label: "Next: Review →",
+            onPress: goNext,
+            disabled: !isCustom && !startDate,
+          }
+        : {
+            label: submitting
+              ? "Placing Order…"
+              : `Place Order · ₹${total.toFixed(2)}`,
+            onPress: confirm,
+            disabled: submitting || (paymentMethod === "wallet" && !canAfford),
+          };
+
+  const EstimateBar = () => (
+    <View style={smS.estimate}>
+      <Ionicons name="bicycle-outline" size={15} color={P.brown} />
+      <Text style={smS.estimateTxt}>
+        {deliveries} deliver{deliveries === 1 ? "y" : "ies"}
+      </Text>
+      <View style={smS.estimatePill}>
+        <Text style={smS.estimatePillTxt}>
+          {!effEnd ? "30 day est." : "in this period"}
+        </Text>
+      </View>
+    </View>
+  );
+
   return (
-    <>
-      <Modal
-        visible={visible}
-        animationType="slide"
-        transparent
-        statusBarTranslucent
-        navigationBarTranslucent
-      >
+    <Modal
+      visible={visible}
+      animationType="slide"
+      transparent
+      statusBarTranslucent
+      navigationBarTranslucent
+      onRequestClose={onClose}
+    >
+      <SafeAreaProvider>
         <View style={sheetS.overlay}>
           <View
             style={[
               sheetS.sheet,
-              { paddingBottom: 16 + insets.bottom },
-              step === 2 && { maxHeight: "96%" },
+              smS.sheet,
+              {
+                paddingBottom:
+                  12 +
+                  Math.max(insets.bottom, Platform.OS === "android" ? 35 : 0),
+              },
             ]}
           >
-            <View style={sheetS.handle} />
+            <View style={smS.handle} />
 
-            <View style={[sheetS.prodRow, { backgroundColor: theme.bg }]}>
-              <View
-                style={[
-                  sheetS.prodIcon,
-                  { backgroundColor: theme.accent + "20" },
-                ]}
-              >
-                <Ionicons
-                  name={theme.icon as any}
-                  size={22}
-                  color={theme.accent}
-                />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={sheetS.prodName}>{product.name}</Text>
-                <Text style={[sheetS.prodPrice, { color: theme.accent }]}>
-                  ₹{product.price} · {formatUnit(product.unit)}
-                </Text>
-              </View>
-              <TouchableOpacity style={sheetS.closeBtn} onPress={onClose}>
-                <Ionicons name="close" size={14} color={T.muted} />
+            {/* Header */}
+            <View style={smS.headerRow}>
+              {step > 1 && (
+                <TouchableOpacity
+                  style={smS.backBtn}
+                  onPress={() => setStep((s) => (s - 1) as 1 | 2)}
+                >
+                  <Ionicons name="arrow-back" size={14} color={P.text} />
+                </TouchableOpacity>
+              )}
+              <Text style={smS.title}>{title}</Text>
+              <StepPills step={step} total={3} />
+              <TouchableOpacity style={smS.closeBtn} onPress={onClose}>
+                <Ionicons name="close" size={14} color={P.muted} />
               </TouchableOpacity>
             </View>
 
-            <View style={subModalS.subTag}>
-              <Ionicons name="repeat-outline" size={11} color={T.amber} />
-              <Text style={subModalS.subTagTxt}>Recurring subscription</Text>
+            {/* Product row (all steps) */}
+            <View style={smS.prodRow}>
+              {product.image ? (
+                <Image source={{ uri: product.image }} style={smS.prodImg} />
+              ) : (
+                <View style={[smS.prodImg, { backgroundColor: P.amberSoft }]} />
+              )}
+              <View style={{ flex: 1 }}>
+                <Text style={smS.prodName} numberOfLines={1}>
+                  {product.name}
+                </Text>
+                <View style={smS.miniQty}>
+                  <Text style={smS.prodUnit}>{formatUnit(product.unit)}</Text>
+                  <TouchableOpacity hitSlop={8} onPress={() => changeQty(-1)}>
+                    <Ionicons name="remove" size={12} color={P.text} />
+                  </TouchableOpacity>
+                  <Text style={smS.miniQtyTxt}>Qty {qty}</Text>
+                  <TouchableOpacity hitSlop={8} onPress={() => changeQty(1)}>
+                    <Ionicons name="add" size={12} color={P.text} />
+                  </TouchableOpacity>
+                </View>
+              </View>
+              <View style={{ alignItems: "flex-end" }}>
+                <Text style={smS.prodPrice}>₹{unitPrice}</Text>
+                <Text style={smS.prodPer}>per unit</Text>
+              </View>
             </View>
 
-            <StepDots step={step} total={3} color={theme.accent} />
-
+            {/* ───────── STEP 1 ───────── */}
             {step === 1 && (
-              <ScrollView showsVerticalScrollIndicator={false}>
-                <Text style={sheetS.sectionLabel}>Quantity</Text>
-                <View style={sheetS.qtyRow}>
-                  <TouchableOpacity
-                    style={sheetS.qtyBtn}
-                    onPress={() => setQty((q) => Math.max(1, q - 1))}
-                  >
-                    <Ionicons name="remove" size={15} color={T.text} />
-                  </TouchableOpacity>
-                  <View style={sheetS.qtyVal}>
-                    <Text style={sheetS.qtyNum}>{qty}</Text>
-                    <Text style={[sheetS.qtyUnit, { color: theme.accent }]}>
-                      {formatUnit(product.unit)}
-                    </Text>
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                style={{ flexShrink: 1 }}
+              >
+                <View style={smS.card}>
+                  <View style={smS.cardHead}>
+                    <Text style={smS.cardTitle}>Quantity & Price</Text>
+                    <View style={smS.tag}>
+                      <Text style={smS.tagTxt}>Per delivery</Text>
+                    </View>
                   </View>
-                  <TouchableOpacity
-                    style={[sheetS.qtyBtn, { backgroundColor: theme.accent }]}
-                    onPress={() => {
-                      const m = productStock(product, Infinity);
-                      if (qty >= m) {
-                        alert(`Only ${m} available`);
-                        return;
-                      }
-                      setQty((q) => q + 1);
-                    }}
-                  >
-                    <Ionicons name="add" size={15} color="#fff" />
-                  </TouchableOpacity>
+                  <View style={{ flexDirection: "row", gap: 10 }}>
+                    <View style={smS.qtyBox}>
+                      <Text style={smS.boxLabel}>Quantity</Text>
+                      <View style={smS.qtyCtl}>
+                        <TouchableOpacity
+                          style={smS.qtyBtn}
+                          onPress={() => changeQty(-1)}
+                        >
+                          <Ionicons name="remove" size={14} color={P.text} />
+                        </TouchableOpacity>
+                        <Text style={smS.qtyBig}>{qty}</Text>
+                        <TouchableOpacity
+                          style={[smS.qtyBtn, { backgroundColor: P.coral }]}
+                          onPress={() => changeQty(1)}
+                        >
+                          <Ionicons name="add" size={14} color="#fff" />
+                        </TouchableOpacity>
+                      </View>
+                    </View>
+                    <View
+                      style={[smS.qtyBox, { backgroundColor: P.amberSoft }]}
+                    >
+                      <Text style={[smS.boxLabel, { textAlign: "right" }]}>
+                        Price per delivery
+                      </Text>
+                      <Text style={smS.priceBig}>₹{total.toFixed(2)}</Text>
+                    </View>
+                  </View>
                 </View>
 
-                <View style={subModalS.subtotalRow}>
-                  <Text style={subModalS.subtotalLabel}>Per delivery</Text>
-                  <Text
-                    style={[subModalS.subtotalVal, { color: theme.accent }]}
-                  >
-                    ₹{total.toFixed(2)}
-                  </Text>
+                {/* Coupon card */}
+                <LoyaltyBreakdown
+                  quote={loyalty}
+                  onBrowse={() => {
+                    preserveCouponDraft.current = true;
+                    onBrowseCoupons();
+                  }}
+                />
+
+                {/* Subtotal + Payable (below coupon) */}
+                <View style={smS.card}>
+                  <View style={smS.billRow}>
+                    <Text style={smS.billKey}>Subtotal</Text>
+                    <Text style={smS.billVal}>₹{subtotal.toFixed(2)}</Text>
+                  </View>
+                  {discount > 0 && (
+                    <View style={smS.billRow}>
+                      <Text style={smS.billKey}>Coupon discount</Text>
+                      <Text style={[smS.billVal, { color: T.green }]}>
+                        - ₹{discount.toFixed(2)}
+                      </Text>
+                    </View>
+                  )}
+                  <View style={smS.divider} />
+                  <View style={smS.rowBetween}>
+                    <Text style={smS.cardTitle}>Payable</Text>
+                    <Text style={smS.totalBig}>₹{total.toFixed(2)}</Text>
+                  </View>
+                  <Text style={smS.perNote}>per delivery</Text>
                 </View>
 
-                <LoyaltyBreakdown quote={loyalty} onBrowse={() => { preserveCouponDraft.current = true; onBrowseCoupons(); }} />
-                <Text style={sheetS.sectionLabel}>Schedule</Text>
-                <View style={subModalS.patternRow}>
+                <View style={smS.rowBetween}>
+                  <Text style={smS.sectionTitle}>Delivery Frequency</Text>
+                  <Text style={smS.sectionHint}>Choose cadence</Text>
+                </View>
+                <View style={smS.optRow}>
                   {subscriptionPatterns.map((p) => {
                     const active = pattern === p.value;
                     return (
                       <TouchableOpacity
                         key={p.value}
-                        style={[
-                          subModalS.patternCard,
-                          active && {
-                            backgroundColor: theme.accent,
-                            borderColor: theme.accent,
-                          },
-                        ]}
+                        style={[smS.optCard, active && smS.optCardActive]}
                         onPress={() => setPattern(p.value)}
+                        activeOpacity={0.85}
                       >
-                        <Ionicons
-                          name={p.icon as any}
-                          size={16}
-                          color={active ? "#fff" : theme.accent}
-                        />
-                        <View style={{ flex: 1 }}>
-                          <Text
-                            style={[
-                              subModalS.patternLabel,
-                              active && { color: "#fff" },
-                            ]}
-                          >
-                            {p.label}
-                          </Text>
-                          <Text
-                            style={[
-                              subModalS.patternHint,
-                              {
-                                color: active
-                                  ? "rgba(255,255,255,0.7)"
-                                  : T.faint,
-                              },
-                            ]}
-                          >
-                            {p.hint}
-                          </Text>
-                        </View>
+                        <Text style={smS.optTitle}>{p.label}</Text>
+                        <Text style={smS.optHint}>{p.hint}</Text>
                       </TouchableOpacity>
                     );
                   })}
                 </View>
 
-                {pattern === "custom" && (
-                  <>
-                    <Text style={sheetS.sectionLabel}>Days</Text>
-                    <View style={subModalS.daysRow}>
-                      {weekDays.map((d) => {
-                        const sel = customDays.includes(d.value);
-                        return (
-                          <TouchableOpacity
-                            key={d.value}
-                            style={[
-                              subModalS.dayPill,
-                              sel && {
-                                backgroundColor: theme.accent,
-                                borderColor: theme.accent,
-                              },
-                            ]}
-                            onPress={() => toggleDay(d.value)}
-                          >
-                            <Text
-                              style={[
-                                subModalS.dayTxt,
-                                sel && { color: "#fff" },
-                              ]}
-                            >
-                              {d.label}
-                            </Text>
-                          </TouchableOpacity>
-                        );
-                      })}
-                    </View>
-                    {customDays.length > 0 && (
-                      <Text style={subModalS.daysHint}>
-                        {customDays.length} day
-                        {customDays.length > 1 ? "s" : ""} / week
-                      </Text>
-                    )}
-                  </>
-                )}
-
                 {isServiceProduct(product) ? (
                   <ServiceSlotPicker value={slot} onChange={setSlot} />
                 ) : (
                   <>
-                    <Text style={sheetS.sectionLabel}>Delivery Slot</Text>
-                    <View style={subModalS.slotRow}>
+                    <View style={smS.rowBetween}>
+                      <Text style={smS.sectionTitle}>Delivery Window</Text>
+                      <Text style={smS.sectionHint}>Doorstep drop</Text>
+                    </View>
+                    <View style={smS.optRow}>
                       {DELIVERY_SLOTS.map((s) => {
                         const active = slot === s.value;
                         return (
                           <TouchableOpacity
                             key={s.value}
                             style={[
-                              subModalS.slotCard,
-                              active && {
-                                borderColor: theme.accent,
-                                backgroundColor: theme.bg,
-                              },
+                              smS.optCard,
+                              { alignItems: "center" },
+                              active && smS.optCardActive,
                             ]}
                             onPress={() => setSlot(s.value)}
+                            activeOpacity={0.85}
                           >
                             <Ionicons
                               name={s.icon as any}
-                              size={15}
-                              color={active ? theme.accent : T.faint}
+                              size={16}
+                              color={active ? P.brown : P.muted}
                             />
-                            <Text
-                              style={[
-                                subModalS.slotLabel,
-                                active && { color: theme.accent },
-                              ]}
-                            >
-                              {s.label}
-                            </Text>
-                            <Text style={subModalS.slotTime}>{s.time}</Text>
+                            <Text style={smS.optTitle}>{s.label}</Text>
+                            <Text style={smS.optHint}>{s.time}</Text>
                           </TouchableOpacity>
                         );
                       })}
                     </View>
-
-                    <View style={{ height: 16 }} />
                   </>
                 )}
-                <Button title="Next: Choose Dates →" onPress={step1Next} />
-                <View style={{ height: 16 }} />
               </ScrollView>
             )}
 
-            {step === 2 && (
-              <ScrollView showsVerticalScrollIndicator={false}>
-                <TouchableOpacity
-                  style={subModalS.back}
-                  onPress={() => setStep(1)}
-                >
-                  <Ionicons name="arrow-back" size={13} color={T.muted} />
-                  <Text style={subModalS.backTxt}>Back</Text>
-                </TouchableOpacity>
-
-                <View
-                  style={[
-                    subModalS.infoBanner,
-                    {
-                      backgroundColor: theme.bg,
-                      borderColor: theme.accent + "30",
-                    },
-                  ]}
-                >
-                  <Ionicons
-                    name="calendar-outline"
-                    size={12}
-                    color={theme.accent}
-                  />
-                  <Text style={[subModalS.infoTxt, { color: theme.accent }]}>
-                    Set your window. End date is optional.
-                  </Text>
-                </View>
-
-                <View style={subModalS.rangeRow}>
-                  <View
-                    style={[
-                      subModalS.rangeBox,
-                      startDate && { borderColor: theme.accent },
-                    ]}
-                  >
-                    <Text style={subModalS.rangeLabel}>Start</Text>
-                    <Text
-                      style={[
-                        subModalS.rangeVal,
-                        { color: startDate ? theme.accent : T.faint },
-                      ]}
-                    >
+            {/* ───────── STEP 2 · Daily / Alternate → date range ───────── */}
+            {step === 2 && !isCustom && (
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                style={{ flexShrink: 1 }}
+              >
+                <View style={smS.rangeRow}>
+                  <View style={smS.rangeBox}>
+                    <Text style={smS.rangeLabel}>START</Text>
+                    <Text style={smS.rangeVal}>
                       {startDate ? formatDate(startDate) : "—"}
                     </Text>
                   </View>
-                  <Ionicons name="arrow-forward" size={12} color={T.faint} />
-                  <View
-                    style={[
-                      subModalS.rangeBox,
-                      endDate && { borderColor: T.amber },
-                    ]}
-                  >
-                    <Text style={subModalS.rangeLabel}>End</Text>
-                    <Text
-                      style={[
-                        subModalS.rangeVal,
-                        { color: endDate ? T.amber : T.faint },
-                      ]}
-                    >
+                  <View style={smS.rangeBox}>
+                    <Text style={smS.rangeLabel}>END (OPTIONAL)</Text>
+                    <Text style={smS.rangeVal}>
                       {endDate ? formatDate(endDate) : "Ongoing"}
                     </Text>
                   </View>
                 </View>
 
-                <View
-                  style={[
-                    subModalS.calCard,
-                    { borderColor: theme.accent + "25" },
-                  ]}
-                >
+                <View style={smS.calCard}>
                   <MiniCalendar
                     startDate={startDate}
                     endDate={endDate}
@@ -2554,106 +2663,127 @@ function SubscribeModal({
                       setStartDate(s);
                       setEndDate(e);
                     }}
-                    accentColor={theme.accent}
+                    accentColor={P.coral}
+                    rangeColor={P.amber}
                     minDate={tomorrow}
                     isBuyOnce={false}
                   />
                 </View>
 
-                {startDate && (
-                  <View
-                    style={[
-                      subModalS.estimate,
-                      {
-                        backgroundColor: theme.bg,
-                        borderColor: theme.accent + "22",
-                      },
-                    ]}
-                  >
-                    <Ionicons
-                      name="cube-outline"
-                      size={12}
-                      color={theme.accent}
-                    />
-                    <Text
-                      style={[subModalS.estimateTxt, { color: theme.accent }]}
-                    >
-                      ~{deliveries} deliveries{" "}
-                      {!endDate ? "(30-day est.)" : "in this period"}
-                    </Text>
-                  </View>
-                )}
-
-                <View style={{ height: 12 }} />
-                <Button
-                  title="Next: Review →"
-                  onPress={step2Next}
-                  disabled={!startDate}
-                />
-                <View style={{ height: 16 }} />
+                <EstimateBar />
               </ScrollView>
             )}
 
-            {step === 3 && (
-              <ScrollView showsVerticalScrollIndicator={false}>
-                <TouchableOpacity
-                  style={subModalS.back}
-                  onPress={() => setStep(2)}
-                >
-                  <Ionicons name="arrow-back" size={13} color={T.muted} />
-                  <Text style={subModalS.backTxt}>Back</Text>
-                </TouchableOpacity>
+            {/* ───────── STEP 2 · Custom → weekly / monthly ───────── */}
+            {step === 2 && isCustom && (
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                style={{ flexShrink: 1 }}
+              >
+                <View style={smS.optRow}>
+                  {CADENCES.map((c) => {
+                    const active = customMode === c.value;
+                    return (
+                      <TouchableOpacity
+                        key={c.value}
+                        style={[smS.optCard, active && smS.optCardActive]}
+                        onPress={() => setCustomMode(c.value)}
+                        activeOpacity={0.85}
+                      >
+                        <View style={smS.rowBetween}>
+                          <Ionicons
+                            name="calendar-outline"
+                            size={13}
+                            color={P.brown}
+                          />
+                          <Text style={smS.optHint}>{c.tag}</Text>
+                        </View>
+                        <Text style={smS.optTitle}>{c.label}</Text>
+                        <Text style={smS.optHint}>{c.hint}</Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
 
-                <View style={reviewS.card}>
-                  <Text style={reviewS.title}>Summary</Text>
-                  {[
-                    ["Product", product.name],
-                    ["Quantity", `${qty} × ${formatUnit(product.unit)}`],
-                    [
-                      "Schedule",
-                      subscriptionPatterns.find((p) => p.value === pattern)
-                        ?.label +
-                        (pattern === "custom" && customDays.length > 0
-                          ? ` · ${customDays.map((d) => weekDays[d].label).join(", ")}`
-                          : ""),
-                    ],
-                    [
-                      "Slot",
-                      isServiceProduct(product)
-                        ? slot
-                        : DELIVERY_SLOTS.find((s) => s.value === slot)?.label +
-                          " (" +
-                          DELIVERY_SLOTS.find((s) => s.value === slot)?.time +
-                          ")",
-                    ],
-                    ["Start", formatDate(startDate ?? "")],
-                    ["End", endDate ? formatDate(endDate) : "Open-ended"],
-                    ...(deliveries > 0
-                      ? [
-                          [
-                            "Deliveries",
-                            `~${deliveries}${!endDate ? " (est.)" : ""}`,
-                          ],
-                        ]
-                      : []),
-                  ].map(([k, v]) => (
-                    <View key={k} style={reviewS.row}>
-                      <Text style={reviewS.key}>{k}</Text>
-                      <Text style={reviewS.val} numberOfLines={2}>
-                        {v}
+                {customMode === "weekly" ? (
+                  <View style={smS.card}>
+                    <View style={smS.cardHead}>
+                      <Text style={smS.cardTitle}>Choose Weekdays</Text>
+                      <Text style={smS.sectionHint}>Select one or more</Text>
+                    </View>
+                    <View style={{ flexDirection: "row", gap: 5 }}>
+                      {WEEKDAY_CHOICES.map((d) => {
+                        const sel = weeklyDays.includes(d.value);
+                        return (
+                          <TouchableOpacity
+                            key={d.value}
+                            style={[smS.dayChip, sel && smS.dayChipActive]}
+                            onPress={() => toggleWeekDay(d.value)}
+                          >
+                            <Text
+                              style={[smS.dayChipTxt, sel && { color: "#fff" }]}
+                            >
+                              {d.label}
+                            </Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
+                  </View>
+                ) : (
+                  <View style={smS.calCard}>
+                    <MiniCalendar
+                      startDate={[...monthDates].sort()[0] ?? tomorrow}
+                      endDate={null}
+                      multiDates={monthDates}
+                      onToggleDate={toggleMonthDate}
+                      onSelect={() => {}}
+                      accentColor={P.coral}
+                      minDate={tomorrow}
+                    />
+                  </View>
+                )}
+
+                <EstimateBar />
+              </ScrollView>
+            )}
+
+            {/* ───────── STEP 3 · Review ───────── */}
+            {step === 3 && (
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                style={{ flexShrink: 1 }}
+              >
+                <View style={smS.card}>
+                  <View style={smS.cardHead}>
+                    <Text style={smS.cardTitle}>Bill Total</Text>
+                    <View style={smS.tag}>
+                      <Text style={smS.tagTxt}>
+                        {scheduleLabel} · {slotLabel}
                       </Text>
                     </View>
-                  ))}
-                  <View style={reviewS.divider} />
-                  <View style={reviewS.totalRow}>
-                    <Text style={reviewS.totalLabel}>Per delivery</Text>
-                    <Text style={[reviewS.totalVal, { color: theme.accent }]}>
-                      ₹{total.toFixed(2)}
-                    </Text>
                   </View>
-                  <Text style={reviewS.note}>
-                    Select how you want to pay for this order.
-                  </Text>
+                  {[
+                    ["Quantity/day", `${qty} × ${formatUnit(product.unit)}`],
+                    ["Start", formatDate(effStart ?? "")],
+                    ["End", effEnd ? formatDate(effEnd) : "Open-ended"],
+                    [
+                      "Total Deliveries",
+                      `~${deliveries}${!effEnd ? " (30-day est.)" : ""}`,
+                    ],
+                    ["Doorstep delivery", "Free"],
+                  ].map(([k, v]) => (
+                    <View key={k} style={smS.billRow}>
+                      <Text style={smS.billKey}>{k}</Text>
+                      <Text style={smS.billVal}>{v}</Text>
+                    </View>
+                  ))}
+                  <View style={smS.divider} />
+                  <View style={smS.rowBetween}>
+                    <Text style={smS.cardTitle}>Total Payable</Text>
+                    <Text style={smS.totalBig}>₹{total.toFixed(2)}</Text>
+                  </View>
+                  <Text style={smS.perNote}>per delivery</Text>
                 </View>
 
                 <PaymentMethodSelector
@@ -2663,340 +2793,271 @@ function SubscribeModal({
                   total={total}
                   enabledMethods={paymentMethods}
                 />
-                <View style={{ height: 14 }} />
-                <View
-                  style={[
-                    reviewS.walletRow,
-                    {
-                      borderColor: canAfford ? "#BBF7D0" : "#FED7AA",
-                      backgroundColor: canAfford ? T.greenLight : T.orangeLight,
-                    },
-                  ]}
-                >
-                  <View
-                    style={{
-                      flexDirection: "row",
-                      alignItems: "center",
-                      gap: 8,
+
+                {paymentMethod === "wallet" && !canAfford && (
+                  <TouchableOpacity
+                    style={smS.lowBal}
+                    onPress={() => {
+                      onClose();
+                      router.push("/(customer)/wallet" as any);
                     }}
                   >
                     <Ionicons
-                      name="wallet-outline"
-                      size={14}
-                      color={canAfford ? T.green : T.orange}
-                    />
-                    <View>
-                      <Text style={reviewS.walletLabel}>Wallet</Text>
-                      <Text
-                        style={[
-                          reviewS.walletVal,
-                          { color: canAfford ? T.green : T.orange },
-                        ]}
-                      >
-                        ₹{walletBalance.toFixed(2)}
-                      </Text>
-                    </View>
-                  </View>
-                  <View
-                    style={[
-                      reviewS.statusPill,
-                      { backgroundColor: canAfford ? "#DCF5E8" : "#FEE2C8" },
-                    ]}
-                  >
-                    <Ionicons
-                      name={canAfford ? "checkmark-circle" : "warning"}
-                      size={12}
-                      color={canAfford ? T.green : T.orange}
-                    />
-                    <Text
-                      style={[
-                        reviewS.statusTxt,
-                        { color: canAfford ? T.green : T.orange },
-                      ]}
-                    >
-                      {canAfford ? "Sufficient" : "Low"}
-                    </Text>
-                  </View>
-                </View>
-
-                {paymentMethod === "wallet" && !canAfford && (
-                  <View style={reviewS.warn}>
-                    <Ionicons
-                      name="information-circle-outline"
+                      name="warning-outline"
                       size={13}
                       color={T.orange}
                     />
-                    <Text style={reviewS.warnTxt}>
-                      Balance is below order amount. Choose online payment or
-                      recharge before confirming.
+                    <Text style={smS.lowBalTxt}>
+                      Balance is below order amount. Tap to add money.
                     </Text>
-                    <TouchableOpacity
-                      style={reviewS.addMoneyBtn}
-                      onPress={() => {
-                        onClose();
-                        router.push("/(customer)/wallet" as any);
-                      }}
-                      activeOpacity={0.8}
-                    >
-                      <Ionicons
-                        name="add-circle-outline"
-                        size={14}
-                        color="#fff"
-                      />
-                      <Text style={reviewS.addMoneyTxt}>Add Money</Text>
-                    </TouchableOpacity>
-                  </View>
+                  </TouchableOpacity>
                 )}
-
-                <View style={{ height: 14 }} />
-                <Button
-                  title={
-                    submitting
-                      ? "Subscribing…"
-                      : `Confirm · ₹${total.toFixed(2)}/delivery`
-                  }
-                  onPress={confirm}
-                  loading={submitting}
-                  disabled={paymentMethod === "wallet" && !canAfford}
-                />
-                <View style={{ height: 16 }} />
               </ScrollView>
             )}
+
+            {/* ───────── FIXED FOOTER BUTTON ───────── */}
+            <TouchableOpacity
+              style={[smS.cta, footer.disabled && { opacity: 0.5 }]}
+              onPress={footer.onPress}
+              disabled={footer.disabled}
+              activeOpacity={0.85}
+            >
+              <Text style={smS.ctaTxt}>{footer.label}</Text>
+            </TouchableOpacity>
           </View>
         </View>
-      </Modal>
-      <InfoModal visible={infoVis} onClose={() => setInfoVis(false)} />
-    </>
+      </SafeAreaProvider>
+    </Modal>
   );
 }
 
-const subModalS = StyleSheet.create({
-  subTag: {
+// ─── 6. STYLES (same as before; dayChip tuned for 7 chips) ──────────────────
+const smS = StyleSheet.create({
+  sheet: { backgroundColor: P.bg, maxHeight: "94%", paddingTop: 8 },
+  handle: {
+    width: 36,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: P.border,
+    alignSelf: "center",
+    marginBottom: 12,
+  },
+  headerRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
-    marginTop: 10,
-    marginBottom: 2,
-  },
-  subTagTxt: { fontSize: 11, fontWeight: "600", color: T.amber },
-  subtotalRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    backgroundColor: "#F7F6F4",
-    borderRadius: T.radius.md,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    marginBottom: 20,
-  },
-  subtotalLabel: { fontSize: 12, fontWeight: "600", color: T.muted },
-  subtotalVal: { fontSize: 16, fontWeight: "800" },
-  patternRow: {
-    flexDirection: "column",
     gap: 8,
-    marginBottom: 14,
+    marginBottom: 12,
   },
-  patternCard: {
-    width: "100%",
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 12,
-    borderRadius: T.radius.md,
-    backgroundColor: "#F7F6F4",
-    borderWidth: 1.5,
-    borderColor: "transparent",
-    gap: 10,
-  },
-  patternLabel: { fontSize: 12, fontWeight: "700", color: T.text },
-  patternHint: { fontSize: 10, fontWeight: "500" },
-  daysRow: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginBottom: 6 },
-  dayPill: {
-    paddingHorizontal: 11,
-    paddingVertical: 7,
-    borderRadius: T.radius.full,
-    backgroundColor: "#F5F5F3",
-    borderWidth: 1.5,
-    borderColor: T.border,
-  },
-  dayTxt: { fontSize: 11, fontWeight: "700", color: T.muted },
-  daysHint: {
-    fontSize: 11,
-    color: T.muted,
-    marginBottom: 16,
-    fontWeight: "500",
-  },
-  slotRow: { flexDirection: "row", gap: 8, marginBottom: 14 },
-  slotCard: {
-    flex: 1,
-    alignItems: "center",
-    paddingVertical: 12,
-    borderRadius: T.radius.md,
-    backgroundColor: "#F7F6F4",
-    borderWidth: 1.5,
-    borderColor: T.border,
-    gap: 4,
-  },
-  slotLabel: { fontSize: 11, fontWeight: "700", color: T.text },
-  slotTime: {
-    fontSize: 9,
-    fontWeight: "500",
-    color: T.faint,
-    textAlign: "center",
-  },
-  back: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 5,
-    marginBottom: 14,
-  },
-  backTxt: { fontSize: 12, color: T.muted, fontWeight: "600" },
-  infoBanner: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 7,
+  title: { flex: 1, fontSize: 16, fontWeight: "800", color: P.text },
+  backBtn: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: P.card,
     borderWidth: 1,
-    borderRadius: T.radius.sm,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    marginBottom: 14,
+    borderColor: P.border,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  infoTxt: { fontSize: 11, fontWeight: "600", flex: 1 },
-  rangeRow: {
+  closeBtn: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: "rgba(0,0,0,0.05)",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  prodRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    marginBottom: 14,
+    padding: 10,
+    marginBottom: 12,
+    borderRadius: 14,
+    backgroundColor: P.card,
+    borderWidth: 1,
+    borderColor: P.border,
   },
-  rangeBox: {
-    flex: 1,
-    borderWidth: 1.5,
-    borderColor: T.border,
-    borderRadius: T.radius.md,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  rangeLabel: {
-    fontSize: 9,
-    fontWeight: "700",
-    color: T.faint,
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
-    marginBottom: 2,
-  },
-  rangeVal: { fontSize: 12, fontWeight: "700" },
-  calCard: {
-    borderWidth: 1.5,
-    borderRadius: T.radius.lg,
+  prodImg: { width: 40, height: 40, borderRadius: 8 },
+  prodName: { fontSize: 13, fontWeight: "800", color: P.text },
+  prodUnit: { fontSize: 10.5, color: P.muted, fontWeight: "600" },
+  miniQty: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 4 },
+  miniQtyTxt: { fontSize: 10.5, fontWeight: "800", color: P.text },
+  prodPrice: { fontSize: 15, fontWeight: "900", color: P.brown },
+  prodPer: { fontSize: 9.5, color: P.muted },
+
+  card: {
+    backgroundColor: P.card,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: P.border,
     padding: 12,
     marginBottom: 12,
   },
+  cardHead: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  cardTitle: { fontSize: 13, fontWeight: "800", color: P.text },
+  tag: {
+    backgroundColor: P.amber,
+    borderRadius: 999,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+  },
+  tagTxt: { fontSize: 9.5, fontWeight: "800", color: P.brown },
+  qtyBox: {
+    flex: 1,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: P.border,
+    padding: 10,
+    backgroundColor: "#fff",
+  },
+  boxLabel: {
+    fontSize: 10,
+    color: P.muted,
+    fontWeight: "600",
+    marginBottom: 6,
+  },
+  qtyCtl: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  qtyBtn: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: P.amberSoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  qtyBig: { fontSize: 20, fontWeight: "900", color: P.text },
+  priceBig: {
+    fontSize: 22,
+    fontWeight: "900",
+    color: P.brown,
+    textAlign: "right",
+  },
+
+  rowBetween: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  sectionTitle: {
+    fontSize: 13,
+    fontWeight: "800",
+    color: P.text,
+    marginBottom: 8,
+    marginTop: 4,
+  },
+  sectionHint: { fontSize: 10.5, color: P.muted, fontWeight: "600" },
+  optRow: { flexDirection: "row", gap: 8, marginBottom: 12 },
+  optCard: {
+    flex: 1,
+    padding: 10,
+    gap: 3,
+    borderRadius: 12,
+    backgroundColor: "#fff",
+    borderWidth: 1.5,
+    borderColor: P.border,
+  },
+  optCardActive: { backgroundColor: P.amber, borderColor: P.coral },
+  optTitle: { fontSize: 12, fontWeight: "800", color: P.text },
+  optHint: { fontSize: 9.5, color: P.muted, fontWeight: "600" },
+
+  rangeRow: { flexDirection: "row", gap: 10, marginBottom: 12 },
+  rangeBox: {
+    flex: 1,
+    backgroundColor: P.card,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: P.border,
+    padding: 10,
+  },
+  rangeLabel: {
+    fontSize: 9,
+    fontWeight: "800",
+    color: P.muted,
+    letterSpacing: 0.5,
+    marginBottom: 2,
+  },
+  rangeVal: { fontSize: 13, fontWeight: "800", color: P.text },
+  calCard: {
+    backgroundColor: P.card,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: P.border,
+    padding: 12,
+    marginBottom: 12,
+  },
+  dayChip: {
+    flex: 1,
+    paddingVertical: 10,
+    paddingHorizontal: 0,
+    borderRadius: 10,
+    alignItems: "center",
+    backgroundColor: P.amberSoft,
+    borderWidth: 1,
+    borderColor: P.border,
+  },
+  dayChipActive: { backgroundColor: P.coral, borderColor: P.coral },
+  dayChipTxt: { fontSize: 11, fontWeight: "800", color: P.brown },
+
   estimate: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 7,
-    borderWidth: 1,
-    borderRadius: T.radius.sm,
+    gap: 8,
+    backgroundColor: P.amber,
+    borderRadius: 12,
     paddingHorizontal: 12,
-    paddingVertical: 9,
-    marginBottom: 4,
+    paddingVertical: 11,
+    marginBottom: 12,
   },
-  estimateTxt: { fontSize: 11, fontWeight: "700" },
-});
-
-const reviewS = StyleSheet.create({
-  card: {
-    borderWidth: 1.5,
-    borderColor: T.border,
-    borderRadius: T.radius.lg,
-    padding: 16,
-    marginBottom: 14,
-    backgroundColor: "#FAFAF8",
-  },
-  title: {
-    fontSize: 12,
-    fontWeight: "800",
-    color: T.text,
-    marginBottom: 14,
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
-  },
-  row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-    marginBottom: 10,
-  },
-  key: { fontSize: 12, color: T.muted, fontWeight: "500" },
-  val: {
-    fontSize: 12,
-    fontWeight: "700",
-    color: T.text,
-    maxWidth: "55%",
-    textAlign: "right",
-  },
-  divider: { height: 1, backgroundColor: T.border, marginVertical: 12 },
-  totalRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  totalLabel: { fontSize: 13, fontWeight: "700", color: T.text },
-  totalVal: { fontSize: 20, fontWeight: "900", letterSpacing: -0.5 },
-  note: { fontSize: 10, color: T.faint, marginTop: 4, textAlign: "right" },
-  walletRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    borderWidth: 1.5,
-    borderRadius: T.radius.md,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    marginBottom: 10,
-  },
-  walletLabel: {
-    fontSize: 9,
-    color: T.muted,
-    fontWeight: "600",
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
-  },
-  walletVal: { fontSize: 16, fontWeight: "800", marginTop: 2 },
-  statusPill: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    borderRadius: T.radius.sm,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-  },
-  statusTxt: { fontSize: 11, fontWeight: "700" },
-  warn: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 7,
-    backgroundColor: T.orangeLight,
-    borderRadius: T.radius.sm,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    marginBottom: 6,
-  },
-  warnTxt: {
-    fontSize: 11,
-    color: T.orange,
-    fontWeight: "600",
-    flex: 1,
-    lineHeight: 16,
-  },
-  addMoneyBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    backgroundColor: T.orange,
-    borderRadius: 7,
+  estimateTxt: { flex: 1, fontSize: 13, fontWeight: "800", color: P.text },
+  estimatePill: {
+    backgroundColor: "#fff",
+    borderRadius: 999,
     paddingHorizontal: 9,
-    paddingVertical: 7,
+    paddingVertical: 3,
   },
-  addMoneyTxt: { color: "#fff", fontSize: 10, fontWeight: "800" },
+  estimatePillTxt: { fontSize: 10, fontWeight: "800", color: P.text },
+
+  billRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 7,
+  },
+  billKey: { fontSize: 12, color: P.muted, fontWeight: "500" },
+  billVal: { fontSize: 12, color: P.text, fontWeight: "700" },
+  divider: { height: 1, backgroundColor: P.border, marginVertical: 8 },
+  totalBig: { fontSize: 24, fontWeight: "900", color: P.brown },
+  perNote: { fontSize: 10, color: P.muted, textAlign: "right" },
+  lowBal: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    backgroundColor: T.orangeLight,
+    borderRadius: 10,
+    padding: 10,
+    marginTop: 8,
+  },
+  lowBalTxt: { flex: 1, fontSize: 11, fontWeight: "700", color: T.orange },
+
+  cta: {
+    marginTop: 8,
+    marginBottom: 8,
+    height: 46,
+    borderRadius: 14,
+    backgroundColor: P.coral,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  ctaTxt: { fontSize: 14, fontWeight: "800", color: "#fff" },
 });
 
 // ─── Shared sheet styles ────────────────────────────────────────────────────
@@ -4608,17 +4669,19 @@ export default function CatalogScreen() {
 
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartVisible, setCartVisible] = useState(false);
-  const couponReturnTarget = useRef<'cart' | 'subscription' | null>(null);
-  useFocusEffect(useCallback(() => {
-    const target = couponReturnTarget.current;
-    if (!target) return;
-    const frame = requestAnimationFrame(() => {
-      couponReturnTarget.current = null;
-      if (target === 'cart') setCartVisible(true);
-      else setSubscribeVisible(true);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []));
+  const couponReturnTarget = useRef<"cart" | "subscription" | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      const target = couponReturnTarget.current;
+      if (!target) return;
+      const frame = requestAnimationFrame(() => {
+        couponReturnTarget.current = null;
+        if (target === "cart") setCartVisible(true);
+        else setSubscribeVisible(true);
+      });
+      return () => cancelAnimationFrame(frame);
+    }, []),
+  );
   const [submitting, setSubmitting] = useState(false);
 
   const cartHydratedRef = useRef(false);
@@ -5189,7 +5252,7 @@ export default function CatalogScreen() {
     }
   };
 
-   const handleAddToCart = (p: any, qty: number = 1) => {
+  const handleAddToCart = (p: any, qty: number = 1) => {
     if (showCutoffPopupIfBlocked(p)) return;
     const avail = productStock(p, Infinity);
     if (productStock(p) === 0) {
@@ -5297,7 +5360,7 @@ export default function CatalogScreen() {
   };
 
   // Original flow: open the subscribe modal for a new subscription
-    const startNewSubscription = (p: any, qty: number = 1) => {
+  const startNewSubscription = (p: any, qty: number = 1) => {
     if (
       !requireCustomerName(user?.name, () =>
         router.push("/(customer)/edit-profile" as any),
@@ -5309,7 +5372,7 @@ export default function CatalogScreen() {
       alert("Out of stock");
       return;
     }
-        setSubscribeQty(qty);
+    setSubscribeQty(qty);
     setSubscribeProduct(p);
     setSubscribeVisible(true);
   };
@@ -6016,7 +6079,7 @@ export default function CatalogScreen() {
           />
         )}
       />
-          
+
       <View
         pointerEvents="none"
         style={[
@@ -6066,7 +6129,11 @@ export default function CatalogScreen() {
               activeOpacity={0.7}
               onPress={() => router.push("/(customer)/wishlist" as any)}
             >
-              <Ionicons name="heart-outline" size={16} color={headerSolid ? T.text : "#fff"} />
+              <Ionicons
+                name="heart-outline"
+                size={16}
+                color={headerSolid ? T.text : "#fff"}
+              />
               {wishlistIds.size > 0 && (
                 <View style={[mainS.dot, { backgroundColor: "#EF4444" }]}>
                   <Text style={mainS.dotTxt}>{wishlistIds.size}</Text>
@@ -6078,14 +6145,22 @@ export default function CatalogScreen() {
               activeOpacity={0.7}
               onPress={() => router.push("/(customer)/product-search" as any)}
             >
-              <Ionicons name="search-outline" size={16} color={headerSolid ? T.text : "#fff"} />
+              <Ionicons
+                name="search-outline"
+                size={16}
+                color={headerSolid ? T.text : "#fff"}
+              />
             </TouchableOpacity>
             <TouchableOpacity
               style={[mainS.bannerIconBtn, headerSolid && mainS.btnSolid]}
               activeOpacity={0.7}
               onPress={() => setSubSheetVisible(true)}
             >
-              <Ionicons name="repeat-outline" size={16} color={headerSolid ? T.text : "#fff"} />
+              <Ionicons
+                name="repeat-outline"
+                size={16}
+                color={headerSolid ? T.text : "#fff"}
+              />
               {activeSubscriptions.length > 0 && (
                 <View style={[mainS.dot, { backgroundColor: T.amber }]}>
                   <Text style={mainS.dotTxt}>{activeSubscriptions.length}</Text>
@@ -6097,7 +6172,11 @@ export default function CatalogScreen() {
               activeOpacity={0.7}
               onPress={() => setCartVisible(true)}
             >
-            <Ionicons name="cart-outline" size={16} color={headerSolid ? T.text : "#fff"} />
+              <Ionicons
+                name="cart-outline"
+                size={16}
+                color={headerSolid ? T.text : "#fff"}
+              />
               {cart.length > 0 && (
                 <View style={[mainS.dot, { backgroundColor: Colors.primary }]}>
                   <Text style={mainS.dotTxt}>{cart.length}</Text>
@@ -6127,7 +6206,10 @@ export default function CatalogScreen() {
         cutoffRules={orderCutoffs}
         tomorrow={tomorrow}
         onClose={() => setSubscribeVisible(false)}
-        onBrowseCoupons={() => { couponReturnTarget.current = 'subscription'; setSubscribeVisible(false); }}
+        onBrowseCoupons={() => {
+          couponReturnTarget.current = "subscription";
+          setSubscribeVisible(false);
+        }}
         onSuccess={async () => {
           await fetchSubs();
           const wallet = await api.getWallet();
@@ -6184,7 +6266,10 @@ export default function CatalogScreen() {
           openAddressRequired(router);
         }}
         onClose={() => setCartVisible(false)}
-        onBrowseCoupons={() => { couponReturnTarget.current = 'cart'; setCartVisible(false); }}
+        onBrowseCoupons={() => {
+          couponReturnTarget.current = "cart";
+          setCartVisible(false);
+        }}
         onRemove={handleRemove}
         onUpdateQty={handleUpdateQty}
         onPlaceOrder={handlePlaceOrder}
@@ -6287,7 +6372,7 @@ const mainS = StyleSheet.create({
     borderRadius: 3,
     backgroundColor: "rgba(255,255,255,0.5)",
   },
-      btnSolid: {
+  btnSolid: {
     backgroundColor: "#FFFFFF",
     borderColor: "#EBEBEB",
   },
