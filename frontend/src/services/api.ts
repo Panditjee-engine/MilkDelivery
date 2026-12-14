@@ -1642,6 +1642,7 @@ async getServiceWishlistIds(): Promise<string[]> {
     }>;
     pattern: string;
     custom_days: number[] | null;
+    custom_month_days?: number[] | null;
     start_date: string;
     end_date?: string | null;
     delivery_slot: string;
@@ -4494,6 +4495,7 @@ async getServiceWishlistIds(): Promise<string[]> {
     data: {
       pattern?: string;
       custom_days?: number[] | null;
+      custom_month_days?: number[] | null;
       end_date?: string | null;
       items?: Array<{
         product_id: string;
