@@ -27,6 +27,7 @@ import { Ionicons } from "@expo/vector-icons";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { api } from "../../src/services/api";
+import { subscriptionIsActive, subscriptionStatus, subscriptionStatusLabel } from "../../src/utils/subscriptionState";
 import StarRating from "../../src/components/StarRating";
 import LoadingScreen from "../../src/components/LoadingScreen";
 import { useRiderLocation } from "../../src/hooks/useRiderLocation";
@@ -474,8 +475,7 @@ const shouldSubscriptionDeliverOn = (sub: Subscription, dateKey: string) => {
 };
 
 //new helper for cehck status not is active true false
-const isSubscriptionActive = (sub: Subscription) =>
-  sub.is_active !== false && ["active", "pending", "assigned", "out_for_delivery"].includes(String(sub.status || "").toLowerCase());
+const isSubscriptionActive = subscriptionIsActive;
 
 const subscriptionDeliveryAmount = (sub: Subscription) => {
   const itemTotal = (sub.items || []).reduce(
@@ -1188,7 +1188,7 @@ function SubscriptionDetailModal({
                   >
                     <Ionicons
                       name={
-                        subscription.is_active
+                        isSubscriptionActive(subscription)
                           ? "checkmark-circle"
                           : "close-circle"
                       }
@@ -1209,9 +1209,7 @@ function SubscriptionDetailModal({
                         },
                       ]}
                     >
-                      {isSubscriptionActive(subscription)
-                        ? "Active Subscription"
-                        : "Inactive"}
+                      {subscriptionStatusLabel(subscription)}
                     </Text>
                   </View>
                 </View>
@@ -1546,9 +1544,7 @@ function SubscriptionRow({
                 >
                   {onVacation
                     ? "On Vacation"
-                    : isSubscriptionActive(item)
-                      ? "Active"
-                      : "Inactive"}
+                    : subscriptionStatusLabel(item)}
                 </Text>
               </View>
               {onVacation && item.vacation_start_date && (
@@ -2212,7 +2208,7 @@ export default function AdminOrdersScreen() {
       subFilter === "ALL" ||
       (subFilter === "ACTIVE"
         ? isSubscriptionActive(s)
-        : normalizeOrderStatus(s.status) === subFilter.toLowerCase());
+        : subscriptionStatus(s) === subFilter.toLowerCase());
     const customerMatch =
       selectedCustomer === "ALL" ||
       customerIdentity(s) === selectedCustomer;

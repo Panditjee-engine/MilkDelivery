@@ -1,0 +1,78 @@
+name: isolated-qa
+permissions:
+  contents: read
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+jobs:
+  isolated-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require pinned integration sources
+        env:
+          BACKEND_REPO: ${{ vars.QA_BACKEND_REPOSITORY }}
+          BACKEND_REF: ${{ vars.QA_BACKEND_REF }}
+          WEB_REPO: ${{ vars.QA_WEB_REPOSITORY }}
+          WEB_REF: ${{ vars.QA_WEB_REF }}
+        run: |
+          test -n "$BACKEND_REPO" && test -n "$WEB_REPO"
+          [[ "$BACKEND_REF" =~ ^[0-9a-f]{40}$ ]] && [[ "$WEB_REF" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.QA_BACKEND_REPOSITORY }}
+          ref: ${{ vars.QA_BACKEND_REF }}
+          path: backend
+          token: ${{ secrets.QA_SOURCE_TOKEN || github.token }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.QA_WEB_REPOSITORY }}
+          ref: ${{ vars.QA_WEB_REF }}
+          path: web
+          token: ${{ secrets.QA_SOURCE_TOKEN || github.token }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Require backend checkout
+        run: |
+          test -d backend/tests || { echo 'Backend source must be checked out at backend/ by the repository integration. QA gate cannot pass without it.'; exit 1; }
+      - name: Install test dependencies
+        run: python -m pip install -r backend/requirements.txt -r qa/requirements.txt
+      - name: Isolated backend tests and coverage
+        run: python qa/run_backend.py --backend backend --python python --coverage
+      - name: Install browser dependencies
+        run: |
+          npm ci --prefix qa --ignore-scripts
+          npm ci --prefix web
+          npm ci --prefix frontend
+          cd qa && npx playwright install --with-deps chromium
+      - name: Frontend utility tests
+        env:
+          QA_WEB_ROOT: ${{ github.workspace }}/web
+        run: node --test --test-reporter=junit qa/frontend.test.cjs > qa/results/frontend.xml
+      - name: Isolated browser tests
+        working-directory: qa
+        env:
+          QA_WEB_ROOT: ${{ github.workspace }}/web
+        run: npm run browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-reports
+          path: qa/results/
+  qa-release-gate:
+    if: always()
+    needs: [isolated-qa]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail closed on failed or cancelled QA
+        env:
+          RESULT: ${{ needs.isolated-qa.result }}
+        run: test "$RESULT" = success

@@ -149,6 +149,7 @@ const DEFAULT_PAYMENT_METHODS: PaymentMethodSettings = {
   wallet: true,
   online: false,
   cash_on_delivery: false,
+
 };
 
 function getFirstEnabledPaymentMethod(

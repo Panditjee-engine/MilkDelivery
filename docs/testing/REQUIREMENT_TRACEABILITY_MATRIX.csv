@@ -1,0 +1,2102 @@
+Requirement,Source,Test Case,Status
+Module regression,core/__init__.py,MOD-0001,NOT_TESTED
+Module regression,core/admin_read_cache.py,MOD-0002,NOT_TESTED
+Module regression,core/azure_nh.py,MOD-0003,NOT_TESTED
+Module regression,core/azure_storage.py,MOD-0004,NOT_TESTED
+Module regression,core/bottle_deposit.py,MOD-0005,NOT_TESTED
+Module regression,core/bottle_policy.py,MOD-0006,NOT_TESTED
+Module regression,core/cache.py,MOD-0007,NOT_TESTED
+Module regression,core/config.py,MOD-0008,NOT_TESTED
+Module regression,core/coupon_checkout.py,MOD-0009,NOT_TESTED
+Module regression,core/coupon_pricing.py,MOD-0010,NOT_TESTED
+Module regression,core/hfc_customers.py,MOD-0011,NOT_TESTED
+Module regression,core/loyalty.py,MOD-0012,NOT_TESTED
+Module regression,core/manager_access.py,MOD-0013,NOT_TESTED
+Module regression,core/manager_middleware.py,MOD-0014,NOT_TESTED
+Module regression,core/performance_indexes.py,MOD-0015,NOT_TESTED
+Module regression,core/points_helper.py,MOD-0016,NOT_TESTED
+Module regression,core/product_categories.py,MOD-0017,NOT_TESTED
+Module regression,core/reconciliation.py,MOD-0018,NOT_TESTED
+Module regression,core/route_cache.py,MOD-0019,NOT_TESTED
+Module regression,core/security.py,MOD-0020,NOT_TESTED
+Module regression,core/service_booking.py,MOD-0021,NOT_TESTED
+Module regression,core/sms.py,MOD-0022,NOT_TESTED
+Module regression,core/support_images.py,MOD-0023,NOT_TESTED
+Module regression,core/utils.py,MOD-0024,NOT_TESTED
+Module regression,models/Assignments.py,MOD-0025,NOT_TESTED
+Module regression,models/__init__.py,MOD-0026,NOT_TESTED
+Module regression,models/cart.py,MOD-0027,NOT_TESTED
+Module regression,models/content.py,MOD-0028,NOT_TESTED
+Module regression,models/coupon.py,MOD-0029,NOT_TESTED
+Module regression,models/customer.py,MOD-0030,NOT_TESTED
+Module regression,models/enums.py,MOD-0031,NOT_TESTED
+Module regression,models/expense.py,MOD-0032,NOT_TESTED
+Module regression,models/farmlocation.py,MOD-0033,NOT_TESTED
+Module regression,models/farmsale.py,MOD-0034,NOT_TESTED
+Module regression,models/feedback.py,MOD-0035,NOT_TESTED
+Module regression,models/feedstock.py,MOD-0036,NOT_TESTED
+Module regression,models/gaumali.py,MOD-0037,NOT_TESTED
+Module regression,models/gausevak.py,MOD-0038,NOT_TESTED
+Module regression,models/insurance.py,MOD-0039,NOT_TESTED
+Module regression,models/medicinestock.py,MOD-0040,NOT_TESTED
+Module regression,models/milkreport.py,MOD-0041,NOT_TESTED
+Module regression,models/note.py,MOD-0042,NOT_TESTED
+Module regression,models/notification.py,MOD-0043,NOT_TESTED
+Module regression,models/order.py,MOD-0044,NOT_TESTED
+Module regression,models/points.py,MOD-0045,NOT_TESTED
+Module regression,models/product.py,MOD-0046,NOT_TESTED
+Module regression,models/subscription.py,MOD-0047,NOT_TESTED
+Module regression,models/user.py,MOD-0048,NOT_TESTED
+Module regression,models/veterinary.py,MOD-0049,NOT_TESTED
+Module regression,models/wallet.py,MOD-0050,NOT_TESTED
+Module regression,models/wishlist.py,MOD-0051,NOT_TESTED
+Module regression,routes/Assignments.py,MOD-0052,NOT_TESTED
+Module regression,routes/__init__.py,MOD-0053,NOT_TESTED
+Module regression,routes/admin.py,MOD-0054,NOT_TESTED
+Module regression,routes/admin_insights.py,MOD-0055,NOT_TESTED
+Module regression,routes/app_settings.py,MOD-0056,NOT_TESTED
+Module regression,routes/auth.py,MOD-0057,NOT_TESTED
+Module regression,routes/cart.py,MOD-0058,NOT_TESTED
+Module regression,routes/content.py,MOD-0059,NOT_TESTED
+Module regression,routes/coupons.py,MOD-0060,NOT_TESTED
+Module regression,routes/csvexporter.py,MOD-0061,NOT_TESTED
+Module regression,routes/csvimporter.py,MOD-0062,NOT_TESTED
+Module regression,routes/customer_access.py,MOD-0063,NOT_TESTED
+Module regression,routes/customers.py,MOD-0064,NOT_TESTED
+Module regression,routes/delivery.py,MOD-0065,NOT_TESTED
+Module regression,routes/delivery_window.py,MOD-0066,NOT_TESTED
+Module regression,routes/expense_routes.py,MOD-0067,NOT_TESTED
+Module regression,routes/faqs.py,MOD-0068,NOT_TESTED
+Module regression,routes/farm_managers.py,MOD-0069,NOT_TESTED
+Module regression,routes/farmsale.py,MOD-0070,NOT_TESTED
+Module regression,routes/feedback.py,MOD-0071,NOT_TESTED
+Module regression,routes/feedstock.py,MOD-0072,NOT_TESTED
+Module regression,routes/gaumali.py,MOD-0073,NOT_TESTED
+Module regression,routes/gaumali_cart.py,MOD-0074,NOT_TESTED
+Module regression,routes/gausevak.py,MOD-0075,NOT_TESTED
+Module regression,routes/hfc_crm.py,MOD-0076,NOT_TESTED
+Module regression,routes/insurance.py,MOD-0077,NOT_TESTED
+Module regression,routes/invoices.py,MOD-0078,NOT_TESTED
+Module regression,routes/medicinestock.py,MOD-0079,NOT_TESTED
+Module regression,routes/milkreport.py,MOD-0080,NOT_TESTED
+Module regression,routes/notes.py,MOD-0081,NOT_TESTED
+Module regression,routes/notifications.py,MOD-0082,NOT_TESTED
+Module regression,routes/order_cutoff.py,MOD-0083,NOT_TESTED
+Module regression,routes/orders.py,MOD-0084,NOT_TESTED
+Module regression,routes/platform_insights.py,MOD-0085,NOT_TESTED
+Module regression,routes/points.py,MOD-0086,NOT_TESTED
+Module regression,routes/products.py,MOD-0087,NOT_TESTED
+Module regression,routes/reconciliation.py,MOD-0088,NOT_TESTED
+Module regression,routes/returns.py,MOD-0089,NOT_TESTED
+Module regression,routes/subscriptions.py,MOD-0090,NOT_TESTED
+Module regression,routes/superadmin.py,MOD-0091,NOT_TESTED
+Module regression,routes/support.py,MOD-0092,NOT_TESTED
+Module regression,routes/version.py,MOD-0093,NOT_TESTED
+Module regression,routes/veterinary.py,MOD-0094,NOT_TESTED
+Module regression,routes/wallet.py,MOD-0095,NOT_TESTED
+Module regression,routes/wishlist.py,MOD-0096,NOT_TESTED
+Module regression,routes/worker_auth.py,MOD-0097,NOT_TESTED
+Role-based screen journey,Web/App.jsx,UI-0098,NOT_TESTED
+Role-based screen journey,Web/api/api.jsx,UI-0099,NOT_TESTED
+Role-based screen journey,Web/components/CatalogOrderEditor.jsx,UI-0100,NOT_TESTED
+Role-based screen journey,Web/components/ExportModal.jsx,UI-0101,NOT_TESTED
+Role-based screen journey,Web/components/FeedInventory.jsx,UI-0102,NOT_TESTED
+Role-based screen journey,Web/components/FeedLogs.jsx,UI-0103,NOT_TESTED
+Role-based screen journey,Web/components/FeedRecommendationCard.jsx,UI-0104,NOT_TESTED
+Role-based screen journey,Web/components/FeedShoppingList.jsx,UI-0105,NOT_TESTED
+Role-based screen journey,Web/components/HfcAssignment.jsx,UI-0106,NOT_TESTED
+Role-based screen journey,Web/components/ImportModal.jsx,UI-0107,NOT_TESTED
+Role-based screen journey,Web/components/Layout.jsx,UI-0108,NOT_TESTED
+Role-based screen journey,Web/components/ManagerAccessGate.jsx,UI-0109,NOT_TESTED
+Role-based screen journey,Web/components/PermissionGate.jsx,UI-0110,NOT_TESTED
+Role-based screen journey,Web/components/PersonOptimizer.jsx,UI-0111,NOT_TESTED
+Role-based screen journey,Web/components/PlatformOverview.jsx,UI-0112,NOT_TESTED
+Role-based screen journey,Web/components/PowerBIEmbed.jsx,UI-0113,NOT_TESTED
+Role-based screen journey,Web/components/PowerBIReport.jsx,UI-0114,NOT_TESTED
+Role-based screen journey,Web/components/ProfileInsightCharts.jsx,UI-0115,NOT_TESTED
+Role-based screen journey,Web/components/Sidebar.jsx,UI-0116,NOT_TESTED
+Role-based screen journey,Web/components/Topbar.jsx,UI-0117,NOT_TESTED
+Role-based screen journey,Web/config/sidebarConfig.js,UI-0118,NOT_TESTED
+Role-based screen journey,Web/context/AuthContext.jsx,UI-0119,NOT_TESTED
+Role-based screen journey,Web/lib/customerAddress.js,UI-0120,NOT_TESTED
+Role-based screen journey,Web/lib/feedtypes.jsx,UI-0121,NOT_TESTED
+Role-based screen journey,Web/lib/managerPermissions.js,UI-0122,NOT_TESTED
+Role-based screen journey,Web/lib/managerPermissions.test.js,UI-0123,NOT_TESTED
+Role-based screen journey,Web/lib/nrcCalculator.jsx,UI-0124,NOT_TESTED
+Role-based screen journey,Web/lib/utils.jsx,UI-0125,NOT_TESTED
+Role-based screen journey,Web/main.jsx,UI-0126,NOT_TESTED
+Role-based screen journey,Web/pages/AllDashboard.jsx,UI-0127,NOT_TESTED
+Role-based screen journey,Web/pages/CashReceiptDialog.jsx,UI-0128,NOT_TESTED
+Role-based screen journey,Web/pages/Coupons.jsx,UI-0129,NOT_TESTED
+Role-based screen journey,Web/pages/CustomerManagement.jsx,UI-0130,NOT_TESTED
+Role-based screen journey,Web/pages/CustomerSearchHistory.jsx,UI-0131,NOT_TESTED
+Role-based screen journey,Web/pages/Dashboard.jsx,UI-0132,NOT_TESTED
+Role-based screen journey,Web/pages/DeliveryWindowManagement.jsx,UI-0133,NOT_TESTED
+Role-based screen journey,Web/pages/FarmSale.jsx,UI-0134,NOT_TESTED
+Role-based screen journey,Web/pages/FeedRecommendation.jsx,UI-0135,NOT_TESTED
+Role-based screen journey,Web/pages/Feedmanagement.jsx,UI-0136,NOT_TESTED
+Role-based screen journey,Web/pages/GauSevakPoints.jsx,UI-0137,NOT_TESTED
+Role-based screen journey,Web/pages/GaumaliManagement.jsx,UI-0138,NOT_TESTED
+Role-based screen journey,Web/pages/Herdsummary.jsx,UI-0139,NOT_TESTED
+Role-based screen journey,Web/pages/HfcCrm.jsx,UI-0140,NOT_TESTED
+Role-based screen journey,Web/pages/Home.jsx,UI-0141,NOT_TESTED
+Role-based screen journey,Web/pages/Login.jsx,UI-0142,NOT_TESTED
+Role-based screen journey,Web/pages/OrderCutoffManagement.jsx,UI-0143,NOT_TESTED
+Role-based screen journey,Web/pages/OrderManagement.jsx,UI-0144,NOT_TESTED
+Role-based screen journey,Web/pages/PaymentSettlements.jsx,UI-0145,NOT_TESTED
+Role-based screen journey,Web/pages/PowerBIDashboard.jsx,UI-0146,NOT_TESTED
+Role-based screen journey,Web/pages/ProductManagement.jsx,UI-0147,NOT_TESTED
+Role-based screen journey,Web/pages/ProfilesManagement.jsx,UI-0148,NOT_TESTED
+Role-based screen journey,Web/pages/Reconciliation.jsx,UI-0149,NOT_TESTED
+Role-based screen journey,Web/pages/SalesData.jsx,UI-0150,NOT_TESTED
+Role-based screen journey,Web/pages/SubscriptionManagement.jsx,UI-0151,NOT_TESTED
+Role-based screen journey,Web/pages/SuperAdmin/AdminDirectory.jsx,UI-0152,NOT_TESTED
+Role-based screen journey,Web/pages/SuperAdmin/AdminDirectoryActions.jsx,UI-0153,NOT_TESTED
+Role-based screen journey,Web/pages/SuperAdmin/AppVersionManagement.jsx,UI-0154,NOT_TESTED
+Role-based screen journey,Web/pages/SuperAdmin/BankAccounts.jsx,UI-0155,NOT_TESTED
+Role-based screen journey,Web/pages/SuperAdmin/CreateAdmin.jsx,UI-0156,NOT_TESTED
+Role-based screen journey,Web/pages/SuperAdmin/Dashboard.jsx,UI-0157,NOT_TESTED
+Role-based screen journey,Web/pages/SuperAdmin/GaushalaManagement.jsx,UI-0158,NOT_TESTED
+Role-based screen journey,Web/pages/SuperAdmin/SettlementConsole.jsx,UI-0159,NOT_TESTED
+Role-based screen journey,Web/pages/SuperAdmin/SettlementRequests.jsx,UI-0160,NOT_TESTED
+Role-based screen journey,Web/pages/SuperAdmin/SubAdminManagement.jsx,UI-0161,NOT_TESTED
+Role-based screen journey,Web/pages/SuperAdmin/SuperAdminHome.jsx,UI-0162,NOT_TESTED
+Role-based screen journey,Web/pages/VeterinaryDashboard.jsx,UI-0163,NOT_TESTED
+Role-based screen journey,Web/pages/charts/FarmBreedDashboard.jsx,UI-0164,NOT_TESTED
+Role-based screen journey,Web/pages/charts/MilkProductionDashboard.jsx,UI-0165,NOT_TESTED
+Role-based screen journey,Web/pages/charts/SeasonalFarmDashboard.jsx,UI-0166,NOT_TESTED
+Role-based screen journey,Web/pages/charts/SpeciesTreatmentDashboard.jsx,UI-0167,NOT_TESTED
+Role-based screen journey,Web/pages/miscellaneous/Campaign.jsx,UI-0168,NOT_TESTED
+Role-based screen journey,Web/pages/miscellaneous/Expenses.jsx,UI-0169,NOT_TESTED
+Role-based screen journey,Web/pages/miscellaneous/Notifications.jsx,UI-0170,NOT_TESTED
+Role-based screen journey,Web/pages/reconciliationSummary.js,UI-0171,NOT_TESTED
+Role-based screen journey,Web/pages/settings/AppSettings.jsx,UI-0172,NOT_TESTED
+Role-based screen journey,Web/pages/settings/AppearanceSettings.jsx,UI-0173,NOT_TESTED
+Role-based screen journey,Web/pages/settings/CattleSettings.jsx,UI-0174,NOT_TESTED
+Role-based screen journey,Web/pages/settings/FaqManagement.jsx,UI-0175,NOT_TESTED
+Role-based screen journey,Web/pages/settings/FarmManagerActivity.jsx,UI-0176,NOT_TESTED
+Role-based screen journey,Web/pages/settings/FarmManagers.jsx,UI-0177,NOT_TESTED
+Role-based screen journey,Web/pages/settings/FarmSettings.jsx,UI-0178,NOT_TESTED
+Role-based screen journey,Web/pages/settings/HfcActivityTracking.jsx,UI-0179,NOT_TESTED
+Role-based screen journey,Web/pages/settings/HfcDashboard.jsx,UI-0180,NOT_TESTED
+Role-based screen journey,Web/pages/settings/HfcMembers.jsx,UI-0181,NOT_TESTED
+Role-based screen journey,Web/pages/settings/InvoiceTemplateSettings.jsx,UI-0182,NOT_TESTED
+Role-based screen journey,Web/pages/settings/NotificationSettings.jsx,UI-0183,NOT_TESTED
+Role-based screen journey,Web/pages/settings/ProfileSettings.jsx,UI-0184,NOT_TESTED
+Role-based screen journey,Web/pages/settings/ReportSettings.jsx,UI-0185,NOT_TESTED
+Role-based screen journey,Web/pages/settings/SecuritySettings.jsx,UI-0186,NOT_TESTED
+Role-based screen journey,Web/pages/settings/SettingsLayout.jsx,UI-0187,NOT_TESTED
+Role-based screen journey,Web/pages/settings/SupportAttachments.jsx,UI-0188,NOT_TESTED
+Role-based screen journey,Web/pages/settings/SupportSettings.jsx,UI-0189,NOT_TESTED
+Role-based screen journey,Web/pages/settings/SupportTickets.jsx,UI-0190,NOT_TESTED
+Role-based screen journey,Web/pages/settings/settingsConfig.jsx,UI-0191,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/_layout.tsx,UI-0192,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/app-settings.tsx,UI-0193,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/business-information.tsx,UI-0194,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/contact-support.tsx,UI-0195,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/content.tsx,UI-0196,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/customer-manager.tsx,UI-0197,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/dashboard.tsx,UI-0198,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/delivery-window.tsx,UI-0199,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/extra-tasks.tsx,UI-0200,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/faqs.tsx,UI-0201,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gaumali.tsx,UI-0202,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/_layout.tsx,UI-0203,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/assignwork.tsx,UI-0204,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/breeding-health.tsx,UI-0205,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/cows.tsx,UI-0206,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/customers.tsx,UI-0207,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/delivery-partners.tsx,UI-0208,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/farmsale.tsx,UI-0209,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/farmwork.tsx,UI-0210,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/feed.tsx,UI-0211,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/health.tsx,UI-0212,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/index.tsx,UI-0213,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/insemination.tsx,UI-0214,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/insurance.tsx,UI-0215,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/leasing.tsx,UI-0216,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/medical.tsx,UI-0217,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/milkyield.tsx,UI-0218,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/notes.tsx,UI-0219,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/scanner-result.tsx,UI-0220,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/semen.tsx,UI-0221,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/users.tsx,UI-0222,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/veterinary-shifts.tsx,UI-0223,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/veterinary.tsx,UI-0224,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/gausevak/workers.tsx,UI-0225,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/inventory.tsx,UI-0226,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/invoice-template.tsx,UI-0227,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/notification.tsx,UI-0228,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/order-cutoff.tsx,UI-0229,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/order-summary.tsx,UI-0230,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/orders.tsx,UI-0231,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/price-update.tsx,UI-0232,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/returns.tsx,UI-0233,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/settings.tsx,UI-0234,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/statement-template.tsx,UI-0235,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/support-ticket.tsx,UI-0236,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/wallet-payment.tsx,UI-0237,NOT_TESTED
+Role-based screen journey,Mobile/app/(admin)/wallet.tsx,UI-0238,NOT_TESTED
+Role-based screen journey,Mobile/app/(auth)/_layout.tsx,UI-0239,NOT_TESTED
+Role-based screen journey,Mobile/app/(auth)/login.tsx,UI-0240,NOT_TESTED
+Role-based screen journey,Mobile/app/(auth)/register.tsx,UI-0241,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/_layout.tsx,UI-0242,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/catalog.tsx,UI-0243,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/contact-support.tsx,UI-0244,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/coupons.tsx,UI-0245,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/edit-profile.tsx,UI-0246,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/faqs.tsx,UI-0247,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/gaumali-cart.tsx,UI-0248,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/gaumali-details.tsx,UI-0249,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/gaumali-history.tsx,UI-0250,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/gaumali.tsx,UI-0251,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/home.tsx,UI-0252,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/my-subscriptions.tsx,UI-0253,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/order-failed.tsx,UI-0254,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/order-notifications.tsx,UI-0255,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/order-success.tsx,UI-0256,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/payment-failed.tsx,UI-0257,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/payment-success.tsx,UI-0258,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/product-details.tsx,UI-0259,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/product-search.tsx,UI-0260,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/profile.tsx,UI-0261,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/returns.tsx,UI-0262,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/subscriptions.tsx,UI-0263,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/support-ticket.tsx,UI-0264,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/wallet.tsx,UI-0265,NOT_TESTED
+Role-based screen journey,Mobile/app/(customer)/wishlist.tsx,UI-0266,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/_layout.tsx,UI-0267,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/contact-support.tsx,UI-0268,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/deliveries.tsx,UI-0269,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/delivery-guidelines.tsx,UI-0270,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/faqs.tsx,UI-0271,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/farm-orders.tsx,UI-0272,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/gaumali.tsx,UI-0273,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/home.tsx,UI-0274,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/profile.tsx,UI-0275,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/returns.tsx,UI-0276,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/subscriptions.tsx,UI-0277,NOT_TESTED
+Role-based screen journey,Mobile/app/(delivery)/support-ticket.tsx,UI-0278,NOT_TESTED
+Role-based screen journey,Mobile/app/(veterinary)/_layout.tsx,UI-0279,NOT_TESTED
+Role-based screen journey,Mobile/app/(veterinary)/contact-support.tsx,UI-0280,NOT_TESTED
+Role-based screen journey,Mobile/app/(veterinary)/cow.tsx,UI-0281,NOT_TESTED
+Role-based screen journey,Mobile/app/(veterinary)/faqs.tsx,UI-0282,NOT_TESTED
+Role-based screen journey,Mobile/app/(veterinary)/farm.tsx,UI-0283,NOT_TESTED
+Role-based screen journey,Mobile/app/(veterinary)/index.tsx,UI-0284,NOT_TESTED
+Role-based screen journey,Mobile/app/(veterinary)/insemination.tsx,UI-0285,NOT_TESTED
+Role-based screen journey,Mobile/app/(veterinary)/medical.tsx,UI-0286,NOT_TESTED
+Role-based screen journey,Mobile/app/(veterinary)/semen.tsx,UI-0287,NOT_TESTED
+Role-based screen journey,Mobile/app/(veterinary)/support-ticket.tsx,UI-0288,NOT_TESTED
+Role-based screen journey,Mobile/app/(worker)/_layout.tsx,UI-0289,NOT_TESTED
+Role-based screen journey,Mobile/app/(worker)/assignedwork.tsx,UI-0290,NOT_TESTED
+Role-based screen journey,Mobile/app/(worker)/contact-support.tsx,UI-0291,NOT_TESTED
+Role-based screen journey,Mobile/app/(worker)/faqs.tsx,UI-0292,NOT_TESTED
+Role-based screen journey,Mobile/app/(worker)/farm-sale.tsx,UI-0293,NOT_TESTED
+Role-based screen journey,Mobile/app/(worker)/feed.tsx,UI-0294,NOT_TESTED
+Role-based screen journey,Mobile/app/(worker)/health.tsx,UI-0295,NOT_TESTED
+Role-based screen journey,Mobile/app/(worker)/index.tsx,UI-0296,NOT_TESTED
+Role-based screen journey,Mobile/app/(worker)/milk.tsx,UI-0297,NOT_TESTED
+Role-based screen journey,Mobile/app/(worker)/settings.tsx,UI-0298,NOT_TESTED
+Role-based screen journey,Mobile/app/(worker)/support-ticket.tsx,UI-0299,NOT_TESTED
+Role-based screen journey,Mobile/app/_layout.tsx,UI-0300,NOT_TESTED
+Role-based screen journey,Mobile/app/address-book.tsx,UI-0301,NOT_TESTED
+Role-based screen journey,Mobile/app/index.tsx,UI-0302,NOT_TESTED
+Role-based screen journey,Mobile/src/components/AnimalDetailModal.tsx,UI-0303,NOT_TESTED
+Role-based screen journey,Mobile/src/components/BottleLedger.tsx,UI-0304,NOT_TESTED
+Role-based screen journey,Mobile/src/components/Button.tsx,UI-0305,NOT_TESTED
+Role-based screen journey,Mobile/src/components/Card.tsx,UI-0306,NOT_TESTED
+Role-based screen journey,Mobile/src/components/CropModal.tsx,UI-0307,NOT_TESTED
+Role-based screen journey,Mobile/src/components/CustomerPhoneAccess.tsx,UI-0308,NOT_TESTED
+Role-based screen journey,Mobile/src/components/FaqScreen.tsx,UI-0309,NOT_TESTED
+Role-based screen journey,Mobile/src/components/FarmBackground.tsx,UI-0310,NOT_TESTED
+Role-based screen journey,Mobile/src/components/Input.tsx,UI-0311,NOT_TESTED
+Role-based screen journey,Mobile/src/components/LeafletMap.tsx,UI-0312,NOT_TESTED
+Role-based screen journey,Mobile/src/components/LoadingScreen.tsx,UI-0313,NOT_TESTED
+Role-based screen journey,Mobile/src/components/LoyaltyBreakdown.tsx,UI-0314,NOT_TESTED
+Role-based screen journey,Mobile/src/components/NewProductBadge.tsx,UI-0315,NOT_TESTED
+Role-based screen journey,Mobile/src/components/NotificationBell.tsx,UI-0316,NOT_TESTED
+Role-based screen journey,Mobile/src/components/OrderHistoryList.tsx,UI-0317,NOT_TESTED
+Role-based screen journey,Mobile/src/components/OrderItemFeedback.tsx,UI-0318,NOT_TESTED
+Role-based screen journey,Mobile/src/components/ProductCard.tsx,UI-0319,NOT_TESTED
+Role-based screen journey,Mobile/src/components/RatingPopup.tsx,UI-0320,NOT_TESTED
+Role-based screen journey,Mobile/src/components/RecordSearch.tsx,UI-0321,NOT_TESTED
+Role-based screen journey,Mobile/src/components/ReturnPhoto.tsx,UI-0322,NOT_TESTED
+Role-based screen journey,Mobile/src/components/ReturnsLink.tsx,UI-0323,NOT_TESTED
+Role-based screen journey,Mobile/src/components/ReturnsScreen.tsx,UI-0324,NOT_TESTED
+Role-based screen journey,Mobile/src/components/Scanner.tsx,UI-0325,NOT_TESTED
+Role-based screen journey,Mobile/src/components/ServiceSlotPicker.tsx,UI-0326,NOT_TESTED
+Role-based screen journey,Mobile/src/components/StarRating.tsx,UI-0327,NOT_TESTED
+Role-based screen journey,Mobile/src/components/SupportScreen.tsx,UI-0328,NOT_TESTED
+Role-based screen journey,Mobile/src/components/SupportScreenshots.tsx,UI-0329,NOT_TESTED
+Role-based screen journey,Mobile/src/components/SwipeToConfirm.tsx,UI-0330,NOT_TESTED
+Role-based screen journey,Mobile/src/components/TaskTypeDropdown.tsx,UI-0331,NOT_TESTED
+Role-based screen journey,Mobile/src/components/UpdateModal.tsx,UI-0332,NOT_TESTED
+Role-based screen journey,Mobile/src/components/WalletHistoryFilter.tsx,UI-0333,NOT_TESTED
+Role-based screen journey,Mobile/src/components/WishlistToast.tsx,UI-0334,NOT_TESTED
+Role-based screen journey,Mobile/src/components/productfeedback.tsx,UI-0335,NOT_TESTED
+Role-based screen journey,Mobile/src/constants/animalImages.ts,UI-0336,NOT_TESTED
+Role-based screen journey,Mobile/src/constants/colors.ts,UI-0337,NOT_TESTED
+Role-based screen journey,Mobile/src/contexts/AuthContext.tsx,UI-0338,NOT_TESTED
+Role-based screen journey,Mobile/src/contexts/LanguageContext.tsx,UI-0339,NOT_TESTED
+Role-based screen journey,Mobile/src/contexts/NotificationContext.tsx,UI-0340,NOT_TESTED
+Role-based screen journey,Mobile/src/hooks/useCachedScreenState.ts,UI-0341,NOT_TESTED
+Role-based screen journey,Mobile/src/hooks/useCatalogOrder.ts,UI-0342,NOT_TESTED
+Role-based screen journey,Mobile/src/hooks/useLoyaltyQuote.ts,UI-0343,NOT_TESTED
+Role-based screen journey,Mobile/src/hooks/useProductAgeClock.ts,UI-0344,NOT_TESTED
+Role-based screen journey,Mobile/src/hooks/useProductVisibilitySync.ts,UI-0345,NOT_TESTED
+Role-based screen journey,Mobile/src/hooks/useRiderLocation.ts,UI-0346,NOT_TESTED
+Role-based screen journey,Mobile/src/services/api.ts,UI-0347,NOT_TESTED
+Role-based screen journey,Mobile/src/services/couponSelection.ts,UI-0348,NOT_TESTED
+Role-based screen journey,Mobile/src/services/gaumali.ts,UI-0349,NOT_TESTED
+Role-based screen journey,Mobile/src/services/gaumaliAdmin.ts,UI-0350,NOT_TESTED
+Role-based screen journey,Mobile/src/services/notificationService.ts,UI-0351,NOT_TESTED
+Role-based screen journey,Mobile/src/services/support.ts,UI-0352,NOT_TESTED
+Role-based screen journey,Mobile/src/services/useVersionCheck.ts,UI-0353,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/address.ts,UI-0354,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/adminOrderPolicy.ts,UI-0355,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/bottleDepositNotice.ts,UI-0356,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/couponDisplay.ts,UI-0357,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/customerName.ts,UI-0358,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/deliveryWindow.ts,UI-0359,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/deviceToken.ts,UI-0360,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/fuzzySearch.ts,UI-0361,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/geo.ts,UI-0362,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/localDate.ts,UI-0363,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/localTaskDate.ts,UI-0364,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/loyaltyLabel.ts,UI-0365,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/newProducts.ts,UI-0366,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/orderCutoff.ts,UI-0367,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/paymentMessage.ts,UI-0368,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/readCachePolicy.ts,UI-0369,NOT_TESTED
+Role-based screen journey,Mobile/src/utils/subscriptionState.ts,UI-0370,NOT_TESTED
+POST /admin/assignments,routes/Assignments.py,API-0001,NOT_TESTED
+POST /admin/assignments,routes/Assignments.py,API-0002,NOT_TESTED
+POST /admin/assignments,routes/Assignments.py,API-0003,NOT_TESTED
+GET /admin/assignments,routes/Assignments.py,API-0004,NOT_TESTED
+GET /admin/assignments,routes/Assignments.py,API-0005,NOT_TESTED
+GET /admin/assignments,routes/Assignments.py,API-0006,NOT_TESTED
+GET /admin/assignments/{assignment_id},routes/Assignments.py,API-0007,NOT_TESTED
+GET /admin/assignments/{assignment_id},routes/Assignments.py,API-0008,NOT_TESTED
+GET /admin/assignments/{assignment_id},routes/Assignments.py,API-0009,NOT_TESTED
+PUT /admin/assignments/{assignment_id},routes/Assignments.py,API-0010,NOT_TESTED
+PUT /admin/assignments/{assignment_id},routes/Assignments.py,API-0011,NOT_TESTED
+PUT /admin/assignments/{assignment_id},routes/Assignments.py,API-0012,NOT_TESTED
+POST /admin/assignments/{assignment_id}/review,routes/Assignments.py,API-0013,NOT_TESTED
+POST /admin/assignments/{assignment_id}/review,routes/Assignments.py,API-0014,NOT_TESTED
+POST /admin/assignments/{assignment_id}/review,routes/Assignments.py,API-0015,NOT_TESTED
+DELETE /admin/assignments/{assignment_id},routes/Assignments.py,API-0016,NOT_TESTED
+DELETE /admin/assignments/{assignment_id},routes/Assignments.py,API-0017,NOT_TESTED
+DELETE /admin/assignments/{assignment_id},routes/Assignments.py,API-0018,NOT_TESTED
+GET /worker/assignments,routes/Assignments.py,API-0019,NOT_TESTED
+GET /worker/assignments,routes/Assignments.py,API-0020,NOT_TESTED
+GET /worker/assignments,routes/Assignments.py,API-0021,NOT_TESTED
+GET /worker/assignments/{assignment_id},routes/Assignments.py,API-0022,NOT_TESTED
+GET /worker/assignments/{assignment_id},routes/Assignments.py,API-0023,NOT_TESTED
+GET /worker/assignments/{assignment_id},routes/Assignments.py,API-0024,NOT_TESTED
+POST /worker/assignments/{assignment_id}/accept,routes/Assignments.py,API-0025,NOT_TESTED
+POST /worker/assignments/{assignment_id}/accept,routes/Assignments.py,API-0026,NOT_TESTED
+POST /worker/assignments/{assignment_id}/accept,routes/Assignments.py,API-0027,NOT_TESTED
+POST /worker/assignments/{assignment_id}/cancel,routes/Assignments.py,API-0028,NOT_TESTED
+POST /worker/assignments/{assignment_id}/cancel,routes/Assignments.py,API-0029,NOT_TESTED
+POST /worker/assignments/{assignment_id}/cancel,routes/Assignments.py,API-0030,NOT_TESTED
+POST /worker/assignments/{assignment_id}/submit,routes/Assignments.py,API-0031,NOT_TESTED
+POST /worker/assignments/{assignment_id}/submit,routes/Assignments.py,API-0032,NOT_TESTED
+POST /worker/assignments/{assignment_id}/submit,routes/Assignments.py,API-0033,NOT_TESTED
+GET /referral-directory,routes/admin.py,API-0034,NOT_TESTED
+GET /referral-directory,routes/admin.py,API-0035,NOT_TESTED
+GET /referral-directory,routes/admin.py,API-0036,NOT_TESTED
+GET /directory-management,routes/admin.py,API-0037,NOT_TESTED
+GET /directory-management,routes/admin.py,API-0038,NOT_TESTED
+GET /directory-management,routes/admin.py,API-0039,NOT_TESTED
+POST /directory-management,routes/admin.py,API-0040,NOT_TESTED
+POST /directory-management,routes/admin.py,API-0041,NOT_TESTED
+POST /directory-management,routes/admin.py,API-0042,NOT_TESTED
+PUT /directory-management/{admin_id},routes/admin.py,API-0043,NOT_TESTED
+PUT /directory-management/{admin_id},routes/admin.py,API-0044,NOT_TESTED
+PUT /directory-management/{admin_id},routes/admin.py,API-0045,NOT_TESTED
+DELETE /directory-management/{admin_id},routes/admin.py,API-0046,NOT_TESTED
+DELETE /directory-management/{admin_id},routes/admin.py,API-0047,NOT_TESTED
+DELETE /directory-management/{admin_id},routes/admin.py,API-0048,NOT_TESTED
+PUT /directory-management/{admin_id}/status,routes/admin.py,API-0049,NOT_TESTED
+PUT /directory-management/{admin_id}/status,routes/admin.py,API-0050,NOT_TESTED
+PUT /directory-management/{admin_id}/status,routes/admin.py,API-0051,NOT_TESTED
+GET /dashboard,routes/admin.py,API-0052,NOT_TESTED
+GET /dashboard,routes/admin.py,API-0053,NOT_TESTED
+GET /dashboard,routes/admin.py,API-0054,NOT_TESTED
+POST /feed/mark,routes/admin.py,API-0055,NOT_TESTED
+POST /feed/mark,routes/admin.py,API-0056,NOT_TESTED
+POST /feed/mark,routes/admin.py,API-0057,NOT_TESTED
+POST /milk/entry,routes/admin.py,API-0058,NOT_TESTED
+POST /milk/entry,routes/admin.py,API-0059,NOT_TESTED
+POST /milk/entry,routes/admin.py,API-0060,NOT_TESTED
+GET /users,routes/admin.py,API-0061,NOT_TESTED
+GET /users,routes/admin.py,API-0062,NOT_TESTED
+GET /users,routes/admin.py,API-0063,NOT_TESTED
+PUT /customers/{customer_id}/manual-qr,routes/admin.py,API-0064,NOT_TESTED
+PUT /customers/{customer_id}/manual-qr,routes/admin.py,API-0065,NOT_TESTED
+PUT /customers/{customer_id}/manual-qr,routes/admin.py,API-0066,NOT_TESTED
+GET /delivery-partners,routes/admin.py,API-0067,NOT_TESTED
+GET /delivery-partners,routes/admin.py,API-0068,NOT_TESTED
+GET /delivery-partners,routes/admin.py,API-0069,NOT_TESTED
+POST /delivery-partners,routes/admin.py,API-0070,NOT_TESTED
+POST /delivery-partners,routes/admin.py,API-0071,NOT_TESTED
+POST /delivery-partners,routes/admin.py,API-0072,NOT_TESTED
+PUT /delivery-partners/{partner_id},routes/admin.py,API-0073,NOT_TESTED
+PUT /delivery-partners/{partner_id},routes/admin.py,API-0074,NOT_TESTED
+PUT /delivery-partners/{partner_id},routes/admin.py,API-0075,NOT_TESTED
+DELETE /delivery-partners/{partner_id},routes/admin.py,API-0076,NOT_TESTED
+DELETE /delivery-partners/{partner_id},routes/admin.py,API-0077,NOT_TESTED
+DELETE /delivery-partners/{partner_id},routes/admin.py,API-0078,NOT_TESTED
+GET /orders,routes/admin.py,API-0079,NOT_TESTED
+GET /orders,routes/admin.py,API-0080,NOT_TESTED
+GET /orders,routes/admin.py,API-0081,NOT_TESTED
+PUT /users/{user_id}/zone,routes/admin.py,API-0082,NOT_TESTED
+PUT /users/{user_id}/zone,routes/admin.py,API-0083,NOT_TESTED
+PUT /users/{user_id}/zone,routes/admin.py,API-0084,NOT_TESTED
+GET /finance,routes/admin.py,API-0085,NOT_TESTED
+GET /finance,routes/admin.py,API-0086,NOT_TESTED
+GET /finance,routes/admin.py,API-0087,NOT_TESTED
+POST /refund,routes/admin.py,API-0088,NOT_TESTED
+POST /refund,routes/admin.py,API-0089,NOT_TESTED
+POST /refund,routes/admin.py,API-0090,NOT_TESTED
+GET /notifications/summary,routes/admin.py,API-0091,NOT_TESTED
+GET /notifications/summary,routes/admin.py,API-0092,NOT_TESTED
+GET /notifications/summary,routes/admin.py,API-0093,NOT_TESTED
+GET /my-qr,routes/admin.py,API-0094,NOT_TESTED
+GET /my-qr,routes/admin.py,API-0095,NOT_TESTED
+GET /my-qr,routes/admin.py,API-0096,NOT_TESTED
+GET /referral/{referral_code},routes/admin.py,API-0097,NOT_TESTED
+GET /referral/{referral_code},routes/admin.py,API-0098,NOT_TESTED
+GET /referral/{referral_code},routes/admin.py,API-0099,NOT_TESTED
+POST /locations,routes/admin.py,API-0100,NOT_TESTED
+POST /locations,routes/admin.py,API-0101,NOT_TESTED
+POST /locations,routes/admin.py,API-0102,NOT_TESTED
+GET /locations,routes/admin.py,API-0103,NOT_TESTED
+GET /locations,routes/admin.py,API-0104,NOT_TESTED
+GET /locations,routes/admin.py,API-0105,NOT_TESTED
+PUT /locations/{location_id},routes/admin.py,API-0106,NOT_TESTED
+PUT /locations/{location_id},routes/admin.py,API-0107,NOT_TESTED
+PUT /locations/{location_id},routes/admin.py,API-0108,NOT_TESTED
+DELETE /locations/{location_id},routes/admin.py,API-0109,NOT_TESTED
+DELETE /locations/{location_id},routes/admin.py,API-0110,NOT_TESTED
+DELETE /locations/{location_id},routes/admin.py,API-0111,NOT_TESTED
+GET /store-redirect,routes/admin.py,API-0112,NOT_TESTED
+GET /store-redirect,routes/admin.py,API-0113,NOT_TESTED
+GET /store-redirect,routes/admin.py,API-0114,NOT_TESTED
+GET ,routes/admin_insights.py,API-0115,NOT_TESTED
+GET ,routes/admin_insights.py,API-0116,NOT_TESTED
+GET ,routes/admin_insights.py,API-0117,NOT_TESTED
+GET /superadmin/{admin_id},routes/admin_insights.py,API-0118,NOT_TESTED
+GET /superadmin/{admin_id},routes/admin_insights.py,API-0119,NOT_TESTED
+GET /superadmin/{admin_id},routes/admin_insights.py,API-0120,NOT_TESTED
+GET /admin,routes/app_settings.py,API-0121,NOT_TESTED
+GET /admin,routes/app_settings.py,API-0122,NOT_TESTED
+GET /admin,routes/app_settings.py,API-0123,NOT_TESTED
+PUT /admin,routes/app_settings.py,API-0124,NOT_TESTED
+PUT /admin,routes/app_settings.py,API-0125,NOT_TESTED
+PUT /admin,routes/app_settings.py,API-0126,NOT_TESTED
+GET /catalog,routes/app_settings.py,API-0127,NOT_TESTED
+GET /catalog,routes/app_settings.py,API-0128,NOT_TESTED
+GET /catalog,routes/app_settings.py,API-0129,NOT_TESTED
+POST /send-register-otp,routes/auth.py,API-0130,NOT_TESTED
+POST /send-register-otp,routes/auth.py,API-0131,NOT_TESTED
+POST /send-register-otp,routes/auth.py,API-0132,NOT_TESTED
+POST /verify-register-otp,routes/auth.py,API-0133,NOT_TESTED
+POST /verify-register-otp,routes/auth.py,API-0134,NOT_TESTED
+POST /verify-register-otp,routes/auth.py,API-0135,NOT_TESTED
+POST /register,routes/auth.py,API-0136,NOT_TESTED
+POST /register,routes/auth.py,API-0137,NOT_TESTED
+POST /register,routes/auth.py,API-0138,NOT_TESTED
+POST /connect-gaushala,routes/auth.py,API-0139,NOT_TESTED
+POST /connect-gaushala,routes/auth.py,API-0140,NOT_TESTED
+POST /connect-gaushala,routes/auth.py,API-0141,NOT_TESTED
+POST /login,routes/auth.py,API-0142,NOT_TESTED
+POST /login,routes/auth.py,API-0143,NOT_TESTED
+POST /login,routes/auth.py,API-0144,NOT_TESTED
+POST /check-duplicate,routes/auth.py,API-0145,NOT_TESTED
+POST /check-duplicate,routes/auth.py,API-0146,NOT_TESTED
+POST /check-duplicate,routes/auth.py,API-0147,NOT_TESTED
+GET /me,routes/auth.py,API-0148,NOT_TESTED
+GET /me,routes/auth.py,API-0149,NOT_TESTED
+GET /me,routes/auth.py,API-0150,NOT_TESTED
+PUT /profile,routes/auth.py,API-0151,NOT_TESTED
+PUT /profile,routes/auth.py,API-0152,NOT_TESTED
+PUT /profile,routes/auth.py,API-0153,NOT_TESTED
+PUT /change-password,routes/auth.py,API-0154,NOT_TESTED
+PUT /change-password,routes/auth.py,API-0155,NOT_TESTED
+PUT /change-password,routes/auth.py,API-0156,NOT_TESTED
+POST /forgot-password,routes/auth.py,API-0157,NOT_TESTED
+POST /forgot-password,routes/auth.py,API-0158,NOT_TESTED
+POST /forgot-password,routes/auth.py,API-0159,NOT_TESTED
+POST /reset-password,routes/auth.py,API-0160,NOT_TESTED
+POST /reset-password,routes/auth.py,API-0161,NOT_TESTED
+POST /reset-password,routes/auth.py,API-0162,NOT_TESTED
+DELETE /account,routes/auth.py,API-0163,NOT_TESTED
+DELETE /account,routes/auth.py,API-0164,NOT_TESTED
+DELETE /account,routes/auth.py,API-0165,NOT_TESTED
+POST /change-password-otp,routes/auth.py,API-0166,NOT_TESTED
+POST /change-password-otp,routes/auth.py,API-0167,NOT_TESTED
+POST /change-password-otp,routes/auth.py,API-0168,NOT_TESTED
+POST /verify-change-otp,routes/auth.py,API-0169,NOT_TESTED
+POST /verify-change-otp,routes/auth.py,API-0170,NOT_TESTED
+POST /verify-change-otp,routes/auth.py,API-0171,NOT_TESTED
+POST /confirm-change-password,routes/auth.py,API-0172,NOT_TESTED
+POST /confirm-change-password,routes/auth.py,API-0173,NOT_TESTED
+POST /confirm-change-password,routes/auth.py,API-0174,NOT_TESTED
+POST /logout,routes/auth.py,API-0175,NOT_TESTED
+POST /logout,routes/auth.py,API-0176,NOT_TESTED
+POST /logout,routes/auth.py,API-0177,NOT_TESTED
+GET /assigned-admin,routes/auth.py,API-0178,NOT_TESTED
+GET /assigned-admin,routes/auth.py,API-0179,NOT_TESTED
+GET /assigned-admin,routes/auth.py,API-0180,NOT_TESTED
+POST /profile/photo,routes/auth.py,API-0181,NOT_TESTED
+POST /profile/photo,routes/auth.py,API-0182,NOT_TESTED
+POST /profile/photo,routes/auth.py,API-0183,NOT_TESTED
+GET /cart,routes/cart.py,API-0184,NOT_TESTED
+GET /cart,routes/cart.py,API-0185,NOT_TESTED
+GET /cart,routes/cart.py,API-0186,NOT_TESTED
+PUT /cart,routes/cart.py,API-0187,NOT_TESTED
+PUT /cart,routes/cart.py,API-0188,NOT_TESTED
+PUT /cart,routes/cart.py,API-0189,NOT_TESTED
+POST /cart/items,routes/cart.py,API-0190,NOT_TESTED
+POST /cart/items,routes/cart.py,API-0191,NOT_TESTED
+POST /cart/items,routes/cart.py,API-0192,NOT_TESTED
+DELETE /cart/items/{product_id},routes/cart.py,API-0193,NOT_TESTED
+DELETE /cart/items/{product_id},routes/cart.py,API-0194,NOT_TESTED
+DELETE /cart/items/{product_id},routes/cart.py,API-0195,NOT_TESTED
+DELETE /cart,routes/cart.py,API-0196,NOT_TESTED
+DELETE /cart,routes/cart.py,API-0197,NOT_TESTED
+DELETE /cart,routes/cart.py,API-0198,NOT_TESTED
+POST /content/addContent,routes/content.py,API-0199,NOT_TESTED
+POST /content/addContent,routes/content.py,API-0200,NOT_TESTED
+POST /content/addContent,routes/content.py,API-0201,NOT_TESTED
+GET /content/getContent,routes/content.py,API-0202,NOT_TESTED
+GET /content/getContent,routes/content.py,API-0203,NOT_TESTED
+GET /content/getContent,routes/content.py,API-0204,NOT_TESTED
+GET /catalog/content,routes/content.py,API-0205,NOT_TESTED
+GET /catalog/content,routes/content.py,API-0206,NOT_TESTED
+GET /catalog/content,routes/content.py,API-0207,NOT_TESTED
+GET /content/getContent/{content_id},routes/content.py,API-0208,NOT_TESTED
+GET /content/getContent/{content_id},routes/content.py,API-0209,NOT_TESTED
+GET /content/getContent/{content_id},routes/content.py,API-0210,NOT_TESTED
+PUT /content/updateContent/{content_id},routes/content.py,API-0211,NOT_TESTED
+PUT /content/updateContent/{content_id},routes/content.py,API-0212,NOT_TESTED
+PUT /content/updateContent/{content_id},routes/content.py,API-0213,NOT_TESTED
+PUT /content/toggleStatus/{content_id},routes/content.py,API-0214,NOT_TESTED
+PUT /content/toggleStatus/{content_id},routes/content.py,API-0215,NOT_TESTED
+PUT /content/toggleStatus/{content_id},routes/content.py,API-0216,NOT_TESTED
+DELETE /content/deleteContent/{content_id},routes/content.py,API-0217,NOT_TESTED
+DELETE /content/deleteContent/{content_id},routes/content.py,API-0218,NOT_TESTED
+DELETE /content/deleteContent/{content_id},routes/content.py,API-0219,NOT_TESTED
+GET /admin,routes/coupons.py,API-0220,NOT_TESTED
+GET /admin,routes/coupons.py,API-0221,NOT_TESTED
+GET /admin,routes/coupons.py,API-0222,NOT_TESTED
+GET /admin/options,routes/coupons.py,API-0223,NOT_TESTED
+GET /admin/options,routes/coupons.py,API-0224,NOT_TESTED
+GET /admin/options,routes/coupons.py,API-0225,NOT_TESTED
+POST /admin/generate-code,routes/coupons.py,API-0226,NOT_TESTED
+POST /admin/generate-code,routes/coupons.py,API-0227,NOT_TESTED
+POST /admin/generate-code,routes/coupons.py,API-0228,NOT_TESTED
+POST /admin,routes/coupons.py,API-0229,NOT_TESTED
+POST /admin,routes/coupons.py,API-0230,NOT_TESTED
+POST /admin,routes/coupons.py,API-0231,NOT_TESTED
+PUT /admin/{coupon_id},routes/coupons.py,API-0232,NOT_TESTED
+PUT /admin/{coupon_id},routes/coupons.py,API-0233,NOT_TESTED
+PUT /admin/{coupon_id},routes/coupons.py,API-0234,NOT_TESTED
+POST /available,routes/coupons.py,API-0235,NOT_TESTED
+POST /available,routes/coupons.py,API-0236,NOT_TESTED
+POST /available,routes/coupons.py,API-0237,NOT_TESTED
+POST /cows,routes/csvexporter.py,API-0238,NOT_TESTED
+POST /cows,routes/csvexporter.py,API-0239,NOT_TESTED
+POST /cows,routes/csvexporter.py,API-0240,NOT_TESTED
+POST /inseminations,routes/csvexporter.py,API-0241,NOT_TESTED
+POST /inseminations,routes/csvexporter.py,API-0242,NOT_TESTED
+POST /inseminations,routes/csvexporter.py,API-0243,NOT_TESTED
+POST /semen-records,routes/csvexporter.py,API-0244,NOT_TESTED
+POST /semen-records,routes/csvexporter.py,API-0245,NOT_TESTED
+POST /semen-records,routes/csvexporter.py,API-0246,NOT_TESTED
+POST /medical-records,routes/csvexporter.py,API-0247,NOT_TESTED
+POST /medical-records,routes/csvexporter.py,API-0248,NOT_TESTED
+POST /medical-records,routes/csvexporter.py,API-0249,NOT_TESTED
+POST /feed-entries,routes/csvexporter.py,API-0250,NOT_TESTED
+POST /feed-entries,routes/csvexporter.py,API-0251,NOT_TESTED
+POST /feed-entries,routes/csvexporter.py,API-0252,NOT_TESTED
+POST /feed-stock,routes/csvexporter.py,API-0253,NOT_TESTED
+POST /feed-stock,routes/csvexporter.py,API-0254,NOT_TESTED
+POST /feed-stock,routes/csvexporter.py,API-0255,NOT_TESTED
+POST /milk-entries,routes/csvexporter.py,API-0256,NOT_TESTED
+POST /milk-entries,routes/csvexporter.py,API-0257,NOT_TESTED
+POST /milk-entries,routes/csvexporter.py,API-0258,NOT_TESTED
+POST /health-logs,routes/csvexporter.py,API-0259,NOT_TESTED
+POST /health-logs,routes/csvexporter.py,API-0260,NOT_TESTED
+POST /health-logs,routes/csvexporter.py,API-0261,NOT_TESTED
+POST /extra-tasks,routes/csvexporter.py,API-0262,NOT_TESTED
+POST /extra-tasks,routes/csvexporter.py,API-0263,NOT_TESTED
+POST /extra-tasks,routes/csvexporter.py,API-0264,NOT_TESTED
+POST /insurance,routes/csvexporter.py,API-0265,NOT_TESTED
+POST /insurance,routes/csvexporter.py,API-0266,NOT_TESTED
+POST /insurance,routes/csvexporter.py,API-0267,NOT_TESTED
+POST /orders,routes/csvexporter.py,API-0268,NOT_TESTED
+POST /orders,routes/csvexporter.py,API-0269,NOT_TESTED
+POST /orders,routes/csvexporter.py,API-0270,NOT_TESTED
+POST /subscriptions,routes/csvexporter.py,API-0271,NOT_TESTED
+POST /subscriptions,routes/csvexporter.py,API-0272,NOT_TESTED
+POST /subscriptions,routes/csvexporter.py,API-0273,NOT_TESTED
+POST /milk-distribution,routes/csvexporter.py,API-0274,NOT_TESTED
+POST /milk-distribution,routes/csvexporter.py,API-0275,NOT_TESTED
+POST /milk-distribution,routes/csvexporter.py,API-0276,NOT_TESTED
+POST /users,routes/csvexporter.py,API-0277,NOT_TESTED
+POST /users,routes/csvexporter.py,API-0278,NOT_TESTED
+POST /users,routes/csvexporter.py,API-0279,NOT_TESTED
+POST /customers,routes/csvexporter.py,API-0280,NOT_TESTED
+POST /customers,routes/csvexporter.py,API-0281,NOT_TESTED
+POST /customers,routes/csvexporter.py,API-0282,NOT_TESTED
+POST /products,routes/csvexporter.py,API-0283,NOT_TESTED
+POST /products,routes/csvexporter.py,API-0284,NOT_TESTED
+POST /products,routes/csvexporter.py,API-0285,NOT_TESTED
+POST /all-xlsx,routes/csvexporter.py,API-0286,NOT_TESTED
+POST /all-xlsx,routes/csvexporter.py,API-0287,NOT_TESTED
+POST /all-xlsx,routes/csvexporter.py,API-0288,NOT_TESTED
+GET /all-xlsx-template,routes/csvexporter.py,API-0289,NOT_TESTED
+GET /all-xlsx-template,routes/csvexporter.py,API-0290,NOT_TESTED
+GET /all-xlsx-template,routes/csvexporter.py,API-0291,NOT_TESTED
+POST /cows,routes/csvimporter.py,API-0292,NOT_TESTED
+POST /cows,routes/csvimporter.py,API-0293,NOT_TESTED
+POST /cows,routes/csvimporter.py,API-0294,NOT_TESTED
+POST /inseminations,routes/csvimporter.py,API-0295,NOT_TESTED
+POST /inseminations,routes/csvimporter.py,API-0296,NOT_TESTED
+POST /inseminations,routes/csvimporter.py,API-0297,NOT_TESTED
+POST /semen-records,routes/csvimporter.py,API-0298,NOT_TESTED
+POST /semen-records,routes/csvimporter.py,API-0299,NOT_TESTED
+POST /semen-records,routes/csvimporter.py,API-0300,NOT_TESTED
+POST /medical-records,routes/csvimporter.py,API-0301,NOT_TESTED
+POST /medical-records,routes/csvimporter.py,API-0302,NOT_TESTED
+POST /medical-records,routes/csvimporter.py,API-0303,NOT_TESTED
+POST /feed-entries,routes/csvimporter.py,API-0304,NOT_TESTED
+POST /feed-entries,routes/csvimporter.py,API-0305,NOT_TESTED
+POST /feed-entries,routes/csvimporter.py,API-0306,NOT_TESTED
+POST /feed-stock,routes/csvimporter.py,API-0307,NOT_TESTED
+POST /feed-stock,routes/csvimporter.py,API-0308,NOT_TESTED
+POST /feed-stock,routes/csvimporter.py,API-0309,NOT_TESTED
+POST /milk-entries,routes/csvimporter.py,API-0310,NOT_TESTED
+POST /milk-entries,routes/csvimporter.py,API-0311,NOT_TESTED
+POST /milk-entries,routes/csvimporter.py,API-0312,NOT_TESTED
+POST /health-logs,routes/csvimporter.py,API-0313,NOT_TESTED
+POST /health-logs,routes/csvimporter.py,API-0314,NOT_TESTED
+POST /health-logs,routes/csvimporter.py,API-0315,NOT_TESTED
+POST /extra-tasks,routes/csvimporter.py,API-0316,NOT_TESTED
+POST /extra-tasks,routes/csvimporter.py,API-0317,NOT_TESTED
+POST /extra-tasks,routes/csvimporter.py,API-0318,NOT_TESTED
+POST /customers,routes/csvimporter.py,API-0319,NOT_TESTED
+POST /customers,routes/csvimporter.py,API-0320,NOT_TESTED
+POST /customers,routes/csvimporter.py,API-0321,NOT_TESTED
+POST /products-import,routes/csvimporter.py,API-0322,NOT_TESTED
+POST /products-import,routes/csvimporter.py,API-0323,NOT_TESTED
+POST /products-import,routes/csvimporter.py,API-0324,NOT_TESTED
+GET /template/{entity},routes/csvimporter.py,API-0325,NOT_TESTED
+GET /template/{entity},routes/csvimporter.py,API-0326,NOT_TESTED
+GET /template/{entity},routes/csvimporter.py,API-0327,NOT_TESTED
+GET /templates/all-xlsx,routes/csvimporter.py,API-0328,NOT_TESTED
+GET /templates/all-xlsx,routes/csvimporter.py,API-0329,NOT_TESTED
+GET /templates/all-xlsx,routes/csvimporter.py,API-0330,NOT_TESTED
+PUT /initial-password,routes/customer_access.py,API-0331,NOT_TESTED
+PUT /initial-password,routes/customer_access.py,API-0332,NOT_TESTED
+PUT /initial-password,routes/customer_access.py,API-0333,NOT_TESTED
+POST /send-otp,routes/customer_access.py,API-0334,NOT_TESTED
+POST /send-otp,routes/customer_access.py,API-0335,NOT_TESTED
+POST /send-otp,routes/customer_access.py,API-0336,NOT_TESTED
+POST /verify-otp,routes/customer_access.py,API-0337,NOT_TESTED
+POST /verify-otp,routes/customer_access.py,API-0338,NOT_TESTED
+POST /verify-otp,routes/customer_access.py,API-0339,NOT_TESTED
+GET /classifications,routes/customers.py,API-0340,NOT_TESTED
+GET /classifications,routes/customers.py,API-0341,NOT_TESTED
+GET /classifications,routes/customers.py,API-0342,NOT_TESTED
+PUT /{customer_id}/classification,routes/customers.py,API-0343,NOT_TESTED
+PUT /{customer_id}/classification,routes/customers.py,API-0344,NOT_TESTED
+PUT /{customer_id}/classification,routes/customers.py,API-0345,NOT_TESTED
+POST ,routes/customers.py,API-0346,NOT_TESTED
+POST ,routes/customers.py,API-0347,NOT_TESTED
+POST ,routes/customers.py,API-0348,NOT_TESTED
+GET ,routes/customers.py,API-0349,NOT_TESTED
+GET ,routes/customers.py,API-0350,NOT_TESTED
+GET ,routes/customers.py,API-0351,NOT_TESTED
+POST /{customer_id}/wallet-history,routes/customers.py,API-0352,NOT_TESTED
+POST /{customer_id}/wallet-history,routes/customers.py,API-0353,NOT_TESTED
+POST /{customer_id}/wallet-history,routes/customers.py,API-0354,NOT_TESTED
+POST /{customer_id}/wallet-statement/download,routes/customers.py,API-0355,NOT_TESTED
+POST /{customer_id}/wallet-statement/download,routes/customers.py,API-0356,NOT_TESTED
+POST /{customer_id}/wallet-statement/download,routes/customers.py,API-0357,NOT_TESTED
+GET /{customer_id},routes/customers.py,API-0358,NOT_TESTED
+GET /{customer_id},routes/customers.py,API-0359,NOT_TESTED
+GET /{customer_id},routes/customers.py,API-0360,NOT_TESTED
+PUT /{customer_id}/manual-qr,routes/customers.py,API-0361,NOT_TESTED
+PUT /{customer_id}/manual-qr,routes/customers.py,API-0362,NOT_TESTED
+PUT /{customer_id}/manual-qr,routes/customers.py,API-0363,NOT_TESTED
+PUT /{customer_id},routes/customers.py,API-0364,NOT_TESTED
+PUT /{customer_id},routes/customers.py,API-0365,NOT_TESTED
+PUT /{customer_id},routes/customers.py,API-0366,NOT_TESTED
+DELETE /{customer_id},routes/customers.py,API-0367,NOT_TESTED
+DELETE /{customer_id},routes/customers.py,API-0368,NOT_TESTED
+DELETE /{customer_id},routes/customers.py,API-0369,NOT_TESTED
+POST /claim,routes/customers.py,API-0370,NOT_TESTED
+POST /claim,routes/customers.py,API-0371,NOT_TESTED
+POST /claim,routes/customers.py,API-0372,NOT_TESTED
+POST /{customer_id}/approve-claim,routes/customers.py,API-0373,NOT_TESTED
+POST /{customer_id}/approve-claim,routes/customers.py,API-0374,NOT_TESTED
+POST /{customer_id}/approve-claim,routes/customers.py,API-0375,NOT_TESTED
+POST /{customer_id}/reject-claim,routes/customers.py,API-0376,NOT_TESTED
+POST /{customer_id}/reject-claim,routes/customers.py,API-0377,NOT_TESTED
+POST /{customer_id}/reject-claim,routes/customers.py,API-0378,NOT_TESTED
+GET ,routes/customers.py,API-0379,NOT_TESTED
+GET ,routes/customers.py,API-0380,NOT_TESTED
+GET ,routes/customers.py,API-0381,NOT_TESTED
+GET /delivery/farm-records,routes/delivery.py,API-0382,NOT_TESTED
+GET /delivery/farm-records,routes/delivery.py,API-0383,NOT_TESTED
+GET /delivery/farm-records,routes/delivery.py,API-0384,NOT_TESTED
+POST /delivery/farm-records/mark-delivered,routes/delivery.py,API-0385,NOT_TESTED
+POST /delivery/farm-records/mark-delivered,routes/delivery.py,API-0386,NOT_TESTED
+POST /delivery/farm-records/mark-delivered,routes/delivery.py,API-0387,NOT_TESTED
+POST /delivery/checkin,routes/delivery.py,API-0388,NOT_TESTED
+POST /delivery/checkin,routes/delivery.py,API-0389,NOT_TESTED
+POST /delivery/checkin,routes/delivery.py,API-0390,NOT_TESTED
+POST /delivery/checkout,routes/delivery.py,API-0391,NOT_TESTED
+POST /delivery/checkout,routes/delivery.py,API-0392,NOT_TESTED
+POST /delivery/checkout,routes/delivery.py,API-0393,NOT_TESTED
+GET /delivery/status,routes/delivery.py,API-0394,NOT_TESTED
+GET /delivery/status,routes/delivery.py,API-0395,NOT_TESTED
+GET /delivery/status,routes/delivery.py,API-0396,NOT_TESTED
+GET /delivery/today,routes/delivery.py,API-0397,NOT_TESTED
+GET /delivery/today,routes/delivery.py,API-0398,NOT_TESTED
+GET /delivery/today,routes/delivery.py,API-0399,NOT_TESTED
+GET /delivery/available,routes/delivery.py,API-0400,NOT_TESTED
+GET /delivery/available,routes/delivery.py,API-0401,NOT_TESTED
+GET /delivery/available,routes/delivery.py,API-0402,NOT_TESTED
+GET /delivery/my-orders,routes/delivery.py,API-0403,NOT_TESTED
+GET /delivery/my-orders,routes/delivery.py,API-0404,NOT_TESTED
+GET /delivery/my-orders,routes/delivery.py,API-0405,NOT_TESTED
+POST /delivery/orders/{order_id}/accept,routes/delivery.py,API-0406,NOT_TESTED
+POST /delivery/orders/{order_id}/accept,routes/delivery.py,API-0407,NOT_TESTED
+POST /delivery/orders/{order_id}/accept,routes/delivery.py,API-0408,NOT_TESTED
+POST /delivery/orders/{order_id}/reject,routes/delivery.py,API-0409,NOT_TESTED
+POST /delivery/orders/{order_id}/reject,routes/delivery.py,API-0410,NOT_TESTED
+POST /delivery/orders/{order_id}/reject,routes/delivery.py,API-0411,NOT_TESTED
+POST /delivery/orders/{order_id}/verify-pickup-otp,routes/delivery.py,API-0412,NOT_TESTED
+POST /delivery/orders/{order_id}/verify-pickup-otp,routes/delivery.py,API-0413,NOT_TESTED
+POST /delivery/orders/{order_id}/verify-pickup-otp,routes/delivery.py,API-0414,NOT_TESTED
+POST /delivery/orders/{order_id}/verify-delivery-otp,routes/delivery.py,API-0415,NOT_TESTED
+POST /delivery/orders/{order_id}/verify-delivery-otp,routes/delivery.py,API-0416,NOT_TESTED
+POST /delivery/orders/{order_id}/verify-delivery-otp,routes/delivery.py,API-0417,NOT_TESTED
+POST /delivery/complete,routes/delivery.py,API-0418,NOT_TESTED
+POST /delivery/complete,routes/delivery.py,API-0419,NOT_TESTED
+POST /delivery/complete,routes/delivery.py,API-0420,NOT_TESTED
+POST /delivery/status-update,routes/delivery.py,API-0421,NOT_TESTED
+POST /delivery/status-update,routes/delivery.py,API-0422,NOT_TESTED
+POST /delivery/status-update,routes/delivery.py,API-0423,NOT_TESTED
+GET /delivery/debug-order/{order_id},routes/delivery.py,API-0424,NOT_TESTED
+GET /delivery/debug-order/{order_id},routes/delivery.py,API-0425,NOT_TESTED
+GET /delivery/debug-order/{order_id},routes/delivery.py,API-0426,NOT_TESTED
+POST /delivery/subscription-status-update,routes/delivery.py,API-0427,NOT_TESTED
+POST /delivery/subscription-status-update,routes/delivery.py,API-0428,NOT_TESTED
+POST /delivery/subscription-status-update,routes/delivery.py,API-0429,NOT_TESTED
+GET /delivery/subscription-orders,routes/delivery.py,API-0430,NOT_TESTED
+GET /delivery/subscription-orders,routes/delivery.py,API-0431,NOT_TESTED
+GET /delivery/subscription-orders,routes/delivery.py,API-0432,NOT_TESTED
+POST /delivery/orders/{order_id}/cancel,routes/delivery.py,API-0433,NOT_TESTED
+POST /delivery/orders/{order_id}/cancel,routes/delivery.py,API-0434,NOT_TESTED
+POST /delivery/orders/{order_id}/cancel,routes/delivery.py,API-0435,NOT_TESTED
+GET /admin,routes/delivery_window.py,API-0436,NOT_TESTED
+GET /admin,routes/delivery_window.py,API-0437,NOT_TESTED
+GET /admin,routes/delivery_window.py,API-0438,NOT_TESTED
+GET /catalog,routes/delivery_window.py,API-0439,NOT_TESTED
+GET /catalog,routes/delivery_window.py,API-0440,NOT_TESTED
+GET /catalog,routes/delivery_window.py,API-0441,NOT_TESTED
+POST /admin,routes/delivery_window.py,API-0442,NOT_TESTED
+POST /admin,routes/delivery_window.py,API-0443,NOT_TESTED
+POST /admin,routes/delivery_window.py,API-0444,NOT_TESTED
+PUT /admin/{window_id},routes/delivery_window.py,API-0445,NOT_TESTED
+PUT /admin/{window_id},routes/delivery_window.py,API-0446,NOT_TESTED
+PUT /admin/{window_id},routes/delivery_window.py,API-0447,NOT_TESTED
+DELETE /admin/{window_id},routes/delivery_window.py,API-0448,NOT_TESTED
+DELETE /admin/{window_id},routes/delivery_window.py,API-0449,NOT_TESTED
+DELETE /admin/{window_id},routes/delivery_window.py,API-0450,NOT_TESTED
+GET ,routes/expense_routes.py,API-0451,NOT_TESTED
+GET ,routes/expense_routes.py,API-0452,NOT_TESTED
+GET ,routes/expense_routes.py,API-0453,NOT_TESTED
+GET /{expense_id},routes/expense_routes.py,API-0454,NOT_TESTED
+GET /{expense_id},routes/expense_routes.py,API-0455,NOT_TESTED
+GET /{expense_id},routes/expense_routes.py,API-0456,NOT_TESTED
+POST ,routes/expense_routes.py,API-0457,NOT_TESTED
+POST ,routes/expense_routes.py,API-0458,NOT_TESTED
+POST ,routes/expense_routes.py,API-0459,NOT_TESTED
+PUT /{expense_id},routes/expense_routes.py,API-0460,NOT_TESTED
+PUT /{expense_id},routes/expense_routes.py,API-0461,NOT_TESTED
+PUT /{expense_id},routes/expense_routes.py,API-0462,NOT_TESTED
+DELETE /{expense_id},routes/expense_routes.py,API-0463,NOT_TESTED
+DELETE /{expense_id},routes/expense_routes.py,API-0464,NOT_TESTED
+DELETE /{expense_id},routes/expense_routes.py,API-0465,NOT_TESTED
+GET /meta/lists,routes/expense_routes.py,API-0466,NOT_TESTED
+GET /meta/lists,routes/expense_routes.py,API-0467,NOT_TESTED
+GET /meta/lists,routes/expense_routes.py,API-0468,NOT_TESTED
+POST /meta/lists,routes/expense_routes.py,API-0469,NOT_TESTED
+POST /meta/lists,routes/expense_routes.py,API-0470,NOT_TESTED
+POST /meta/lists,routes/expense_routes.py,API-0471,NOT_TESTED
+GET /meta/summary,routes/expense_routes.py,API-0472,NOT_TESTED
+GET /meta/summary,routes/expense_routes.py,API-0473,NOT_TESTED
+GET /meta/summary,routes/expense_routes.py,API-0474,NOT_TESTED
+GET /meta/summary/by-head,routes/expense_routes.py,API-0475,NOT_TESTED
+GET /meta/summary/by-head,routes/expense_routes.py,API-0476,NOT_TESTED
+GET /meta/summary/by-head,routes/expense_routes.py,API-0477,NOT_TESTED
+GET ,routes/faqs.py,API-0478,NOT_TESTED
+GET ,routes/faqs.py,API-0479,NOT_TESTED
+GET ,routes/faqs.py,API-0480,NOT_TESTED
+GET /worker,routes/faqs.py,API-0481,NOT_TESTED
+GET /worker,routes/faqs.py,API-0482,NOT_TESTED
+GET /worker,routes/faqs.py,API-0483,NOT_TESTED
+GET /veterinary,routes/faqs.py,API-0484,NOT_TESTED
+GET /veterinary,routes/faqs.py,API-0485,NOT_TESTED
+GET /veterinary,routes/faqs.py,API-0486,NOT_TESTED
+GET /admin,routes/faqs.py,API-0487,NOT_TESTED
+GET /admin,routes/faqs.py,API-0488,NOT_TESTED
+GET /admin,routes/faqs.py,API-0489,NOT_TESTED
+POST /admin,routes/faqs.py,API-0490,NOT_TESTED
+POST /admin,routes/faqs.py,API-0491,NOT_TESTED
+POST /admin,routes/faqs.py,API-0492,NOT_TESTED
+PUT /admin/{faq_id},routes/faqs.py,API-0493,NOT_TESTED
+PUT /admin/{faq_id},routes/faqs.py,API-0494,NOT_TESTED
+PUT /admin/{faq_id},routes/faqs.py,API-0495,NOT_TESTED
+DELETE /admin/{faq_id},routes/faqs.py,API-0496,NOT_TESTED
+DELETE /admin/{faq_id},routes/faqs.py,API-0497,NOT_TESTED
+DELETE /admin/{faq_id},routes/faqs.py,API-0498,NOT_TESTED
+GET /me,routes/farm_managers.py,API-0499,NOT_TESTED
+GET /me,routes/farm_managers.py,API-0500,NOT_TESTED
+GET /me,routes/farm_managers.py,API-0501,NOT_TESTED
+GET ,routes/farm_managers.py,API-0502,NOT_TESTED
+GET ,routes/farm_managers.py,API-0503,NOT_TESTED
+GET ,routes/farm_managers.py,API-0504,NOT_TESTED
+GET /activity,routes/farm_managers.py,API-0505,NOT_TESTED
+GET /activity,routes/farm_managers.py,API-0506,NOT_TESTED
+GET /activity,routes/farm_managers.py,API-0507,NOT_TESTED
+POST ,routes/farm_managers.py,API-0508,NOT_TESTED
+POST ,routes/farm_managers.py,API-0509,NOT_TESTED
+POST ,routes/farm_managers.py,API-0510,NOT_TESTED
+PUT /{manager_id},routes/farm_managers.py,API-0511,NOT_TESTED
+PUT /{manager_id},routes/farm_managers.py,API-0512,NOT_TESTED
+PUT /{manager_id},routes/farm_managers.py,API-0513,NOT_TESTED
+DELETE /{manager_id},routes/farm_managers.py,API-0514,NOT_TESTED
+DELETE /{manager_id},routes/farm_managers.py,API-0515,NOT_TESTED
+DELETE /{manager_id},routes/farm_managers.py,API-0516,NOT_TESTED
+POST /worker/farm-sale,routes/farmsale.py,API-0517,NOT_TESTED
+POST /worker/farm-sale,routes/farmsale.py,API-0518,NOT_TESTED
+POST /worker/farm-sale,routes/farmsale.py,API-0519,NOT_TESTED
+PUT /worker/farm-sale/{sale_id},routes/farmsale.py,API-0520,NOT_TESTED
+PUT /worker/farm-sale/{sale_id},routes/farmsale.py,API-0521,NOT_TESTED
+PUT /worker/farm-sale/{sale_id},routes/farmsale.py,API-0522,NOT_TESTED
+GET /worker/farm-sale,routes/farmsale.py,API-0523,NOT_TESTED
+GET /worker/farm-sale,routes/farmsale.py,API-0524,NOT_TESTED
+GET /worker/farm-sale,routes/farmsale.py,API-0525,NOT_TESTED
+DELETE /worker/farm-sale/{sale_id},routes/farmsale.py,API-0526,NOT_TESTED
+DELETE /worker/farm-sale/{sale_id},routes/farmsale.py,API-0527,NOT_TESTED
+DELETE /worker/farm-sale/{sale_id},routes/farmsale.py,API-0528,NOT_TESTED
+POST /admin/farm-sales,routes/farmsale.py,API-0529,NOT_TESTED
+POST /admin/farm-sales,routes/farmsale.py,API-0530,NOT_TESTED
+POST /admin/farm-sales,routes/farmsale.py,API-0531,NOT_TESTED
+GET /admin/farm-sales,routes/farmsale.py,API-0532,NOT_TESTED
+GET /admin/farm-sales,routes/farmsale.py,API-0533,NOT_TESTED
+GET /admin/farm-sales,routes/farmsale.py,API-0534,NOT_TESTED
+PUT /admin/farm-sales/{sale_id},routes/farmsale.py,API-0535,NOT_TESTED
+PUT /admin/farm-sales/{sale_id},routes/farmsale.py,API-0536,NOT_TESTED
+PUT /admin/farm-sales/{sale_id},routes/farmsale.py,API-0537,NOT_TESTED
+DELETE /admin/farm-sales/{sale_id},routes/farmsale.py,API-0538,NOT_TESTED
+DELETE /admin/farm-sales/{sale_id},routes/farmsale.py,API-0539,NOT_TESTED
+DELETE /admin/farm-sales/{sale_id},routes/farmsale.py,API-0540,NOT_TESTED
+POST /feedback,routes/feedback.py,API-0541,NOT_TESTED
+POST /feedback,routes/feedback.py,API-0542,NOT_TESTED
+POST /feedback,routes/feedback.py,API-0543,NOT_TESTED
+GET /feedback/order/{order_id},routes/feedback.py,API-0544,NOT_TESTED
+GET /feedback/order/{order_id},routes/feedback.py,API-0545,NOT_TESTED
+GET /feedback/order/{order_id},routes/feedback.py,API-0546,NOT_TESTED
+GET /admin/feedback/order/{order_id},routes/feedback.py,API-0547,NOT_TESTED
+GET /admin/feedback/order/{order_id},routes/feedback.py,API-0548,NOT_TESTED
+GET /admin/feedback/order/{order_id},routes/feedback.py,API-0549,NOT_TESTED
+GET /catalog/products/{product_id}/feedback,routes/feedback.py,API-0550,NOT_TESTED
+GET /catalog/products/{product_id}/feedback,routes/feedback.py,API-0551,NOT_TESTED
+GET /catalog/products/{product_id}/feedback,routes/feedback.py,API-0552,NOT_TESTED
+GET /admin/products/{product_id}/feedback,routes/feedback.py,API-0553,NOT_TESTED
+GET /admin/products/{product_id}/feedback,routes/feedback.py,API-0554,NOT_TESTED
+GET /admin/products/{product_id}/feedback,routes/feedback.py,API-0555,NOT_TESTED
+GET /admin/feedback/summary,routes/feedback.py,API-0556,NOT_TESTED
+GET /admin/feedback/summary,routes/feedback.py,API-0557,NOT_TESTED
+GET /admin/feedback/summary,routes/feedback.py,API-0558,NOT_TESTED
+POST /gausevak/feed-stocks,routes/feedstock.py,API-0559,NOT_TESTED
+POST /gausevak/feed-stocks,routes/feedstock.py,API-0560,NOT_TESTED
+POST /gausevak/feed-stocks,routes/feedstock.py,API-0561,NOT_TESTED
+GET /gausevak/feed-stocks,routes/feedstock.py,API-0562,NOT_TESTED
+GET /gausevak/feed-stocks,routes/feedstock.py,API-0563,NOT_TESTED
+GET /gausevak/feed-stocks,routes/feedstock.py,API-0564,NOT_TESTED
+GET /gausevak/feed-stocks/summary,routes/feedstock.py,API-0565,NOT_TESTED
+GET /gausevak/feed-stocks/summary,routes/feedstock.py,API-0566,NOT_TESTED
+GET /gausevak/feed-stocks/summary,routes/feedstock.py,API-0567,NOT_TESTED
+GET /gausevak/feed-stocks/{feed_stock_id},routes/feedstock.py,API-0568,NOT_TESTED
+GET /gausevak/feed-stocks/{feed_stock_id},routes/feedstock.py,API-0569,NOT_TESTED
+GET /gausevak/feed-stocks/{feed_stock_id},routes/feedstock.py,API-0570,NOT_TESTED
+PUT /gausevak/feed-stocks/{feed_stock_id},routes/feedstock.py,API-0571,NOT_TESTED
+PUT /gausevak/feed-stocks/{feed_stock_id},routes/feedstock.py,API-0572,NOT_TESTED
+PUT /gausevak/feed-stocks/{feed_stock_id},routes/feedstock.py,API-0573,NOT_TESTED
+DELETE /gausevak/feed-stocks/{feed_stock_id},routes/feedstock.py,API-0574,NOT_TESTED
+DELETE /gausevak/feed-stocks/{feed_stock_id},routes/feedstock.py,API-0575,NOT_TESTED
+DELETE /gausevak/feed-stocks/{feed_stock_id},routes/feedstock.py,API-0576,NOT_TESTED
+POST /gausevak/feed-stocks/{feed_stock_id}/purchase,routes/feedstock.py,API-0577,NOT_TESTED
+POST /gausevak/feed-stocks/{feed_stock_id}/purchase,routes/feedstock.py,API-0578,NOT_TESTED
+POST /gausevak/feed-stocks/{feed_stock_id}/purchase,routes/feedstock.py,API-0579,NOT_TESTED
+POST /gausevak/feed-stocks/use,routes/feedstock.py,API-0580,NOT_TESTED
+POST /gausevak/feed-stocks/use,routes/feedstock.py,API-0581,NOT_TESTED
+POST /gausevak/feed-stocks/use,routes/feedstock.py,API-0582,NOT_TESTED
+POST /gausevak/feed-stocks/{feed_stock_id}/adjust,routes/feedstock.py,API-0583,NOT_TESTED
+POST /gausevak/feed-stocks/{feed_stock_id}/adjust,routes/feedstock.py,API-0584,NOT_TESTED
+POST /gausevak/feed-stocks/{feed_stock_id}/adjust,routes/feedstock.py,API-0585,NOT_TESTED
+GET /gausevak/feed-stocks/{feed_stock_id}/transactions,routes/feedstock.py,API-0586,NOT_TESTED
+GET /gausevak/feed-stocks/{feed_stock_id}/transactions,routes/feedstock.py,API-0587,NOT_TESTED
+GET /gausevak/feed-stocks/{feed_stock_id}/transactions,routes/feedstock.py,API-0588,NOT_TESTED
+GET /gausevak/feed-stock-transactions,routes/feedstock.py,API-0589,NOT_TESTED
+GET /gausevak/feed-stock-transactions,routes/feedstock.py,API-0590,NOT_TESTED
+GET /gausevak/feed-stock-transactions,routes/feedstock.py,API-0591,NOT_TESTED
+GET /gausevak/feed-stocks/alerts/low-stock,routes/feedstock.py,API-0592,NOT_TESTED
+GET /gausevak/feed-stocks/alerts/low-stock,routes/feedstock.py,API-0593,NOT_TESTED
+GET /gausevak/feed-stocks/alerts/low-stock,routes/feedstock.py,API-0594,NOT_TESTED
+GET /gausevak/feed-stocks/alerts/expiring,routes/feedstock.py,API-0595,NOT_TESTED
+GET /gausevak/feed-stocks/alerts/expiring,routes/feedstock.py,API-0596,NOT_TESTED
+GET /gausevak/feed-stocks/alerts/expiring,routes/feedstock.py,API-0597,NOT_TESTED
+GET /services,routes/gaumali.py,API-0598,NOT_TESTED
+GET /services,routes/gaumali.py,API-0599,NOT_TESTED
+GET /services,routes/gaumali.py,API-0600,NOT_TESTED
+GET /admin/services,routes/gaumali.py,API-0601,NOT_TESTED
+GET /admin/services,routes/gaumali.py,API-0602,NOT_TESTED
+GET /admin/services,routes/gaumali.py,API-0603,NOT_TESTED
+POST /admin/services,routes/gaumali.py,API-0604,NOT_TESTED
+POST /admin/services,routes/gaumali.py,API-0605,NOT_TESTED
+POST /admin/services,routes/gaumali.py,API-0606,NOT_TESTED
+PUT /admin/services/{service_id},routes/gaumali.py,API-0607,NOT_TESTED
+PUT /admin/services/{service_id},routes/gaumali.py,API-0608,NOT_TESTED
+PUT /admin/services/{service_id},routes/gaumali.py,API-0609,NOT_TESTED
+GET /admin/malis,routes/gaumali.py,API-0610,NOT_TESTED
+GET /admin/malis,routes/gaumali.py,API-0611,NOT_TESTED
+GET /admin/malis,routes/gaumali.py,API-0612,NOT_TESTED
+POST /admin/malis,routes/gaumali.py,API-0613,NOT_TESTED
+POST /admin/malis,routes/gaumali.py,API-0614,NOT_TESTED
+POST /admin/malis,routes/gaumali.py,API-0615,NOT_TESTED
+GET /slots,routes/gaumali.py,API-0616,NOT_TESTED
+GET /slots,routes/gaumali.py,API-0617,NOT_TESTED
+GET /slots,routes/gaumali.py,API-0618,NOT_TESTED
+POST /appointments,routes/gaumali.py,API-0619,NOT_TESTED
+POST /appointments,routes/gaumali.py,API-0620,NOT_TESTED
+POST /appointments,routes/gaumali.py,API-0621,NOT_TESTED
+POST /appointments/{appointment_id}/verify,routes/gaumali.py,API-0622,NOT_TESTED
+POST /appointments/{appointment_id}/verify,routes/gaumali.py,API-0623,NOT_TESTED
+POST /appointments/{appointment_id}/verify,routes/gaumali.py,API-0624,NOT_TESTED
+POST /webhook,routes/gaumali.py,API-0625,NOT_TESTED
+POST /webhook,routes/gaumali.py,API-0626,NOT_TESTED
+POST /webhook,routes/gaumali.py,API-0627,NOT_TESTED
+POST /appointments/{appointment_id}/payment-status,routes/gaumali.py,API-0628,NOT_TESTED
+POST /appointments/{appointment_id}/payment-status,routes/gaumali.py,API-0629,NOT_TESTED
+POST /appointments/{appointment_id}/payment-status,routes/gaumali.py,API-0630,NOT_TESTED
+GET /appointments,routes/gaumali.py,API-0631,NOT_TESTED
+GET /appointments,routes/gaumali.py,API-0632,NOT_TESTED
+GET /appointments,routes/gaumali.py,API-0633,NOT_TESTED
+GET /admin/appointments,routes/gaumali.py,API-0634,NOT_TESTED
+GET /admin/appointments,routes/gaumali.py,API-0635,NOT_TESTED
+GET /admin/appointments,routes/gaumali.py,API-0636,NOT_TESTED
+PATCH /admin/appointments/{appointment_id},routes/gaumali.py,API-0637,NOT_TESTED
+PATCH /admin/appointments/{appointment_id},routes/gaumali.py,API-0638,NOT_TESTED
+PATCH /admin/appointments/{appointment_id},routes/gaumali.py,API-0639,NOT_TESTED
+POST /appointments/{appointment_id}/cancel,routes/gaumali.py,API-0640,NOT_TESTED
+POST /appointments/{appointment_id}/cancel,routes/gaumali.py,API-0641,NOT_TESTED
+POST /appointments/{appointment_id}/cancel,routes/gaumali.py,API-0642,NOT_TESTED
+GET /delivery/appointments,routes/gaumali.py,API-0643,NOT_TESTED
+GET /delivery/appointments,routes/gaumali.py,API-0644,NOT_TESTED
+GET /delivery/appointments,routes/gaumali.py,API-0645,NOT_TESTED
+PATCH /delivery/appointments/{appointment_id},routes/gaumali.py,API-0646,NOT_TESTED
+PATCH /delivery/appointments/{appointment_id},routes/gaumali.py,API-0647,NOT_TESTED
+PATCH /delivery/appointments/{appointment_id},routes/gaumali.py,API-0648,NOT_TESTED
+POST ,routes/gaumali_cart.py,API-0649,NOT_TESTED
+POST ,routes/gaumali_cart.py,API-0650,NOT_TESTED
+POST ,routes/gaumali_cart.py,API-0651,NOT_TESTED
+GET /by-request/{request_id},routes/gaumali_cart.py,API-0652,NOT_TESTED
+GET /by-request/{request_id},routes/gaumali_cart.py,API-0653,NOT_TESTED
+GET /by-request/{request_id},routes/gaumali_cart.py,API-0654,NOT_TESTED
+GET /{identity},routes/gaumali_cart.py,API-0655,NOT_TESTED
+GET /{identity},routes/gaumali_cart.py,API-0656,NOT_TESTED
+GET /{identity},routes/gaumali_cart.py,API-0657,NOT_TESTED
+POST /{identity}/verify,routes/gaumali_cart.py,API-0658,NOT_TESTED
+POST /{identity}/verify,routes/gaumali_cart.py,API-0659,NOT_TESTED
+POST /{identity}/verify,routes/gaumali_cart.py,API-0660,NOT_TESTED
+POST /{identity}/payment-status,routes/gaumali_cart.py,API-0661,NOT_TESTED
+POST /{identity}/payment-status,routes/gaumali_cart.py,API-0662,NOT_TESTED
+POST /{identity}/payment-status,routes/gaumali_cart.py,API-0663,NOT_TESTED
+POST /{identity}/cancel,routes/gaumali_cart.py,API-0664,NOT_TESTED
+POST /{identity}/cancel,routes/gaumali_cart.py,API-0665,NOT_TESTED
+POST /{identity}/cancel,routes/gaumali_cart.py,API-0666,NOT_TESTED
+POST /gausevak/cows,routes/gausevak.py,API-0667,NOT_TESTED
+POST /gausevak/cows,routes/gausevak.py,API-0668,NOT_TESTED
+POST /gausevak/cows,routes/gausevak.py,API-0669,NOT_TESTED
+GET /gausevak/cows,routes/gausevak.py,API-0670,NOT_TESTED
+GET /gausevak/cows,routes/gausevak.py,API-0671,NOT_TESTED
+GET /gausevak/cows,routes/gausevak.py,API-0672,NOT_TESTED
+PUT /gausevak/cows/{cow_id},routes/gausevak.py,API-0673,NOT_TESTED
+PUT /gausevak/cows/{cow_id},routes/gausevak.py,API-0674,NOT_TESTED
+PUT /gausevak/cows/{cow_id},routes/gausevak.py,API-0675,NOT_TESTED
+DELETE /gausevak/cows/{cow_id},routes/gausevak.py,API-0676,NOT_TESTED
+DELETE /gausevak/cows/{cow_id},routes/gausevak.py,API-0677,NOT_TESTED
+DELETE /gausevak/cows/{cow_id},routes/gausevak.py,API-0678,NOT_TESTED
+GET /gausevak/cows/{cow_id}/capacity,routes/gausevak.py,API-0679,NOT_TESTED
+GET /gausevak/cows/{cow_id}/capacity,routes/gausevak.py,API-0680,NOT_TESTED
+GET /gausevak/cows/{cow_id}/capacity,routes/gausevak.py,API-0681,NOT_TESTED
+PUT /gausevak/cows/{cow_id}/capacity,routes/gausevak.py,API-0682,NOT_TESTED
+PUT /gausevak/cows/{cow_id}/capacity,routes/gausevak.py,API-0683,NOT_TESTED
+PUT /gausevak/cows/{cow_id}/capacity,routes/gausevak.py,API-0684,NOT_TESTED
+DELETE /gausevak/cows/{cow_id}/capacity,routes/gausevak.py,API-0685,NOT_TESTED
+DELETE /gausevak/cows/{cow_id}/capacity,routes/gausevak.py,API-0686,NOT_TESTED
+DELETE /gausevak/cows/{cow_id}/capacity,routes/gausevak.py,API-0687,NOT_TESTED
+GET /gausevak/cows/{cow_id}/default-feed,routes/gausevak.py,API-0688,NOT_TESTED
+GET /gausevak/cows/{cow_id}/default-feed,routes/gausevak.py,API-0689,NOT_TESTED
+GET /gausevak/cows/{cow_id}/default-feed,routes/gausevak.py,API-0690,NOT_TESTED
+PUT /gausevak/cows/{cow_id}/default-feed,routes/gausevak.py,API-0691,NOT_TESTED
+PUT /gausevak/cows/{cow_id}/default-feed,routes/gausevak.py,API-0692,NOT_TESTED
+PUT /gausevak/cows/{cow_id}/default-feed,routes/gausevak.py,API-0693,NOT_TESTED
+GET /gausevak/cows/{cow_id}/feed-history,routes/gausevak.py,API-0694,NOT_TESTED
+GET /gausevak/cows/{cow_id}/feed-history,routes/gausevak.py,API-0695,NOT_TESTED
+GET /gausevak/cows/{cow_id}/feed-history,routes/gausevak.py,API-0696,NOT_TESTED
+GET /gausevak/cows/{cow_id}/milk-history,routes/gausevak.py,API-0697,NOT_TESTED
+GET /gausevak/cows/{cow_id}/milk-history,routes/gausevak.py,API-0698,NOT_TESTED
+GET /gausevak/cows/{cow_id}/milk-history,routes/gausevak.py,API-0699,NOT_TESTED
+POST /gausevak/cows/{cow_id}/qr,routes/gausevak.py,API-0700,NOT_TESTED
+POST /gausevak/cows/{cow_id}/qr,routes/gausevak.py,API-0701,NOT_TESTED
+POST /gausevak/cows/{cow_id}/qr,routes/gausevak.py,API-0702,NOT_TESTED
+GET /gausevak/cows/{cow_id}/qr,routes/gausevak.py,API-0703,NOT_TESTED
+GET /gausevak/cows/{cow_id}/qr,routes/gausevak.py,API-0704,NOT_TESTED
+GET /gausevak/cows/{cow_id}/qr,routes/gausevak.py,API-0705,NOT_TESTED
+PUT /gausevak/bulls/{bull_id}/semen,routes/gausevak.py,API-0706,NOT_TESTED
+PUT /gausevak/bulls/{bull_id}/semen,routes/gausevak.py,API-0707,NOT_TESTED
+PUT /gausevak/bulls/{bull_id}/semen,routes/gausevak.py,API-0708,NOT_TESTED
+POST /gausevak/bulls/{bull_id}/use-semen,routes/gausevak.py,API-0709,NOT_TESTED
+POST /gausevak/bulls/{bull_id}/use-semen,routes/gausevak.py,API-0710,NOT_TESTED
+POST /gausevak/bulls/{bull_id}/use-semen,routes/gausevak.py,API-0711,NOT_TESTED
+POST /gausevak/inseminations,routes/gausevak.py,API-0712,NOT_TESTED
+POST /gausevak/inseminations,routes/gausevak.py,API-0713,NOT_TESTED
+POST /gausevak/inseminations,routes/gausevak.py,API-0714,NOT_TESTED
+GET /gausevak/inseminations,routes/gausevak.py,API-0715,NOT_TESTED
+GET /gausevak/inseminations,routes/gausevak.py,API-0716,NOT_TESTED
+GET /gausevak/inseminations,routes/gausevak.py,API-0717,NOT_TESTED
+PUT /gausevak/inseminations/{record_id},routes/gausevak.py,API-0718,NOT_TESTED
+PUT /gausevak/inseminations/{record_id},routes/gausevak.py,API-0719,NOT_TESTED
+PUT /gausevak/inseminations/{record_id},routes/gausevak.py,API-0720,NOT_TESTED
+DELETE /gausevak/inseminations/{record_id},routes/gausevak.py,API-0721,NOT_TESTED
+DELETE /gausevak/inseminations/{record_id},routes/gausevak.py,API-0722,NOT_TESTED
+DELETE /gausevak/inseminations/{record_id},routes/gausevak.py,API-0723,NOT_TESTED
+POST /gausevak/semen,routes/gausevak.py,API-0724,NOT_TESTED
+POST /gausevak/semen,routes/gausevak.py,API-0725,NOT_TESTED
+POST /gausevak/semen,routes/gausevak.py,API-0726,NOT_TESTED
+GET /gausevak/semen,routes/gausevak.py,API-0727,NOT_TESTED
+GET /gausevak/semen,routes/gausevak.py,API-0728,NOT_TESTED
+GET /gausevak/semen,routes/gausevak.py,API-0729,NOT_TESTED
+GET /gausevak/semen/{record_id},routes/gausevak.py,API-0730,NOT_TESTED
+GET /gausevak/semen/{record_id},routes/gausevak.py,API-0731,NOT_TESTED
+GET /gausevak/semen/{record_id},routes/gausevak.py,API-0732,NOT_TESTED
+PUT /gausevak/semen/{record_id},routes/gausevak.py,API-0733,NOT_TESTED
+PUT /gausevak/semen/{record_id},routes/gausevak.py,API-0734,NOT_TESTED
+PUT /gausevak/semen/{record_id},routes/gausevak.py,API-0735,NOT_TESTED
+DELETE /gausevak/semen/{record_id},routes/gausevak.py,API-0736,NOT_TESTED
+DELETE /gausevak/semen/{record_id},routes/gausevak.py,API-0737,NOT_TESTED
+DELETE /gausevak/semen/{record_id},routes/gausevak.py,API-0738,NOT_TESTED
+POST /gausevak/medical,routes/gausevak.py,API-0739,NOT_TESTED
+POST /gausevak/medical,routes/gausevak.py,API-0740,NOT_TESTED
+POST /gausevak/medical,routes/gausevak.py,API-0741,NOT_TESTED
+GET /gausevak/medical,routes/gausevak.py,API-0742,NOT_TESTED
+GET /gausevak/medical,routes/gausevak.py,API-0743,NOT_TESTED
+GET /gausevak/medical,routes/gausevak.py,API-0744,NOT_TESTED
+GET /gausevak/medical/{record_id},routes/gausevak.py,API-0745,NOT_TESTED
+GET /gausevak/medical/{record_id},routes/gausevak.py,API-0746,NOT_TESTED
+GET /gausevak/medical/{record_id},routes/gausevak.py,API-0747,NOT_TESTED
+PUT /gausevak/medical/{record_id},routes/gausevak.py,API-0748,NOT_TESTED
+PUT /gausevak/medical/{record_id},routes/gausevak.py,API-0749,NOT_TESTED
+PUT /gausevak/medical/{record_id},routes/gausevak.py,API-0750,NOT_TESTED
+DELETE /gausevak/medical/{record_id},routes/gausevak.py,API-0751,NOT_TESTED
+DELETE /gausevak/medical/{record_id},routes/gausevak.py,API-0752,NOT_TESTED
+DELETE /gausevak/medical/{record_id},routes/gausevak.py,API-0753,NOT_TESTED
+GET /feed-stocks,routes/gausevak.py,API-0754,NOT_TESTED
+GET /feed-stocks,routes/gausevak.py,API-0755,NOT_TESTED
+GET /feed-stocks,routes/gausevak.py,API-0756,NOT_TESTED
+GET /feed-stocks/{feed_id},routes/gausevak.py,API-0757,NOT_TESTED
+GET /feed-stocks/{feed_id},routes/gausevak.py,API-0758,NOT_TESTED
+GET /feed-stocks/{feed_id},routes/gausevak.py,API-0759,NOT_TESTED
+GET /admin/feed,routes/gausevak.py,API-0760,NOT_TESTED
+GET /admin/feed,routes/gausevak.py,API-0761,NOT_TESTED
+GET /admin/feed,routes/gausevak.py,API-0762,NOT_TESTED
+PUT /admin/feed/{cow_id},routes/gausevak.py,API-0763,NOT_TESTED
+PUT /admin/feed/{cow_id},routes/gausevak.py,API-0764,NOT_TESTED
+PUT /admin/feed/{cow_id},routes/gausevak.py,API-0765,NOT_TESTED
+GET /admin/milk,routes/gausevak.py,API-0766,NOT_TESTED
+GET /admin/milk,routes/gausevak.py,API-0767,NOT_TESTED
+GET /admin/milk,routes/gausevak.py,API-0768,NOT_TESTED
+GET /admin/milk/dashboard,routes/gausevak.py,API-0769,NOT_TESTED
+GET /admin/milk/dashboard,routes/gausevak.py,API-0770,NOT_TESTED
+GET /admin/milk/dashboard,routes/gausevak.py,API-0771,NOT_TESTED
+GET /admin/health,routes/gausevak.py,API-0772,NOT_TESTED
+GET /admin/health,routes/gausevak.py,API-0773,NOT_TESTED
+GET /admin/health,routes/gausevak.py,API-0774,NOT_TESTED
+PUT /admin/health/{cow_id},routes/gausevak.py,API-0775,NOT_TESTED
+PUT /admin/health/{cow_id},routes/gausevak.py,API-0776,NOT_TESTED
+PUT /admin/health/{cow_id},routes/gausevak.py,API-0777,NOT_TESTED
+GET /worker/cows,routes/gausevak.py,API-0778,NOT_TESTED
+GET /worker/cows,routes/gausevak.py,API-0779,NOT_TESTED
+GET /worker/cows,routes/gausevak.py,API-0780,NOT_TESTED
+POST /worker/milk,routes/gausevak.py,API-0781,NOT_TESTED
+POST /worker/milk,routes/gausevak.py,API-0782,NOT_TESTED
+POST /worker/milk,routes/gausevak.py,API-0783,NOT_TESTED
+POST /admin/milk/add,routes/gausevak.py,API-0784,NOT_TESTED
+POST /admin/milk/add,routes/gausevak.py,API-0785,NOT_TESTED
+POST /admin/milk/add,routes/gausevak.py,API-0786,NOT_TESTED
+GET /worker/milk/today,routes/gausevak.py,API-0787,NOT_TESTED
+GET /worker/milk/today,routes/gausevak.py,API-0788,NOT_TESTED
+GET /worker/milk/today,routes/gausevak.py,API-0789,NOT_TESTED
+GET /worker/milk/shift-status,routes/gausevak.py,API-0790,NOT_TESTED
+GET /worker/milk/shift-status,routes/gausevak.py,API-0791,NOT_TESTED
+GET /worker/milk/shift-status,routes/gausevak.py,API-0792,NOT_TESTED
+GET /worker/feed,routes/gausevak.py,API-0793,NOT_TESTED
+GET /worker/feed,routes/gausevak.py,API-0794,NOT_TESTED
+GET /worker/feed,routes/gausevak.py,API-0795,NOT_TESTED
+POST /worker/feed,routes/gausevak.py,API-0796,NOT_TESTED
+POST /worker/feed,routes/gausevak.py,API-0797,NOT_TESTED
+POST /worker/feed,routes/gausevak.py,API-0798,NOT_TESTED
+DELETE /worker/feed,routes/gausevak.py,API-0799,NOT_TESTED
+DELETE /worker/feed,routes/gausevak.py,API-0800,NOT_TESTED
+DELETE /worker/feed,routes/gausevak.py,API-0801,NOT_TESTED
+GET /worker/health,routes/gausevak.py,API-0802,NOT_TESTED
+GET /worker/health,routes/gausevak.py,API-0803,NOT_TESTED
+GET /worker/health,routes/gausevak.py,API-0804,NOT_TESTED
+POST /worker/health,routes/gausevak.py,API-0805,NOT_TESTED
+POST /worker/health,routes/gausevak.py,API-0806,NOT_TESTED
+POST /worker/health,routes/gausevak.py,API-0807,NOT_TESTED
+POST /worker/extra-tasks,routes/gausevak.py,API-0808,NOT_TESTED
+POST /worker/extra-tasks,routes/gausevak.py,API-0809,NOT_TESTED
+POST /worker/extra-tasks,routes/gausevak.py,API-0810,NOT_TESTED
+GET /worker/extra-tasks/today,routes/gausevak.py,API-0811,NOT_TESTED
+GET /worker/extra-tasks/today,routes/gausevak.py,API-0812,NOT_TESTED
+GET /worker/extra-tasks/today,routes/gausevak.py,API-0813,NOT_TESTED
+DELETE /worker/extra-tasks/{task_id},routes/gausevak.py,API-0814,NOT_TESTED
+DELETE /worker/extra-tasks/{task_id},routes/gausevak.py,API-0815,NOT_TESTED
+DELETE /worker/extra-tasks/{task_id},routes/gausevak.py,API-0816,NOT_TESTED
+GET /admin/extra-tasks,routes/gausevak.py,API-0817,NOT_TESTED
+GET /admin/extra-tasks,routes/gausevak.py,API-0818,NOT_TESTED
+GET /admin/extra-tasks,routes/gausevak.py,API-0819,NOT_TESTED
+GET /admin/extra-tasks-all,routes/gausevak.py,API-0820,NOT_TESTED
+GET /admin/extra-tasks-all,routes/gausevak.py,API-0821,NOT_TESTED
+GET /admin/extra-tasks-all,routes/gausevak.py,API-0822,NOT_TESTED
+POST /admin/extra-tasks/{task_id}/verify,routes/gausevak.py,API-0823,NOT_TESTED
+POST /admin/extra-tasks/{task_id}/verify,routes/gausevak.py,API-0824,NOT_TESTED
+POST /admin/extra-tasks/{task_id}/verify,routes/gausevak.py,API-0825,NOT_TESTED
+GET /admin/extra-tasks/worker/{worker_id},routes/gausevak.py,API-0826,NOT_TESTED
+GET /admin/extra-tasks/worker/{worker_id},routes/gausevak.py,API-0827,NOT_TESTED
+GET /admin/extra-tasks/worker/{worker_id},routes/gausevak.py,API-0828,NOT_TESTED
+GET /admin/task-types,routes/gausevak.py,API-0829,NOT_TESTED
+GET /admin/task-types,routes/gausevak.py,API-0830,NOT_TESTED
+GET /admin/task-types,routes/gausevak.py,API-0831,NOT_TESTED
+POST /admin/task-types,routes/gausevak.py,API-0832,NOT_TESTED
+POST /admin/task-types,routes/gausevak.py,API-0833,NOT_TESTED
+POST /admin/task-types,routes/gausevak.py,API-0834,NOT_TESTED
+PUT /admin/task-types/{task_type_id},routes/gausevak.py,API-0835,NOT_TESTED
+PUT /admin/task-types/{task_type_id},routes/gausevak.py,API-0836,NOT_TESTED
+PUT /admin/task-types/{task_type_id},routes/gausevak.py,API-0837,NOT_TESTED
+DELETE /admin/task-types/{task_type_id},routes/gausevak.py,API-0838,NOT_TESTED
+DELETE /admin/task-types/{task_type_id},routes/gausevak.py,API-0839,NOT_TESTED
+DELETE /admin/task-types/{task_type_id},routes/gausevak.py,API-0840,NOT_TESTED
+GET /worker/task-types,routes/gausevak.py,API-0841,NOT_TESTED
+GET /worker/task-types,routes/gausevak.py,API-0842,NOT_TESTED
+GET /worker/task-types,routes/gausevak.py,API-0843,NOT_TESTED
+GET /gausevak/cows/by-qr/{qr_data},routes/gausevak.py,API-0844,NOT_TESTED
+GET /gausevak/cows/by-qr/{qr_data},routes/gausevak.py,API-0845,NOT_TESTED
+GET /gausevak/cows/by-qr/{qr_data},routes/gausevak.py,API-0846,NOT_TESTED
+POST /gausevak/cows/{cow_id}/link-qr,routes/gausevak.py,API-0847,NOT_TESTED
+POST /gausevak/cows/{cow_id}/link-qr,routes/gausevak.py,API-0848,NOT_TESTED
+POST /gausevak/cows/{cow_id}/link-qr,routes/gausevak.py,API-0849,NOT_TESTED
+PATCH /gausevak/cows/{cow_id}/promote,routes/gausevak.py,API-0850,NOT_TESTED
+PATCH /gausevak/cows/{cow_id}/promote,routes/gausevak.py,API-0851,NOT_TESTED
+PATCH /gausevak/cows/{cow_id}/promote,routes/gausevak.py,API-0852,NOT_TESTED
+GET /gausevak/farms/search,routes/gausevak.py,API-0853,NOT_TESTED
+GET /gausevak/farms/search,routes/gausevak.py,API-0854,NOT_TESTED
+GET /gausevak/farms/search,routes/gausevak.py,API-0855,NOT_TESTED
+GET /gausevak/farms/{target_admin_id}/locations,routes/gausevak.py,API-0856,NOT_TESTED
+GET /gausevak/farms/{target_admin_id}/locations,routes/gausevak.py,API-0857,NOT_TESTED
+GET /gausevak/farms/{target_admin_id}/locations,routes/gausevak.py,API-0858,NOT_TESTED
+POST /gausevak/cows/{cow_id}/lease,routes/gausevak.py,API-0859,NOT_TESTED
+POST /gausevak/cows/{cow_id}/lease,routes/gausevak.py,API-0860,NOT_TESTED
+POST /gausevak/cows/{cow_id}/lease,routes/gausevak.py,API-0861,NOT_TESTED
+GET /gausevak/leases,routes/gausevak.py,API-0862,NOT_TESTED
+GET /gausevak/leases,routes/gausevak.py,API-0863,NOT_TESTED
+GET /gausevak/leases,routes/gausevak.py,API-0864,NOT_TESTED
+GET /gausevak/leases/{lease_id},routes/gausevak.py,API-0865,NOT_TESTED
+GET /gausevak/leases/{lease_id},routes/gausevak.py,API-0866,NOT_TESTED
+GET /gausevak/leases/{lease_id},routes/gausevak.py,API-0867,NOT_TESTED
+PUT /gausevak/leases/{lease_id}/extend,routes/gausevak.py,API-0868,NOT_TESTED
+PUT /gausevak/leases/{lease_id}/extend,routes/gausevak.py,API-0869,NOT_TESTED
+PUT /gausevak/leases/{lease_id}/extend,routes/gausevak.py,API-0870,NOT_TESTED
+POST /gausevak/leases/{lease_id}/complete,routes/gausevak.py,API-0871,NOT_TESTED
+POST /gausevak/leases/{lease_id}/complete,routes/gausevak.py,API-0872,NOT_TESTED
+POST /gausevak/leases/{lease_id}/complete,routes/gausevak.py,API-0873,NOT_TESTED
+POST /gausevak/leases/{lease_id}/cancel,routes/gausevak.py,API-0874,NOT_TESTED
+POST /gausevak/leases/{lease_id}/cancel,routes/gausevak.py,API-0875,NOT_TESTED
+POST /gausevak/leases/{lease_id}/cancel,routes/gausevak.py,API-0876,NOT_TESTED
+PUT /gausevak/leases/{lease_id},routes/gausevak.py,API-0877,NOT_TESTED
+PUT /gausevak/leases/{lease_id},routes/gausevak.py,API-0878,NOT_TESTED
+PUT /gausevak/leases/{lease_id},routes/gausevak.py,API-0879,NOT_TESTED
+GET /dashboard,routes/hfc_crm.py,API-0880,NOT_TESTED
+GET /dashboard,routes/hfc_crm.py,API-0881,NOT_TESTED
+GET /dashboard,routes/hfc_crm.py,API-0882,NOT_TESTED
+GET /admin/dashboard,routes/hfc_crm.py,API-0883,NOT_TESTED
+GET /admin/dashboard,routes/hfc_crm.py,API-0884,NOT_TESTED
+GET /admin/dashboard,routes/hfc_crm.py,API-0885,NOT_TESTED
+GET /admin/activity,routes/hfc_crm.py,API-0886,NOT_TESTED
+GET /admin/activity,routes/hfc_crm.py,API-0887,NOT_TESTED
+GET /admin/activity,routes/hfc_crm.py,API-0888,NOT_TESTED
+PUT /customers/{customer_id}/assignment,routes/hfc_crm.py,API-0889,NOT_TESTED
+PUT /customers/{customer_id}/assignment,routes/hfc_crm.py,API-0890,NOT_TESTED
+PUT /customers/{customer_id}/assignment,routes/hfc_crm.py,API-0891,NOT_TESTED
+GET /customers,routes/hfc_crm.py,API-0892,NOT_TESTED
+GET /customers,routes/hfc_crm.py,API-0893,NOT_TESTED
+GET /customers,routes/hfc_crm.py,API-0894,NOT_TESTED
+GET /customers/{customer_id}/activities,routes/hfc_crm.py,API-0895,NOT_TESTED
+GET /customers/{customer_id}/activities,routes/hfc_crm.py,API-0896,NOT_TESTED
+GET /customers/{customer_id}/activities,routes/hfc_crm.py,API-0897,NOT_TESTED
+POST /customers/{customer_id}/activities,routes/hfc_crm.py,API-0898,NOT_TESTED
+POST /customers/{customer_id}/activities,routes/hfc_crm.py,API-0899,NOT_TESTED
+POST /customers/{customer_id}/activities,routes/hfc_crm.py,API-0900,NOT_TESTED
+PUT /customers/{customer_id}/activities/{activity_id},routes/hfc_crm.py,API-0901,NOT_TESTED
+PUT /customers/{customer_id}/activities/{activity_id},routes/hfc_crm.py,API-0902,NOT_TESTED
+PUT /customers/{customer_id}/activities/{activity_id},routes/hfc_crm.py,API-0903,NOT_TESTED
+DELETE /customers/{customer_id}/activities/{activity_id},routes/hfc_crm.py,API-0904,NOT_TESTED
+DELETE /customers/{customer_id}/activities/{activity_id},routes/hfc_crm.py,API-0905,NOT_TESTED
+DELETE /customers/{customer_id}/activities/{activity_id},routes/hfc_crm.py,API-0906,NOT_TESTED
+POST /gausevak/insurance,routes/insurance.py,API-0907,NOT_TESTED
+POST /gausevak/insurance,routes/insurance.py,API-0908,NOT_TESTED
+POST /gausevak/insurance,routes/insurance.py,API-0909,NOT_TESTED
+GET /gausevak/insurance,routes/insurance.py,API-0910,NOT_TESTED
+GET /gausevak/insurance,routes/insurance.py,API-0911,NOT_TESTED
+GET /gausevak/insurance,routes/insurance.py,API-0912,NOT_TESTED
+GET /gausevak/insurance/expiring,routes/insurance.py,API-0913,NOT_TESTED
+GET /gausevak/insurance/expiring,routes/insurance.py,API-0914,NOT_TESTED
+GET /gausevak/insurance/expiring,routes/insurance.py,API-0915,NOT_TESTED
+GET /gausevak/cows/{cow_id}/insurance,routes/insurance.py,API-0916,NOT_TESTED
+GET /gausevak/cows/{cow_id}/insurance,routes/insurance.py,API-0917,NOT_TESTED
+GET /gausevak/cows/{cow_id}/insurance,routes/insurance.py,API-0918,NOT_TESTED
+PUT /gausevak/insurance/{insurance_id},routes/insurance.py,API-0919,NOT_TESTED
+PUT /gausevak/insurance/{insurance_id},routes/insurance.py,API-0920,NOT_TESTED
+PUT /gausevak/insurance/{insurance_id},routes/insurance.py,API-0921,NOT_TESTED
+DELETE /gausevak/insurance/{insurance_id},routes/insurance.py,API-0922,NOT_TESTED
+DELETE /gausevak/insurance/{insurance_id},routes/insurance.py,API-0923,NOT_TESTED
+DELETE /gausevak/insurance/{insurance_id},routes/insurance.py,API-0924,NOT_TESTED
+PATCH /gausevak/insurance/{insurance_id}/claim,routes/insurance.py,API-0925,NOT_TESTED
+PATCH /gausevak/insurance/{insurance_id}/claim,routes/insurance.py,API-0926,NOT_TESTED
+PATCH /gausevak/insurance/{insurance_id}/claim,routes/insurance.py,API-0927,NOT_TESTED
+GET /admin/insurance/summary,routes/insurance.py,API-0928,NOT_TESTED
+GET /admin/insurance/summary,routes/insurance.py,API-0929,NOT_TESTED
+GET /admin/insurance/summary,routes/insurance.py,API-0930,NOT_TESTED
+GET /admin/insurance/notifications,routes/insurance.py,API-0931,NOT_TESTED
+GET /admin/insurance/notifications,routes/insurance.py,API-0932,NOT_TESTED
+GET /admin/insurance/notifications,routes/insurance.py,API-0933,NOT_TESTED
+GET /admin/insurance/notification-settings,routes/insurance.py,API-0934,NOT_TESTED
+GET /admin/insurance/notification-settings,routes/insurance.py,API-0935,NOT_TESTED
+GET /admin/insurance/notification-settings,routes/insurance.py,API-0936,NOT_TESTED
+PUT /admin/insurance/notification-settings,routes/insurance.py,API-0937,NOT_TESTED
+PUT /admin/insurance/notification-settings,routes/insurance.py,API-0938,NOT_TESTED
+PUT /admin/insurance/notification-settings,routes/insurance.py,API-0939,NOT_TESTED
+POST /admin/insurance/register-fcm-token,routes/insurance.py,API-0940,NOT_TESTED
+POST /admin/insurance/register-fcm-token,routes/insurance.py,API-0941,NOT_TESTED
+POST /admin/insurance/register-fcm-token,routes/insurance.py,API-0942,NOT_TESTED
+POST /admin/insurance/send-test-notification,routes/insurance.py,API-0943,NOT_TESTED
+POST /admin/insurance/send-test-notification,routes/insurance.py,API-0944,NOT_TESTED
+POST /admin/insurance/send-test-notification,routes/insurance.py,API-0945,NOT_TESTED
+GET /admin/template,routes/invoices.py,API-0946,NOT_TESTED
+GET /admin/template,routes/invoices.py,API-0947,NOT_TESTED
+GET /admin/template,routes/invoices.py,API-0948,NOT_TESTED
+PUT /admin/template,routes/invoices.py,API-0949,NOT_TESTED
+PUT /admin/template,routes/invoices.py,API-0950,NOT_TESTED
+PUT /admin/template,routes/invoices.py,API-0951,NOT_TESTED
+GET /admin/statement-template,routes/invoices.py,API-0952,NOT_TESTED
+GET /admin/statement-template,routes/invoices.py,API-0953,NOT_TESTED
+GET /admin/statement-template,routes/invoices.py,API-0954,NOT_TESTED
+PUT /admin/statement-template,routes/invoices.py,API-0955,NOT_TESTED
+PUT /admin/statement-template,routes/invoices.py,API-0956,NOT_TESTED
+PUT /admin/statement-template,routes/invoices.py,API-0957,NOT_TESTED
+GET /order/{order_id}.pdf,routes/invoices.py,API-0958,NOT_TESTED
+GET /order/{order_id}.pdf,routes/invoices.py,API-0959,NOT_TESTED
+GET /order/{order_id}.pdf,routes/invoices.py,API-0960,NOT_TESTED
+GET /subscription/{subscription_id}.pdf,routes/invoices.py,API-0961,NOT_TESTED
+GET /subscription/{subscription_id}.pdf,routes/invoices.py,API-0962,NOT_TESTED
+GET /subscription/{subscription_id}.pdf,routes/invoices.py,API-0963,NOT_TESTED
+GET /order/{order_id}/download,routes/invoices.py,API-0964,NOT_TESTED
+GET /order/{order_id}/download,routes/invoices.py,API-0965,NOT_TESTED
+GET /order/{order_id}/download,routes/invoices.py,API-0966,NOT_TESTED
+GET /subscription/{subscription_id}/download,routes/invoices.py,API-0967,NOT_TESTED
+GET /subscription/{subscription_id}/download,routes/invoices.py,API-0968,NOT_TESTED
+GET /subscription/{subscription_id}/download,routes/invoices.py,API-0969,NOT_TESTED
+POST /gausevak/medicines,routes/medicinestock.py,API-0970,NOT_TESTED
+POST /gausevak/medicines,routes/medicinestock.py,API-0971,NOT_TESTED
+POST /gausevak/medicines,routes/medicinestock.py,API-0972,NOT_TESTED
+GET /gausevak/medicines,routes/medicinestock.py,API-0973,NOT_TESTED
+GET /gausevak/medicines,routes/medicinestock.py,API-0974,NOT_TESTED
+GET /gausevak/medicines,routes/medicinestock.py,API-0975,NOT_TESTED
+GET /gausevak/medicines/summary,routes/medicinestock.py,API-0976,NOT_TESTED
+GET /gausevak/medicines/summary,routes/medicinestock.py,API-0977,NOT_TESTED
+GET /gausevak/medicines/summary,routes/medicinestock.py,API-0978,NOT_TESTED
+GET /gausevak/medicines/{medicine_id},routes/medicinestock.py,API-0979,NOT_TESTED
+GET /gausevak/medicines/{medicine_id},routes/medicinestock.py,API-0980,NOT_TESTED
+GET /gausevak/medicines/{medicine_id},routes/medicinestock.py,API-0981,NOT_TESTED
+PUT /gausevak/medicines/{medicine_id},routes/medicinestock.py,API-0982,NOT_TESTED
+PUT /gausevak/medicines/{medicine_id},routes/medicinestock.py,API-0983,NOT_TESTED
+PUT /gausevak/medicines/{medicine_id},routes/medicinestock.py,API-0984,NOT_TESTED
+DELETE /gausevak/medicines/{medicine_id},routes/medicinestock.py,API-0985,NOT_TESTED
+DELETE /gausevak/medicines/{medicine_id},routes/medicinestock.py,API-0986,NOT_TESTED
+DELETE /gausevak/medicines/{medicine_id},routes/medicinestock.py,API-0987,NOT_TESTED
+POST /gausevak/medicines/{medicine_id}/purchase,routes/medicinestock.py,API-0988,NOT_TESTED
+POST /gausevak/medicines/{medicine_id}/purchase,routes/medicinestock.py,API-0989,NOT_TESTED
+POST /gausevak/medicines/{medicine_id}/purchase,routes/medicinestock.py,API-0990,NOT_TESTED
+POST /gausevak/medicines/use,routes/medicinestock.py,API-0991,NOT_TESTED
+POST /gausevak/medicines/use,routes/medicinestock.py,API-0992,NOT_TESTED
+POST /gausevak/medicines/use,routes/medicinestock.py,API-0993,NOT_TESTED
+POST /gausevak/medicines/{medicine_id}/adjust,routes/medicinestock.py,API-0994,NOT_TESTED
+POST /gausevak/medicines/{medicine_id}/adjust,routes/medicinestock.py,API-0995,NOT_TESTED
+POST /gausevak/medicines/{medicine_id}/adjust,routes/medicinestock.py,API-0996,NOT_TESTED
+GET /gausevak/medicines/{medicine_id}/transactions,routes/medicinestock.py,API-0997,NOT_TESTED
+GET /gausevak/medicines/{medicine_id}/transactions,routes/medicinestock.py,API-0998,NOT_TESTED
+GET /gausevak/medicines/{medicine_id}/transactions,routes/medicinestock.py,API-0999,NOT_TESTED
+GET /gausevak/medicine-transactions,routes/medicinestock.py,API-1000,NOT_TESTED
+GET /gausevak/medicine-transactions,routes/medicinestock.py,API-1001,NOT_TESTED
+GET /gausevak/medicine-transactions,routes/medicinestock.py,API-1002,NOT_TESTED
+GET /gausevak/medicines/alerts/low-stock,routes/medicinestock.py,API-1003,NOT_TESTED
+GET /gausevak/medicines/alerts/low-stock,routes/medicinestock.py,API-1004,NOT_TESTED
+GET /gausevak/medicines/alerts/low-stock,routes/medicinestock.py,API-1005,NOT_TESTED
+GET /gausevak/medicines/alerts/expiring,routes/medicinestock.py,API-1006,NOT_TESTED
+GET /gausevak/medicines/alerts/expiring,routes/medicinestock.py,API-1007,NOT_TESTED
+GET /gausevak/medicines/alerts/expiring,routes/medicinestock.py,API-1008,NOT_TESTED
+GET /admin/milk/distribution,routes/milkreport.py,API-1009,NOT_TESTED
+GET /admin/milk/distribution,routes/milkreport.py,API-1010,NOT_TESTED
+GET /admin/milk/distribution,routes/milkreport.py,API-1011,NOT_TESTED
+POST /admin/milk/distribution,routes/milkreport.py,API-1012,NOT_TESTED
+POST /admin/milk/distribution,routes/milkreport.py,API-1013,NOT_TESTED
+POST /admin/milk/distribution,routes/milkreport.py,API-1014,NOT_TESTED
+PUT /admin/milk/distribution/{date},routes/milkreport.py,API-1015,NOT_TESTED
+PUT /admin/milk/distribution/{date},routes/milkreport.py,API-1016,NOT_TESTED
+PUT /admin/milk/distribution/{date},routes/milkreport.py,API-1017,NOT_TESTED
+DELETE /admin/milk/distribution/{date},routes/milkreport.py,API-1018,NOT_TESTED
+DELETE /admin/milk/distribution/{date},routes/milkreport.py,API-1019,NOT_TESTED
+DELETE /admin/milk/distribution/{date},routes/milkreport.py,API-1020,NOT_TESTED
+GET /admin/milk/monthly,routes/milkreport.py,API-1021,NOT_TESTED
+GET /admin/milk/monthly,routes/milkreport.py,API-1022,NOT_TESTED
+GET /admin/milk/monthly,routes/milkreport.py,API-1023,NOT_TESTED
+DELETE /worker/milk/{entry_id},routes/milkreport.py,API-1024,NOT_TESTED
+DELETE /worker/milk/{entry_id},routes/milkreport.py,API-1025,NOT_TESTED
+DELETE /worker/milk/{entry_id},routes/milkreport.py,API-1026,NOT_TESTED
+GET /,routes/notes.py,API-1027,NOT_TESTED
+GET /,routes/notes.py,API-1028,NOT_TESTED
+GET /,routes/notes.py,API-1029,NOT_TESTED
+POST /,routes/notes.py,API-1030,NOT_TESTED
+POST /,routes/notes.py,API-1031,NOT_TESTED
+POST /,routes/notes.py,API-1032,NOT_TESTED
+PUT /{note_id},routes/notes.py,API-1033,NOT_TESTED
+PUT /{note_id},routes/notes.py,API-1034,NOT_TESTED
+PUT /{note_id},routes/notes.py,API-1035,NOT_TESTED
+DELETE /{note_id},routes/notes.py,API-1036,NOT_TESTED
+DELETE /{note_id},routes/notes.py,API-1037,NOT_TESTED
+DELETE /{note_id},routes/notes.py,API-1038,NOT_TESTED
+PATCH /{note_id}/pin,routes/notes.py,API-1039,NOT_TESTED
+PATCH /{note_id}/pin,routes/notes.py,API-1040,NOT_TESTED
+PATCH /{note_id}/pin,routes/notes.py,API-1041,NOT_TESTED
+POST /register,routes/notifications.py,API-1042,NOT_TESTED
+POST /register,routes/notifications.py,API-1043,NOT_TESTED
+POST /register,routes/notifications.py,API-1044,NOT_TESTED
+DELETE /register,routes/notifications.py,API-1045,NOT_TESTED
+DELETE /register,routes/notifications.py,API-1046,NOT_TESTED
+DELETE /register,routes/notifications.py,API-1047,NOT_TESTED
+GET /campaign/templates,routes/notifications.py,API-1048,NOT_TESTED
+GET /campaign/templates,routes/notifications.py,API-1049,NOT_TESTED
+GET /campaign/templates,routes/notifications.py,API-1050,NOT_TESTED
+POST /campaign/send,routes/notifications.py,API-1051,NOT_TESTED
+POST /campaign/send,routes/notifications.py,API-1052,NOT_TESTED
+POST /campaign/send,routes/notifications.py,API-1053,NOT_TESTED
+GET /campaign/history,routes/notifications.py,API-1054,NOT_TESTED
+GET /campaign/history,routes/notifications.py,API-1055,NOT_TESTED
+GET /campaign/history,routes/notifications.py,API-1056,NOT_TESTED
+POST /send,routes/notifications.py,API-1057,NOT_TESTED
+POST /send,routes/notifications.py,API-1058,NOT_TESTED
+POST /send,routes/notifications.py,API-1059,NOT_TESTED
+GET /history,routes/notifications.py,API-1060,NOT_TESTED
+GET /history,routes/notifications.py,API-1061,NOT_TESTED
+GET /history,routes/notifications.py,API-1062,NOT_TESTED
+GET /admin/inbox,routes/notifications.py,API-1063,NOT_TESTED
+GET /admin/inbox,routes/notifications.py,API-1064,NOT_TESTED
+GET /admin/inbox,routes/notifications.py,API-1065,NOT_TESTED
+GET /admin/summary,routes/notifications.py,API-1066,NOT_TESTED
+GET /admin/summary,routes/notifications.py,API-1067,NOT_TESTED
+GET /admin/summary,routes/notifications.py,API-1068,NOT_TESTED
+PATCH /admin/{notification_id}/read,routes/notifications.py,API-1069,NOT_TESTED
+PATCH /admin/{notification_id}/read,routes/notifications.py,API-1070,NOT_TESTED
+PATCH /admin/{notification_id}/read,routes/notifications.py,API-1071,NOT_TESTED
+PATCH /admin/read-all,routes/notifications.py,API-1072,NOT_TESTED
+PATCH /admin/read-all,routes/notifications.py,API-1073,NOT_TESTED
+PATCH /admin/read-all,routes/notifications.py,API-1074,NOT_TESTED
+GET /settings,routes/notifications.py,API-1075,NOT_TESTED
+GET /settings,routes/notifications.py,API-1076,NOT_TESTED
+GET /settings,routes/notifications.py,API-1077,NOT_TESTED
+PATCH /settings,routes/notifications.py,API-1078,NOT_TESTED
+PATCH /settings,routes/notifications.py,API-1079,NOT_TESTED
+PATCH /settings,routes/notifications.py,API-1080,NOT_TESTED
+GET /admin,routes/order_cutoff.py,API-1081,NOT_TESTED
+GET /admin,routes/order_cutoff.py,API-1082,NOT_TESTED
+GET /admin,routes/order_cutoff.py,API-1083,NOT_TESTED
+GET /catalog,routes/order_cutoff.py,API-1084,NOT_TESTED
+GET /catalog,routes/order_cutoff.py,API-1085,NOT_TESTED
+GET /catalog,routes/order_cutoff.py,API-1086,NOT_TESTED
+POST /admin,routes/order_cutoff.py,API-1087,NOT_TESTED
+POST /admin,routes/order_cutoff.py,API-1088,NOT_TESTED
+POST /admin,routes/order_cutoff.py,API-1089,NOT_TESTED
+PUT /admin/{cutoff_id},routes/order_cutoff.py,API-1090,NOT_TESTED
+PUT /admin/{cutoff_id},routes/order_cutoff.py,API-1091,NOT_TESTED
+PUT /admin/{cutoff_id},routes/order_cutoff.py,API-1092,NOT_TESTED
+DELETE /admin/{cutoff_id},routes/order_cutoff.py,API-1093,NOT_TESTED
+DELETE /admin/{cutoff_id},routes/order_cutoff.py,API-1094,NOT_TESTED
+DELETE /admin/{cutoff_id},routes/order_cutoff.py,API-1095,NOT_TESTED
+GET /orders,routes/orders.py,API-1096,NOT_TESTED
+GET /orders,routes/orders.py,API-1097,NOT_TESTED
+GET /orders,routes/orders.py,API-1098,NOT_TESTED
+GET /orders/tomorrow/preview,routes/orders.py,API-1099,NOT_TESTED
+GET /orders/tomorrow/preview,routes/orders.py,API-1100,NOT_TESTED
+GET /orders/tomorrow/preview,routes/orders.py,API-1101,NOT_TESTED
+GET /orders/subscription/{subscription_id}/calendar,routes/orders.py,API-1102,NOT_TESTED
+GET /orders/subscription/{subscription_id}/calendar,routes/orders.py,API-1103,NOT_TESTED
+GET /orders/subscription/{subscription_id}/calendar,routes/orders.py,API-1104,NOT_TESTED
+GET /orders/{order_id},routes/orders.py,API-1105,NOT_TESTED
+GET /orders/{order_id},routes/orders.py,API-1106,NOT_TESTED
+GET /orders/{order_id},routes/orders.py,API-1107,NOT_TESTED
+GET /admin/orders,routes/orders.py,API-1108,NOT_TESTED
+GET /admin/orders,routes/orders.py,API-1109,NOT_TESTED
+GET /admin/orders,routes/orders.py,API-1110,NOT_TESTED
+GET /admin/orders/value-summary,routes/orders.py,API-1111,NOT_TESTED
+GET /admin/orders/value-summary,routes/orders.py,API-1112,NOT_TESTED
+GET /admin/orders/value-summary,routes/orders.py,API-1113,NOT_TESTED
+GET /admin/sales-summary,routes/orders.py,API-1114,NOT_TESTED
+GET /admin/sales-summary,routes/orders.py,API-1115,NOT_TESTED
+GET /admin/sales-summary,routes/orders.py,API-1116,NOT_TESTED
+GET /admin/orders/subscription/{subscription_id}/customer,routes/orders.py,API-1117,NOT_TESTED
+GET /admin/orders/subscription/{subscription_id}/customer,routes/orders.py,API-1118,NOT_TESTED
+GET /admin/orders/subscription/{subscription_id}/customer,routes/orders.py,API-1119,NOT_TESTED
+PUT /admin/orders/{order_id}/assign,routes/orders.py,API-1120,NOT_TESTED
+PUT /admin/orders/{order_id}/assign,routes/orders.py,API-1121,NOT_TESTED
+PUT /admin/orders/{order_id}/assign,routes/orders.py,API-1122,NOT_TESTED
+PATCH /admin/orders/{order_id}/status,routes/orders.py,API-1123,NOT_TESTED
+PATCH /admin/orders/{order_id}/status,routes/orders.py,API-1124,NOT_TESTED
+PATCH /admin/orders/{order_id}/status,routes/orders.py,API-1125,NOT_TESTED
+PATCH /admin/orders/bulk-status,routes/orders.py,API-1126,NOT_TESTED
+PATCH /admin/orders/bulk-status,routes/orders.py,API-1127,NOT_TESTED
+PATCH /admin/orders/bulk-status,routes/orders.py,API-1128,NOT_TESTED
+PATCH /admin/orders/{order_id}/cancel,routes/orders.py,API-1129,NOT_TESTED
+PATCH /admin/orders/{order_id}/cancel,routes/orders.py,API-1130,NOT_TESTED
+PATCH /admin/orders/{order_id}/cancel,routes/orders.py,API-1131,NOT_TESTED
+DELETE /orders/{order_id},routes/orders.py,API-1132,NOT_TESTED
+DELETE /orders/{order_id},routes/orders.py,API-1133,NOT_TESTED
+DELETE /orders/{order_id},routes/orders.py,API-1134,NOT_TESTED
+GET /admin/orders/subscription/{subscription_id},routes/orders.py,API-1135,NOT_TESTED
+GET /admin/orders/subscription/{subscription_id},routes/orders.py,API-1136,NOT_TESTED
+GET /admin/orders/subscription/{subscription_id},routes/orders.py,API-1137,NOT_TESTED
+GET ,routes/platform_insights.py,API-1138,NOT_TESTED
+GET ,routes/platform_insights.py,API-1139,NOT_TESTED
+GET ,routes/platform_insights.py,API-1140,NOT_TESTED
+GET /worker/points,routes/points.py,API-1141,NOT_TESTED
+GET /worker/points,routes/points.py,API-1142,NOT_TESTED
+GET /worker/points,routes/points.py,API-1143,NOT_TESTED
+GET /admin/points,routes/points.py,API-1144,NOT_TESTED
+GET /admin/points,routes/points.py,API-1145,NOT_TESTED
+GET /admin/points,routes/points.py,API-1146,NOT_TESTED
+GET /admin/points/redemptions/history,routes/points.py,API-1147,NOT_TESTED
+GET /admin/points/redemptions/history,routes/points.py,API-1148,NOT_TESTED
+GET /admin/points/redemptions/history,routes/points.py,API-1149,NOT_TESTED
+GET /admin/points/bonus-default,routes/points.py,API-1150,NOT_TESTED
+GET /admin/points/bonus-default,routes/points.py,API-1151,NOT_TESTED
+GET /admin/points/bonus-default,routes/points.py,API-1152,NOT_TESTED
+GET /admin/points/{worker_id},routes/points.py,API-1153,NOT_TESTED
+GET /admin/points/{worker_id},routes/points.py,API-1154,NOT_TESTED
+GET /admin/points/{worker_id},routes/points.py,API-1155,NOT_TESTED
+POST /admin/points/bonus,routes/points.py,API-1156,NOT_TESTED
+POST /admin/points/bonus,routes/points.py,API-1157,NOT_TESTED
+POST /admin/points/bonus,routes/points.py,API-1158,NOT_TESTED
+POST /admin/points/redeem,routes/points.py,API-1159,NOT_TESTED
+POST /admin/points/redeem,routes/points.py,API-1160,NOT_TESTED
+POST /admin/points/redeem,routes/points.py,API-1161,NOT_TESTED
+GET /admin/points-config,routes/points.py,API-1162,NOT_TESTED
+GET /admin/points-config,routes/points.py,API-1163,NOT_TESTED
+GET /admin/points-config,routes/points.py,API-1164,NOT_TESTED
+PUT /admin/points-config,routes/points.py,API-1165,NOT_TESTED
+PUT /admin/points-config,routes/points.py,API-1166,NOT_TESTED
+PUT /admin/points-config,routes/points.py,API-1167,NOT_TESTED
+DELETE /admin/points-config,routes/points.py,API-1168,NOT_TESTED
+DELETE /admin/points-config,routes/points.py,API-1169,NOT_TESTED
+DELETE /admin/points-config,routes/points.py,API-1170,NOT_TESTED
+GET /catalog/layout,routes/products.py,API-1171,NOT_TESTED
+GET /catalog/layout,routes/products.py,API-1172,NOT_TESTED
+GET /catalog/layout,routes/products.py,API-1173,NOT_TESTED
+GET /admin/catalog-layout,routes/products.py,API-1174,NOT_TESTED
+GET /admin/catalog-layout,routes/products.py,API-1175,NOT_TESTED
+GET /admin/catalog-layout,routes/products.py,API-1176,NOT_TESTED
+PUT /admin/catalog-layout,routes/products.py,API-1177,NOT_TESTED
+PUT /admin/catalog-layout,routes/products.py,API-1178,NOT_TESTED
+PUT /admin/catalog-layout,routes/products.py,API-1179,NOT_TESTED
+POST /catalog/search-history,routes/products.py,API-1180,NOT_TESTED
+POST /catalog/search-history,routes/products.py,API-1181,NOT_TESTED
+POST /catalog/search-history,routes/products.py,API-1182,NOT_TESTED
+GET /catalog/search-history,routes/products.py,API-1183,NOT_TESTED
+GET /catalog/search-history,routes/products.py,API-1184,NOT_TESTED
+GET /catalog/search-history,routes/products.py,API-1185,NOT_TESTED
+DELETE /catalog/search-history,routes/products.py,API-1186,NOT_TESTED
+DELETE /catalog/search-history,routes/products.py,API-1187,NOT_TESTED
+DELETE /catalog/search-history,routes/products.py,API-1188,NOT_TESTED
+GET /admin/product-search-history,routes/products.py,API-1189,NOT_TESTED
+GET /admin/product-search-history,routes/products.py,API-1190,NOT_TESTED
+GET /admin/product-search-history,routes/products.py,API-1191,NOT_TESTED
+GET /catalog/admins,routes/products.py,API-1192,NOT_TESTED
+GET /catalog/admins,routes/products.py,API-1193,NOT_TESTED
+GET /catalog/admins,routes/products.py,API-1194,NOT_TESTED
+GET /products,routes/products.py,API-1195,NOT_TESTED
+GET /products,routes/products.py,API-1196,NOT_TESTED
+GET /products,routes/products.py,API-1197,NOT_TESTED
+GET /admin/products-page,routes/products.py,API-1198,NOT_TESTED
+GET /admin/products-page,routes/products.py,API-1199,NOT_TESTED
+GET /admin/products-page,routes/products.py,API-1200,NOT_TESTED
+GET /products/admin_cockpit,routes/products.py,API-1201,NOT_TESTED
+GET /products/admin_cockpit,routes/products.py,API-1202,NOT_TESTED
+GET /products/admin_cockpit,routes/products.py,API-1203,NOT_TESTED
+GET /catalog/products,routes/products.py,API-1204,NOT_TESTED
+GET /catalog/products,routes/products.py,API-1205,NOT_TESTED
+GET /catalog/products,routes/products.py,API-1206,NOT_TESTED
+GET /products/{product_id},routes/products.py,API-1207,NOT_TESTED
+GET /products/{product_id},routes/products.py,API-1208,NOT_TESTED
+GET /products/{product_id},routes/products.py,API-1209,NOT_TESTED
+GET /catalog/product-visibility,routes/products.py,API-1210,NOT_TESTED
+GET /catalog/product-visibility,routes/products.py,API-1211,NOT_TESTED
+GET /catalog/product-visibility,routes/products.py,API-1212,NOT_TESTED
+GET /catalog/popular-products,routes/products.py,API-1213,NOT_TESTED
+GET /catalog/popular-products,routes/products.py,API-1214,NOT_TESTED
+GET /catalog/popular-products,routes/products.py,API-1215,NOT_TESTED
+POST /products,routes/products.py,API-1216,NOT_TESTED
+POST /products,routes/products.py,API-1217,NOT_TESTED
+POST /products,routes/products.py,API-1218,NOT_TESTED
+PUT /products/prices/bulk,routes/products.py,API-1219,NOT_TESTED
+PUT /products/prices/bulk,routes/products.py,API-1220,NOT_TESTED
+PUT /products/prices/bulk,routes/products.py,API-1221,NOT_TESTED
+PUT /products/{product_id},routes/products.py,API-1222,NOT_TESTED
+PUT /products/{product_id},routes/products.py,API-1223,NOT_TESTED
+PUT /products/{product_id},routes/products.py,API-1224,NOT_TESTED
+DELETE /products/{product_id},routes/products.py,API-1225,NOT_TESTED
+DELETE /products/{product_id},routes/products.py,API-1226,NOT_TESTED
+DELETE /products/{product_id},routes/products.py,API-1227,NOT_TESTED
+GET /categories,routes/products.py,API-1228,NOT_TESTED
+GET /categories,routes/products.py,API-1229,NOT_TESTED
+GET /categories,routes/products.py,API-1230,NOT_TESTED
+POST /categories,routes/products.py,API-1231,NOT_TESTED
+POST /categories,routes/products.py,API-1232,NOT_TESTED
+POST /categories,routes/products.py,API-1233,NOT_TESTED
+GET /superadmin/products,routes/products.py,API-1234,NOT_TESTED
+GET /superadmin/products,routes/products.py,API-1235,NOT_TESTED
+GET /superadmin/products,routes/products.py,API-1236,NOT_TESTED
+PUT /superadmin/products/{product_id}/status,routes/products.py,API-1237,NOT_TESTED
+PUT /superadmin/products/{product_id}/status,routes/products.py,API-1238,NOT_TESTED
+PUT /superadmin/products/{product_id}/status,routes/products.py,API-1239,NOT_TESTED
+PUT /admin/products/{product_id}/stock,routes/products.py,API-1240,NOT_TESTED
+PUT /admin/products/{product_id}/stock,routes/products.py,API-1241,NOT_TESTED
+PUT /admin/products/{product_id}/stock,routes/products.py,API-1242,NOT_TESTED
+POST /products-images-import,routes/products.py,API-1243,NOT_TESTED
+POST /products-images-import,routes/products.py,API-1244,NOT_TESTED
+POST /products-images-import,routes/products.py,API-1245,NOT_TESTED
+GET /worker/products,routes/products.py,API-1246,NOT_TESTED
+GET /worker/products,routes/products.py,API-1247,NOT_TESTED
+GET /worker/products,routes/products.py,API-1248,NOT_TESTED
+GET /worker/products/{product_id},routes/products.py,API-1249,NOT_TESTED
+GET /worker/products/{product_id},routes/products.py,API-1250,NOT_TESTED
+GET /worker/products/{product_id},routes/products.py,API-1251,NOT_TESTED
+GET /customers,routes/reconciliation.py,API-1252,NOT_TESTED
+GET /customers,routes/reconciliation.py,API-1253,NOT_TESTED
+GET /customers,routes/reconciliation.py,API-1254,NOT_TESTED
+GET ,routes/reconciliation.py,API-1255,NOT_TESTED
+GET ,routes/reconciliation.py,API-1256,NOT_TESTED
+GET ,routes/reconciliation.py,API-1257,NOT_TESTED
+POST /cash,routes/reconciliation.py,API-1258,NOT_TESTED
+POST /cash,routes/reconciliation.py,API-1259,NOT_TESTED
+POST /cash,routes/reconciliation.py,API-1260,NOT_TESTED
+POST ,routes/reconciliation.py,API-1261,NOT_TESTED
+POST ,routes/reconciliation.py,API-1262,NOT_TESTED
+POST ,routes/reconciliation.py,API-1263,NOT_TESTED
+POST /{request_id}/bottle-damage,routes/returns.py,API-1264,NOT_TESTED
+POST /{request_id}/bottle-damage,routes/returns.py,API-1265,NOT_TESTED
+POST /{request_id}/bottle-damage,routes/returns.py,API-1266,NOT_TESTED
+POST /{request_id}/bottle-damage/decision,routes/returns.py,API-1267,NOT_TESTED
+POST /{request_id}/bottle-damage/decision,routes/returns.py,API-1268,NOT_TESTED
+POST /{request_id}/bottle-damage/decision,routes/returns.py,API-1269,NOT_TESTED
+GET /bottles/orders,routes/returns.py,API-1270,NOT_TESTED
+GET /bottles/orders,routes/returns.py,API-1271,NOT_TESTED
+GET /bottles/orders,routes/returns.py,API-1272,NOT_TESTED
+GET /bottles/ledger,routes/returns.py,API-1273,NOT_TESTED
+GET /bottles/ledger,routes/returns.py,API-1274,NOT_TESTED
+GET /bottles/ledger,routes/returns.py,API-1275,NOT_TESTED
+POST /bottles/collect,routes/returns.py,API-1276,NOT_TESTED
+POST /bottles/collect,routes/returns.py,API-1277,NOT_TESTED
+POST /bottles/collect,routes/returns.py,API-1278,NOT_TESTED
+PUT /{request_id}/photo,routes/returns.py,API-1279,NOT_TESTED
+PUT /{request_id}/photo,routes/returns.py,API-1280,NOT_TESTED
+PUT /{request_id}/photo,routes/returns.py,API-1281,NOT_TESTED
+GET /{request_id}/photo,routes/returns.py,API-1282,NOT_TESTED
+GET /{request_id}/photo,routes/returns.py,API-1283,NOT_TESTED
+GET /{request_id}/photo,routes/returns.py,API-1284,NOT_TESTED
+GET /orders,routes/returns.py,API-1285,NOT_TESTED
+GET /orders,routes/returns.py,API-1286,NOT_TESTED
+GET /orders,routes/returns.py,API-1287,NOT_TESTED
+GET ,routes/returns.py,API-1288,NOT_TESTED
+GET ,routes/returns.py,API-1289,NOT_TESTED
+GET ,routes/returns.py,API-1290,NOT_TESTED
+POST ,routes/returns.py,API-1291,NOT_TESTED
+POST ,routes/returns.py,API-1292,NOT_TESTED
+POST ,routes/returns.py,API-1293,NOT_TESTED
+PATCH /{request_id},routes/returns.py,API-1294,NOT_TESTED
+PATCH /{request_id},routes/returns.py,API-1295,NOT_TESTED
+PATCH /{request_id},routes/returns.py,API-1296,NOT_TESTED
+POST ,routes/subscriptions.py,API-1297,NOT_TESTED
+POST ,routes/subscriptions.py,API-1298,NOT_TESTED
+POST ,routes/subscriptions.py,API-1299,NOT_TESTED
+POST /quote,routes/subscriptions.py,API-1300,NOT_TESTED
+POST /quote,routes/subscriptions.py,API-1301,NOT_TESTED
+POST /quote,routes/subscriptions.py,API-1302,NOT_TESTED
+POST /razorpay/order,routes/subscriptions.py,API-1303,NOT_TESTED
+POST /razorpay/order,routes/subscriptions.py,API-1304,NOT_TESTED
+POST /razorpay/order,routes/subscriptions.py,API-1305,NOT_TESTED
+POST /razorpay/verify,routes/subscriptions.py,API-1306,NOT_TESTED
+POST /razorpay/verify,routes/subscriptions.py,API-1307,NOT_TESTED
+POST /razorpay/verify,routes/subscriptions.py,API-1308,NOT_TESTED
+GET ,routes/subscriptions.py,API-1309,NOT_TESTED
+GET ,routes/subscriptions.py,API-1310,NOT_TESTED
+GET ,routes/subscriptions.py,API-1311,NOT_TESTED
+GET /history,routes/subscriptions.py,API-1312,NOT_TESTED
+GET /history,routes/subscriptions.py,API-1313,NOT_TESTED
+GET /history,routes/subscriptions.py,API-1314,NOT_TESTED
+PATCH /{subscription_id},routes/subscriptions.py,API-1315,NOT_TESTED
+PATCH /{subscription_id},routes/subscriptions.py,API-1316,NOT_TESTED
+PATCH /{subscription_id},routes/subscriptions.py,API-1317,NOT_TESTED
+POST /{subscription_id}/modifications,routes/subscriptions.py,API-1318,NOT_TESTED
+POST /{subscription_id}/modifications,routes/subscriptions.py,API-1319,NOT_TESTED
+POST /{subscription_id}/modifications,routes/subscriptions.py,API-1320,NOT_TESTED
+DELETE /{subscription_id},routes/subscriptions.py,API-1321,NOT_TESTED
+DELETE /{subscription_id},routes/subscriptions.py,API-1322,NOT_TESTED
+DELETE /{subscription_id},routes/subscriptions.py,API-1323,NOT_TESTED
+GET /admin/value-summary,routes/subscriptions.py,API-1324,NOT_TESTED
+GET /admin/value-summary,routes/subscriptions.py,API-1325,NOT_TESTED
+GET /admin/value-summary,routes/subscriptions.py,API-1326,NOT_TESTED
+GET /vacations,routes/subscriptions.py,API-1327,NOT_TESTED
+GET /vacations,routes/subscriptions.py,API-1328,NOT_TESTED
+GET /vacations,routes/subscriptions.py,API-1329,NOT_TESTED
+GET /admin/vacations,routes/subscriptions.py,API-1330,NOT_TESTED
+GET /admin/vacations,routes/subscriptions.py,API-1331,NOT_TESTED
+GET /admin/vacations,routes/subscriptions.py,API-1332,NOT_TESTED
+DELETE /vacations/{vacation_id},routes/subscriptions.py,API-1333,NOT_TESTED
+DELETE /vacations/{vacation_id},routes/subscriptions.py,API-1334,NOT_TESTED
+DELETE /vacations/{vacation_id},routes/subscriptions.py,API-1335,NOT_TESTED
+PATCH /vacations/{vacation_id},routes/subscriptions.py,API-1336,NOT_TESTED
+PATCH /vacations/{vacation_id},routes/subscriptions.py,API-1337,NOT_TESTED
+PATCH /vacations/{vacation_id},routes/subscriptions.py,API-1338,NOT_TESTED
+POST /internal/generate-daily-orders,routes/subscriptions.py,API-1339,NOT_TESTED
+POST /internal/generate-daily-orders,routes/subscriptions.py,API-1340,NOT_TESTED
+POST /internal/generate-daily-orders,routes/subscriptions.py,API-1341,NOT_TESTED
+GET /debug/user-vacations/{user_id},routes/subscriptions.py,API-1342,NOT_TESTED
+GET /debug/user-vacations/{user_id},routes/subscriptions.py,API-1343,NOT_TESTED
+GET /debug/user-vacations/{user_id},routes/subscriptions.py,API-1344,NOT_TESTED
+POST /{subscription_id}/accept,routes/subscriptions.py,API-1345,NOT_TESTED
+POST /{subscription_id}/accept,routes/subscriptions.py,API-1346,NOT_TESTED
+POST /{subscription_id}/accept,routes/subscriptions.py,API-1347,NOT_TESTED
+GET /admin/all,routes/subscriptions.py,API-1348,NOT_TESTED
+GET /admin/all,routes/subscriptions.py,API-1349,NOT_TESTED
+GET /admin/all,routes/subscriptions.py,API-1350,NOT_TESTED
+PUT /admin/{subscription_id}/assign,routes/subscriptions.py,API-1351,NOT_TESTED
+PUT /admin/{subscription_id}/assign,routes/subscriptions.py,API-1352,NOT_TESTED
+PUT /admin/{subscription_id}/assign,routes/subscriptions.py,API-1353,NOT_TESTED
+PATCH /admin/{subscription_id}/status,routes/subscriptions.py,API-1354,NOT_TESTED
+PATCH /admin/{subscription_id}/status,routes/subscriptions.py,API-1355,NOT_TESTED
+PATCH /admin/{subscription_id}/status,routes/subscriptions.py,API-1356,NOT_TESTED
+PATCH /admin/bulk-status,routes/subscriptions.py,API-1357,NOT_TESTED
+PATCH /admin/bulk-status,routes/subscriptions.py,API-1358,NOT_TESTED
+PATCH /admin/bulk-status,routes/subscriptions.py,API-1359,NOT_TESTED
+GET /admin/vacations,routes/subscriptions.py,API-1360,NOT_TESTED
+GET /admin/vacations,routes/subscriptions.py,API-1361,NOT_TESTED
+GET /admin/vacations,routes/subscriptions.py,API-1362,NOT_TESTED
+GET /debug/rider-check,routes/subscriptions.py,API-1363,NOT_TESTED
+GET /debug/rider-check,routes/subscriptions.py,API-1364,NOT_TESTED
+GET /debug/rider-check,routes/subscriptions.py,API-1365,NOT_TESTED
+GET /delivery/assigned,routes/subscriptions.py,API-1366,NOT_TESTED
+GET /delivery/assigned,routes/subscriptions.py,API-1367,NOT_TESTED
+GET /delivery/assigned,routes/subscriptions.py,API-1368,NOT_TESTED
+POST /vacations,routes/subscriptions.py,API-1369,NOT_TESTED
+POST /vacations,routes/subscriptions.py,API-1370,NOT_TESTED
+POST /vacations,routes/subscriptions.py,API-1371,NOT_TESTED
+GET /history,routes/subscriptions.py,API-1372,NOT_TESTED
+GET /history,routes/subscriptions.py,API-1373,NOT_TESTED
+GET /history,routes/subscriptions.py,API-1374,NOT_TESTED
+POST /internal/notify-vacation-ending,routes/subscriptions.py,API-1375,NOT_TESTED
+POST /internal/notify-vacation-ending,routes/subscriptions.py,API-1376,NOT_TESTED
+POST /internal/notify-vacation-ending,routes/subscriptions.py,API-1377,NOT_TESTED
+GET /users,routes/superadmin.py,API-1378,NOT_TESTED
+GET /users,routes/superadmin.py,API-1379,NOT_TESTED
+GET /users,routes/superadmin.py,API-1380,NOT_TESTED
+GET /dashboard,routes/superadmin.py,API-1381,NOT_TESTED
+GET /dashboard,routes/superadmin.py,API-1382,NOT_TESTED
+GET /dashboard,routes/superadmin.py,API-1383,NOT_TESTED
+GET /orders,routes/superadmin.py,API-1384,NOT_TESTED
+GET /orders,routes/superadmin.py,API-1385,NOT_TESTED
+GET /orders,routes/superadmin.py,API-1386,NOT_TESTED
+GET /revenue,routes/superadmin.py,API-1387,NOT_TESTED
+GET /revenue,routes/superadmin.py,API-1388,NOT_TESTED
+GET /revenue,routes/superadmin.py,API-1389,NOT_TESTED
+PUT /users/{user_id}/status,routes/superadmin.py,API-1390,NOT_TESTED
+PUT /users/{user_id}/status,routes/superadmin.py,API-1391,NOT_TESTED
+PUT /users/{user_id}/status,routes/superadmin.py,API-1392,NOT_TESTED
+PUT /users/{user_id}/role,routes/superadmin.py,API-1393,NOT_TESTED
+PUT /users/{user_id}/role,routes/superadmin.py,API-1394,NOT_TESTED
+PUT /users/{user_id}/role,routes/superadmin.py,API-1395,NOT_TESTED
+PUT /users/{user_id}/verify,routes/superadmin.py,API-1396,NOT_TESTED
+PUT /users/{user_id}/verify,routes/superadmin.py,API-1397,NOT_TESTED
+PUT /users/{user_id}/verify,routes/superadmin.py,API-1398,NOT_TESTED
+DELETE /users/{user_id},routes/superadmin.py,API-1399,NOT_TESTED
+DELETE /users/{user_id},routes/superadmin.py,API-1400,NOT_TESTED
+DELETE /users/{user_id},routes/superadmin.py,API-1401,NOT_TESTED
+POST /users/create-rider,routes/superadmin.py,API-1402,NOT_TESTED
+POST /users/create-rider,routes/superadmin.py,API-1403,NOT_TESTED
+POST /users/create-rider,routes/superadmin.py,API-1404,NOT_TESTED
+PUT /riders/{rider_id}/assign-admins,routes/superadmin.py,API-1405,NOT_TESTED
+PUT /riders/{rider_id}/assign-admins,routes/superadmin.py,API-1406,NOT_TESTED
+PUT /riders/{rider_id}/assign-admins,routes/superadmin.py,API-1407,NOT_TESTED
+PUT /users/{user_id}/zone,routes/superadmin.py,API-1408,NOT_TESTED
+PUT /users/{user_id}/zone,routes/superadmin.py,API-1409,NOT_TESTED
+PUT /users/{user_id}/zone,routes/superadmin.py,API-1410,NOT_TESTED
+GET /admins-with-riders,routes/superadmin.py,API-1411,NOT_TESTED
+GET /admins-with-riders,routes/superadmin.py,API-1412,NOT_TESTED
+GET /admins-with-riders,routes/superadmin.py,API-1413,NOT_TESTED
+GET /stats/admins,routes/superadmin.py,API-1414,NOT_TESTED
+GET /stats/admins,routes/superadmin.py,API-1415,NOT_TESTED
+GET /stats/admins,routes/superadmin.py,API-1416,NOT_TESTED
+GET /stats/admins/timeline,routes/superadmin.py,API-1417,NOT_TESTED
+GET /stats/admins/timeline,routes/superadmin.py,API-1418,NOT_TESTED
+GET /stats/admins/timeline,routes/superadmin.py,API-1419,NOT_TESTED
+GET /stats/cows,routes/superadmin.py,API-1420,NOT_TESTED
+GET /stats/cows,routes/superadmin.py,API-1421,NOT_TESTED
+GET /stats/cows,routes/superadmin.py,API-1422,NOT_TESTED
+GET /gaushala/{admin_id}/cows,routes/superadmin.py,API-1423,NOT_TESTED
+GET /gaushala/{admin_id}/cows,routes/superadmin.py,API-1424,NOT_TESTED
+GET /gaushala/{admin_id}/cows,routes/superadmin.py,API-1425,NOT_TESTED
+GET /gaushalas/cow-counts,routes/superadmin.py,API-1426,NOT_TESTED
+GET /gaushalas/cow-counts,routes/superadmin.py,API-1427,NOT_TESTED
+GET /gaushalas/cow-counts,routes/superadmin.py,API-1428,NOT_TESTED
+GET /gaushalas/overview,routes/superadmin.py,API-1429,NOT_TESTED
+GET /gaushalas/overview,routes/superadmin.py,API-1430,NOT_TESTED
+GET /gaushalas/overview,routes/superadmin.py,API-1431,NOT_TESTED
+PATCH /gaushala/{admin_id}/status,routes/superadmin.py,API-1432,NOT_TESTED
+PATCH /gaushala/{admin_id}/status,routes/superadmin.py,API-1433,NOT_TESTED
+PATCH /gaushala/{admin_id}/status,routes/superadmin.py,API-1434,NOT_TESTED
+PATCH /gaushala/{admin_id}/verify,routes/superadmin.py,API-1435,NOT_TESTED
+PATCH /gaushala/{admin_id}/verify,routes/superadmin.py,API-1436,NOT_TESTED
+PATCH /gaushala/{admin_id}/verify,routes/superadmin.py,API-1437,NOT_TESTED
+GET /context,routes/support.py,API-1438,NOT_TESTED
+GET /context,routes/support.py,API-1439,NOT_TESTED
+GET /context,routes/support.py,API-1440,NOT_TESTED
+GET /admin/settings,routes/support.py,API-1441,NOT_TESTED
+GET /admin/settings,routes/support.py,API-1442,NOT_TESTED
+GET /admin/settings,routes/support.py,API-1443,NOT_TESTED
+PUT /admin/settings,routes/support.py,API-1444,NOT_TESTED
+PUT /admin/settings,routes/support.py,API-1445,NOT_TESTED
+PUT /admin/settings,routes/support.py,API-1446,NOT_TESTED
+GET /tickets,routes/support.py,API-1447,NOT_TESTED
+GET /tickets,routes/support.py,API-1448,NOT_TESTED
+GET /tickets,routes/support.py,API-1449,NOT_TESTED
+GET /admin/tickets,routes/support.py,API-1450,NOT_TESTED
+GET /admin/tickets,routes/support.py,API-1451,NOT_TESTED
+GET /admin/tickets,routes/support.py,API-1452,NOT_TESTED
+POST /tickets,routes/support.py,API-1453,NOT_TESTED
+POST /tickets,routes/support.py,API-1454,NOT_TESTED
+POST /tickets,routes/support.py,API-1455,NOT_TESTED
+GET /tickets/{ticket_id}/screenshots/{image_id},routes/support.py,API-1456,NOT_TESTED
+GET /tickets/{ticket_id}/screenshots/{image_id},routes/support.py,API-1457,NOT_TESTED
+GET /tickets/{ticket_id}/screenshots/{image_id},routes/support.py,API-1458,NOT_TESTED
+GET /tickets/{ticket_id},routes/support.py,API-1459,NOT_TESTED
+GET /tickets/{ticket_id},routes/support.py,API-1460,NOT_TESTED
+GET /tickets/{ticket_id},routes/support.py,API-1461,NOT_TESTED
+GET /admin/tickets/{ticket_id},routes/support.py,API-1462,NOT_TESTED
+GET /admin/tickets/{ticket_id},routes/support.py,API-1463,NOT_TESTED
+GET /admin/tickets/{ticket_id},routes/support.py,API-1464,NOT_TESTED
+POST /tickets/{ticket_id}/messages,routes/support.py,API-1465,NOT_TESTED
+POST /tickets/{ticket_id}/messages,routes/support.py,API-1466,NOT_TESTED
+POST /tickets/{ticket_id}/messages,routes/support.py,API-1467,NOT_TESTED
+POST /admin/tickets/{ticket_id}/messages,routes/support.py,API-1468,NOT_TESTED
+POST /admin/tickets/{ticket_id}/messages,routes/support.py,API-1469,NOT_TESTED
+POST /admin/tickets/{ticket_id}/messages,routes/support.py,API-1470,NOT_TESTED
+PATCH /tickets/{ticket_id},routes/support.py,API-1471,NOT_TESTED
+PATCH /tickets/{ticket_id},routes/support.py,API-1472,NOT_TESTED
+PATCH /tickets/{ticket_id},routes/support.py,API-1473,NOT_TESTED
+PATCH /admin/tickets/{ticket_id},routes/support.py,API-1474,NOT_TESTED
+PATCH /admin/tickets/{ticket_id},routes/support.py,API-1475,NOT_TESTED
+PATCH /admin/tickets/{ticket_id},routes/support.py,API-1476,NOT_TESTED
+POST /tickets/{ticket_id}/read,routes/support.py,API-1477,NOT_TESTED
+POST /tickets/{ticket_id}/read,routes/support.py,API-1478,NOT_TESTED
+POST /tickets/{ticket_id}/read,routes/support.py,API-1479,NOT_TESTED
+POST /admin/tickets/{ticket_id}/read,routes/support.py,API-1480,NOT_TESTED
+POST /admin/tickets/{ticket_id}/read,routes/support.py,API-1481,NOT_TESTED
+POST /admin/tickets/{ticket_id}/read,routes/support.py,API-1482,NOT_TESTED
+GET /check,routes/version.py,API-1483,NOT_TESTED
+GET /check,routes/version.py,API-1484,NOT_TESTED
+GET /check,routes/version.py,API-1485,NOT_TESTED
+GET /config,routes/version.py,API-1486,NOT_TESTED
+GET /config,routes/version.py,API-1487,NOT_TESTED
+GET /config,routes/version.py,API-1488,NOT_TESTED
+PUT /config/{platform},routes/version.py,API-1489,NOT_TESTED
+PUT /config/{platform},routes/version.py,API-1490,NOT_TESTED
+PUT /config/{platform},routes/version.py,API-1491,NOT_TESTED
+GET /admin/veterinarians,routes/veterinary.py,API-1492,NOT_TESTED
+GET /admin/veterinarians,routes/veterinary.py,API-1493,NOT_TESTED
+GET /admin/veterinarians,routes/veterinary.py,API-1494,NOT_TESTED
+POST /admin/veterinarians,routes/veterinary.py,API-1495,NOT_TESTED
+POST /admin/veterinarians,routes/veterinary.py,API-1496,NOT_TESTED
+POST /admin/veterinarians,routes/veterinary.py,API-1497,NOT_TESTED
+PUT /admin/veterinarians/{vet_id},routes/veterinary.py,API-1498,NOT_TESTED
+PUT /admin/veterinarians/{vet_id},routes/veterinary.py,API-1499,NOT_TESTED
+PUT /admin/veterinarians/{vet_id},routes/veterinary.py,API-1500,NOT_TESTED
+DELETE /admin/veterinarians/{vet_id},routes/veterinary.py,API-1501,NOT_TESTED
+DELETE /admin/veterinarians/{vet_id},routes/veterinary.py,API-1502,NOT_TESTED
+DELETE /admin/veterinarians/{vet_id},routes/veterinary.py,API-1503,NOT_TESTED
+PATCH /admin/veterinarians/{vet_id}/password,routes/veterinary.py,API-1504,NOT_TESTED
+PATCH /admin/veterinarians/{vet_id}/password,routes/veterinary.py,API-1505,NOT_TESTED
+PATCH /admin/veterinarians/{vet_id}/password,routes/veterinary.py,API-1506,NOT_TESTED
+POST /vet/auth/login,routes/veterinary.py,API-1507,NOT_TESTED
+POST /vet/auth/login,routes/veterinary.py,API-1508,NOT_TESTED
+POST /vet/auth/login,routes/veterinary.py,API-1509,NOT_TESTED
+GET /vet/cows,routes/veterinary.py,API-1510,NOT_TESTED
+GET /vet/cows,routes/veterinary.py,API-1511,NOT_TESTED
+GET /vet/cows,routes/veterinary.py,API-1512,NOT_TESTED
+GET /vet/medical,routes/veterinary.py,API-1513,NOT_TESTED
+GET /vet/medical,routes/veterinary.py,API-1514,NOT_TESTED
+GET /vet/medical,routes/veterinary.py,API-1515,NOT_TESTED
+GET /vet/milk-records,routes/veterinary.py,API-1516,NOT_TESTED
+GET /vet/milk-records,routes/veterinary.py,API-1517,NOT_TESTED
+GET /vet/milk-records,routes/veterinary.py,API-1518,NOT_TESTED
+GET /vet/feed-records,routes/veterinary.py,API-1519,NOT_TESTED
+GET /vet/feed-records,routes/veterinary.py,API-1520,NOT_TESTED
+GET /vet/feed-records,routes/veterinary.py,API-1521,NOT_TESTED
+GET /vet/health-records,routes/veterinary.py,API-1522,NOT_TESTED
+GET /vet/health-records,routes/veterinary.py,API-1523,NOT_TESTED
+GET /vet/health-records,routes/veterinary.py,API-1524,NOT_TESTED
+GET /vet/cow/{cow_id}/health,routes/veterinary.py,API-1525,NOT_TESTED
+GET /vet/cow/{cow_id}/health,routes/veterinary.py,API-1526,NOT_TESTED
+GET /vet/cow/{cow_id}/health,routes/veterinary.py,API-1527,NOT_TESTED
+GET /vet/cow/{cow_id}/medicine,routes/veterinary.py,API-1528,NOT_TESTED
+GET /vet/cow/{cow_id}/medicine,routes/veterinary.py,API-1529,NOT_TESTED
+GET /vet/cow/{cow_id}/medicine,routes/veterinary.py,API-1530,NOT_TESTED
+GET /vet/cow/{cow_id}/milk,routes/veterinary.py,API-1531,NOT_TESTED
+GET /vet/cow/{cow_id}/milk,routes/veterinary.py,API-1532,NOT_TESTED
+GET /vet/cow/{cow_id}/milk,routes/veterinary.py,API-1533,NOT_TESTED
+GET /vet/cow/{cow_id}/feed,routes/veterinary.py,API-1534,NOT_TESTED
+GET /vet/cow/{cow_id}/feed,routes/veterinary.py,API-1535,NOT_TESTED
+GET /vet/cow/{cow_id}/feed,routes/veterinary.py,API-1536,NOT_TESTED
+POST /vet/medical,routes/veterinary.py,API-1537,NOT_TESTED
+POST /vet/medical,routes/veterinary.py,API-1538,NOT_TESTED
+POST /vet/medical,routes/veterinary.py,API-1539,NOT_TESTED
+PUT /vet/medical/{record_id},routes/veterinary.py,API-1540,NOT_TESTED
+PUT /vet/medical/{record_id},routes/veterinary.py,API-1541,NOT_TESTED
+PUT /vet/medical/{record_id},routes/veterinary.py,API-1542,NOT_TESTED
+POST /vet/health-update,routes/veterinary.py,API-1543,NOT_TESTED
+POST /vet/health-update,routes/veterinary.py,API-1544,NOT_TESTED
+POST /vet/health-update,routes/veterinary.py,API-1545,NOT_TESTED
+POST /vet/milk,routes/veterinary.py,API-1546,NOT_TESTED
+POST /vet/milk,routes/veterinary.py,API-1547,NOT_TESTED
+POST /vet/milk,routes/veterinary.py,API-1548,NOT_TESTED
+GET /vet/milk/today,routes/veterinary.py,API-1549,NOT_TESTED
+GET /vet/milk/today,routes/veterinary.py,API-1550,NOT_TESTED
+GET /vet/milk/today,routes/veterinary.py,API-1551,NOT_TESTED
+DELETE /vet/milk/{entry_id},routes/veterinary.py,API-1552,NOT_TESTED
+DELETE /vet/milk/{entry_id},routes/veterinary.py,API-1553,NOT_TESTED
+DELETE /vet/milk/{entry_id},routes/veterinary.py,API-1554,NOT_TESTED
+GET /vet/feed,routes/veterinary.py,API-1555,NOT_TESTED
+GET /vet/feed,routes/veterinary.py,API-1556,NOT_TESTED
+GET /vet/feed,routes/veterinary.py,API-1557,NOT_TESTED
+POST /vet/feed,routes/veterinary.py,API-1558,NOT_TESTED
+POST /vet/feed,routes/veterinary.py,API-1559,NOT_TESTED
+POST /vet/feed,routes/veterinary.py,API-1560,NOT_TESTED
+DELETE /vet/feed,routes/veterinary.py,API-1561,NOT_TESTED
+DELETE /vet/feed,routes/veterinary.py,API-1562,NOT_TESTED
+DELETE /vet/feed,routes/veterinary.py,API-1563,NOT_TESTED
+GET /vet/insemination,routes/veterinary.py,API-1564,NOT_TESTED
+GET /vet/insemination,routes/veterinary.py,API-1565,NOT_TESTED
+GET /vet/insemination,routes/veterinary.py,API-1566,NOT_TESTED
+POST /vet/insemination,routes/veterinary.py,API-1567,NOT_TESTED
+POST /vet/insemination,routes/veterinary.py,API-1568,NOT_TESTED
+POST /vet/insemination,routes/veterinary.py,API-1569,NOT_TESTED
+PUT /vet/insemination/{record_id},routes/veterinary.py,API-1570,NOT_TESTED
+PUT /vet/insemination/{record_id},routes/veterinary.py,API-1571,NOT_TESTED
+PUT /vet/insemination/{record_id},routes/veterinary.py,API-1572,NOT_TESTED
+DELETE /vet/insemination/{record_id},routes/veterinary.py,API-1573,NOT_TESTED
+DELETE /vet/insemination/{record_id},routes/veterinary.py,API-1574,NOT_TESTED
+DELETE /vet/insemination/{record_id},routes/veterinary.py,API-1575,NOT_TESTED
+GET /vet/semen,routes/veterinary.py,API-1576,NOT_TESTED
+GET /vet/semen,routes/veterinary.py,API-1577,NOT_TESTED
+GET /vet/semen,routes/veterinary.py,API-1578,NOT_TESTED
+POST /vet/semen,routes/veterinary.py,API-1579,NOT_TESTED
+POST /vet/semen,routes/veterinary.py,API-1580,NOT_TESTED
+POST /vet/semen,routes/veterinary.py,API-1581,NOT_TESTED
+PUT /vet/semen/{record_id},routes/veterinary.py,API-1582,NOT_TESTED
+PUT /vet/semen/{record_id},routes/veterinary.py,API-1583,NOT_TESTED
+PUT /vet/semen/{record_id},routes/veterinary.py,API-1584,NOT_TESTED
+DELETE /vet/semen/{record_id},routes/veterinary.py,API-1585,NOT_TESTED
+DELETE /vet/semen/{record_id},routes/veterinary.py,API-1586,NOT_TESTED
+DELETE /vet/semen/{record_id},routes/veterinary.py,API-1587,NOT_TESTED
+GET /vet/shift,routes/veterinary.py,API-1588,NOT_TESTED
+GET /vet/shift,routes/veterinary.py,API-1589,NOT_TESTED
+GET /vet/shift,routes/veterinary.py,API-1590,NOT_TESTED
+POST /vet/shift,routes/veterinary.py,API-1591,NOT_TESTED
+POST /vet/shift,routes/veterinary.py,API-1592,NOT_TESTED
+POST /vet/shift,routes/veterinary.py,API-1593,NOT_TESTED
+GET /admin/vet-shifts,routes/veterinary.py,API-1594,NOT_TESTED
+GET /admin/vet-shifts,routes/veterinary.py,API-1595,NOT_TESTED
+GET /admin/vet-shifts,routes/veterinary.py,API-1596,NOT_TESTED
+GET /wallet,routes/wallet.py,API-1597,NOT_TESTED
+GET /wallet,routes/wallet.py,API-1598,NOT_TESTED
+GET /wallet,routes/wallet.py,API-1599,NOT_TESTED
+GET /wallet/transactions,routes/wallet.py,API-1600,NOT_TESTED
+GET /wallet/transactions,routes/wallet.py,API-1601,NOT_TESTED
+GET /wallet/transactions,routes/wallet.py,API-1602,NOT_TESTED
+GET /wallet/statement/download,routes/wallet.py,API-1603,NOT_TESTED
+GET /wallet/statement/download,routes/wallet.py,API-1604,NOT_TESTED
+GET /wallet/statement/download,routes/wallet.py,API-1605,NOT_TESTED
+GET /wallet/statement-template/current,routes/wallet.py,API-1606,NOT_TESTED
+GET /wallet/statement-template/current,routes/wallet.py,API-1607,NOT_TESTED
+GET /wallet/statement-template/current,routes/wallet.py,API-1608,NOT_TESTED
+GET /wallet/statement-template,routes/wallet.py,API-1609,NOT_TESTED
+GET /wallet/statement-template,routes/wallet.py,API-1610,NOT_TESTED
+GET /wallet/statement-template,routes/wallet.py,API-1611,NOT_TESTED
+PUT /wallet/statement-template,routes/wallet.py,API-1612,NOT_TESTED
+PUT /wallet/statement-template,routes/wallet.py,API-1613,NOT_TESTED
+PUT /wallet/statement-template,routes/wallet.py,API-1614,NOT_TESTED
+GET /wallet/razorpay/account,routes/wallet.py,API-1615,NOT_TESTED
+GET /wallet/razorpay/account,routes/wallet.py,API-1616,NOT_TESTED
+GET /wallet/razorpay/account,routes/wallet.py,API-1617,NOT_TESTED
+PUT /wallet/razorpay/account,routes/wallet.py,API-1618,NOT_TESTED
+PUT /wallet/razorpay/account,routes/wallet.py,API-1619,NOT_TESTED
+PUT /wallet/razorpay/account,routes/wallet.py,API-1620,NOT_TESTED
+GET /wallet/razorpay/merchant-config,routes/wallet.py,API-1621,NOT_TESTED
+GET /wallet/razorpay/merchant-config,routes/wallet.py,API-1622,NOT_TESTED
+GET /wallet/razorpay/merchant-config,routes/wallet.py,API-1623,NOT_TESTED
+PUT /wallet/razorpay/merchant-config,routes/wallet.py,API-1624,NOT_TESTED
+PUT /wallet/razorpay/merchant-config,routes/wallet.py,API-1625,NOT_TESTED
+PUT /wallet/razorpay/merchant-config,routes/wallet.py,API-1626,NOT_TESTED
+GET /wallet/razorpay/settlements/summary,routes/wallet.py,API-1627,NOT_TESTED
+GET /wallet/razorpay/settlements/summary,routes/wallet.py,API-1628,NOT_TESTED
+GET /wallet/razorpay/settlements/summary,routes/wallet.py,API-1629,NOT_TESTED
+POST /wallet/razorpay/recharge-order,routes/wallet.py,API-1630,NOT_TESTED
+POST /wallet/razorpay/recharge-order,routes/wallet.py,API-1631,NOT_TESTED
+POST /wallet/razorpay/recharge-order,routes/wallet.py,API-1632,NOT_TESTED
+POST /wallet/razorpay/verify-recharge,routes/wallet.py,API-1633,NOT_TESTED
+POST /wallet/razorpay/verify-recharge,routes/wallet.py,API-1634,NOT_TESTED
+POST /wallet/razorpay/verify-recharge,routes/wallet.py,API-1635,NOT_TESTED
+POST /wallet/razorpay/webhook,routes/wallet.py,API-1636,NOT_TESTED
+POST /wallet/razorpay/webhook,routes/wallet.py,API-1637,NOT_TESTED
+POST /wallet/razorpay/webhook,routes/wallet.py,API-1638,NOT_TESTED
+POST /wallet/recharge,routes/wallet.py,API-1639,NOT_TESTED
+POST /wallet/recharge,routes/wallet.py,API-1640,NOT_TESTED
+POST /wallet/recharge,routes/wallet.py,API-1641,NOT_TESTED
+GET /wallet/bank-account,routes/wallet.py,API-1642,NOT_TESTED
+GET /wallet/bank-account,routes/wallet.py,API-1643,NOT_TESTED
+GET /wallet/bank-account,routes/wallet.py,API-1644,NOT_TESTED
+POST /wallet/bank-account,routes/wallet.py,API-1645,NOT_TESTED
+POST /wallet/bank-account,routes/wallet.py,API-1646,NOT_TESTED
+POST /wallet/bank-account,routes/wallet.py,API-1647,NOT_TESTED
+POST /wallet/withdraw,routes/wallet.py,API-1648,NOT_TESTED
+POST /wallet/withdraw,routes/wallet.py,API-1649,NOT_TESTED
+POST /wallet/withdraw,routes/wallet.py,API-1650,NOT_TESTED
+GET /wallet/withdrawals,routes/wallet.py,API-1651,NOT_TESTED
+GET /wallet/withdrawals,routes/wallet.py,API-1652,NOT_TESTED
+GET /wallet/withdrawals,routes/wallet.py,API-1653,NOT_TESTED
+GET /superadmin/bank-accounts,routes/wallet.py,API-1654,NOT_TESTED
+GET /superadmin/bank-accounts,routes/wallet.py,API-1655,NOT_TESTED
+GET /superadmin/bank-accounts,routes/wallet.py,API-1656,NOT_TESTED
+GET /superadmin/withdrawals,routes/wallet.py,API-1657,NOT_TESTED
+GET /superadmin/withdrawals,routes/wallet.py,API-1658,NOT_TESTED
+GET /superadmin/withdrawals,routes/wallet.py,API-1659,NOT_TESTED
+PUT /superadmin/withdrawals/{withdrawal_id},routes/wallet.py,API-1660,NOT_TESTED
+PUT /superadmin/withdrawals/{withdrawal_id},routes/wallet.py,API-1661,NOT_TESTED
+PUT /superadmin/withdrawals/{withdrawal_id},routes/wallet.py,API-1662,NOT_TESTED
+POST /wallet/payment-qr,routes/wallet.py,API-1663,NOT_TESTED
+POST /wallet/payment-qr,routes/wallet.py,API-1664,NOT_TESTED
+POST /wallet/payment-qr,routes/wallet.py,API-1665,NOT_TESTED
+GET /wallet/payment-qr/mine,routes/wallet.py,API-1666,NOT_TESTED
+GET /wallet/payment-qr/mine,routes/wallet.py,API-1667,NOT_TESTED
+GET /wallet/payment-qr/mine,routes/wallet.py,API-1668,NOT_TESTED
+PUT /wallet/payment-qr,routes/wallet.py,API-1669,NOT_TESTED
+PUT /wallet/payment-qr,routes/wallet.py,API-1670,NOT_TESTED
+PUT /wallet/payment-qr,routes/wallet.py,API-1671,NOT_TESTED
+GET /worker/payment-qr,routes/wallet.py,API-1672,NOT_TESTED
+GET /worker/payment-qr,routes/wallet.py,API-1673,NOT_TESTED
+GET /worker/payment-qr,routes/wallet.py,API-1674,NOT_TESTED
+GET /wallet/payment-qr,routes/wallet.py,API-1675,NOT_TESTED
+GET /wallet/payment-qr,routes/wallet.py,API-1676,NOT_TESTED
+GET /wallet/payment-qr,routes/wallet.py,API-1677,NOT_TESTED
+POST /wallet/recharge-request,routes/wallet.py,API-1678,NOT_TESTED
+POST /wallet/recharge-request,routes/wallet.py,API-1679,NOT_TESTED
+POST /wallet/recharge-request,routes/wallet.py,API-1680,NOT_TESTED
+GET /wallet/recharge-requests,routes/wallet.py,API-1681,NOT_TESTED
+GET /wallet/recharge-requests,routes/wallet.py,API-1682,NOT_TESTED
+GET /wallet/recharge-requests,routes/wallet.py,API-1683,NOT_TESTED
+GET /admin/recharge-requests,routes/wallet.py,API-1684,NOT_TESTED
+GET /admin/recharge-requests,routes/wallet.py,API-1685,NOT_TESTED
+GET /admin/recharge-requests,routes/wallet.py,API-1686,NOT_TESTED
+PUT /admin/recharge-requests/{request_id},routes/wallet.py,API-1687,NOT_TESTED
+PUT /admin/recharge-requests/{request_id},routes/wallet.py,API-1688,NOT_TESTED
+PUT /admin/recharge-requests/{request_id},routes/wallet.py,API-1689,NOT_TESTED
+POST /wishlist/{product_id}/toggle,routes/wishlist.py,API-1690,NOT_TESTED
+POST /wishlist/{product_id}/toggle,routes/wishlist.py,API-1691,NOT_TESTED
+POST /wishlist/{product_id}/toggle,routes/wishlist.py,API-1692,NOT_TESTED
+GET /wishlist,routes/wishlist.py,API-1693,NOT_TESTED
+GET /wishlist,routes/wishlist.py,API-1694,NOT_TESTED
+GET /wishlist,routes/wishlist.py,API-1695,NOT_TESTED
+GET /admin/wishlist/stats,routes/wishlist.py,API-1696,NOT_TESTED
+GET /admin/wishlist/stats,routes/wishlist.py,API-1697,NOT_TESTED
+GET /admin/wishlist/stats,routes/wishlist.py,API-1698,NOT_TESTED
+GET /wishlist/ids,routes/wishlist.py,API-1699,NOT_TESTED
+GET /wishlist/ids,routes/wishlist.py,API-1700,NOT_TESTED
+GET /wishlist/ids,routes/wishlist.py,API-1701,NOT_TESTED
+POST /wishlist/services/{service_id}/toggle,routes/wishlist.py,API-1702,NOT_TESTED
+POST /wishlist/services/{service_id}/toggle,routes/wishlist.py,API-1703,NOT_TESTED
+POST /wishlist/services/{service_id}/toggle,routes/wishlist.py,API-1704,NOT_TESTED
+GET /wishlist/services/ids,routes/wishlist.py,API-1705,NOT_TESTED
+GET /wishlist/services/ids,routes/wishlist.py,API-1706,NOT_TESTED
+GET /wishlist/services/ids,routes/wishlist.py,API-1707,NOT_TESTED
+POST /admin/workers,routes/worker_auth.py,API-1708,NOT_TESTED
+POST /admin/workers,routes/worker_auth.py,API-1709,NOT_TESTED
+POST /admin/workers,routes/worker_auth.py,API-1710,NOT_TESTED
+GET /admin/workers,routes/worker_auth.py,API-1711,NOT_TESTED
+GET /admin/workers,routes/worker_auth.py,API-1712,NOT_TESTED
+GET /admin/workers,routes/worker_auth.py,API-1713,NOT_TESTED
+PUT /admin/workers/{worker_id},routes/worker_auth.py,API-1714,NOT_TESTED
+PUT /admin/workers/{worker_id},routes/worker_auth.py,API-1715,NOT_TESTED
+PUT /admin/workers/{worker_id},routes/worker_auth.py,API-1716,NOT_TESTED
+POST /worker/auth/register,routes/worker_auth.py,API-1717,NOT_TESTED
+POST /worker/auth/register,routes/worker_auth.py,API-1718,NOT_TESTED
+POST /worker/auth/register,routes/worker_auth.py,API-1719,NOT_TESTED
+POST /worker/auth/login,routes/worker_auth.py,API-1720,NOT_TESTED
+POST /worker/auth/login,routes/worker_auth.py,API-1721,NOT_TESTED
+POST /worker/auth/login,routes/worker_auth.py,API-1722,NOT_TESTED
+GET /worker/auth/me,routes/worker_auth.py,API-1723,NOT_TESTED
+GET /worker/auth/me,routes/worker_auth.py,API-1724,NOT_TESTED
+GET /worker/auth/me,routes/worker_auth.py,API-1725,NOT_TESTED
+PUT /worker/auth/profile,routes/worker_auth.py,API-1726,NOT_TESTED
+PUT /worker/auth/profile,routes/worker_auth.py,API-1727,NOT_TESTED
+PUT /worker/auth/profile,routes/worker_auth.py,API-1728,NOT_TESTED
+DELETE /admin/workers/{worker_id},routes/worker_auth.py,API-1729,NOT_TESTED
+DELETE /admin/workers/{worker_id},routes/worker_auth.py,API-1730,NOT_TESTED
+DELETE /admin/workers/{worker_id},routes/worker_auth.py,API-1731,NOT_TESTED

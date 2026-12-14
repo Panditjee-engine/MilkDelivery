@@ -1,0 +1,20 @@
+# Separate QA-only build with synthetic session, offline gateway and seeded cart.
+appId: com.gausatva.qa.checkout
+---
+- launchApp:
+    clearState: false
+- tapOn: "Catalog"
+- tapOn: "View Cart"
+- assertVisible: "QA Fruit"
+- scrollUntilVisible:
+    element: "Online"
+- tapOn: "Online"
+- tapOn: "Place Order.*100[.]00"
+- assertVisible: "Place this order"
+- tapOn: "^Place Order$"
+- extendedWaitUntil:
+    visible: "Order Placed"
+    timeout: 15000
+- assertVisible: "View My Orders"
+- tapOn: "View My Orders"
+- assertVisible: "QA Fruit"
