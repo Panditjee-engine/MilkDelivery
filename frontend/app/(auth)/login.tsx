@@ -11,6 +11,7 @@ import {
   TextInput,
   Animated,
   Modal,
+  Keyboard,
   StatusBar,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -20,6 +21,7 @@ import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useAuth } from "../../src/contexts/AuthContext";
 import { Colors } from "../../src/constants/colors";
 import Input from "../../src/components/Input";
+import OtpBoxes from "../../src/components/OtpBoxes";
 import Button from "../../src/components/Button";
 import { api } from "../../src/services/api";
 import { APP_VERSION } from "../../src/services/useVersionCheck";
@@ -137,6 +139,19 @@ const ts = StyleSheet.create({
   },
 });
 
+function DialogClose({ onClose }: { onClose: () => void }) {
+  return (
+    <TouchableOpacity
+      accessibilityRole="button"
+      accessibilityLabel="Close"
+      onPress={onClose}
+      style={fm.corner}
+    >
+      <Ionicons name="close" size={23} color="#374151" />
+    </TouchableOpacity>
+  );
+}
+
 // ── OTP Popup
 function OTPPopupCard({
   code,
@@ -197,6 +212,7 @@ function OTPPopupCard({
         { opacity: opacityAnim, transform: [{ scale: scaleAnim }] },
       ]}
     >
+      <DialogClose onClose={onClose} />
       <View style={otp.badge}>
         <Ionicons
           name={isPhone ? "phone-portrait-outline" : "mail-outline"}
@@ -211,6 +227,9 @@ function OTPPopupCard({
         </View>
       </View>
       <Text style={otp.title}>Your Verification Code</Text>
+      <TouchableOpacity style={otp.closeBtn} onPress={onClose} activeOpacity={0.85}>
+        <Text style={otp.closeBtnText}>Got it</Text>
+      </TouchableOpacity>
       <Text style={otp.subtitle}>
         Sent to{" "}
         <Text style={otp.identifierText}>
@@ -231,9 +250,6 @@ function OTPPopupCard({
         <Text style={otp.codeText}>{code}</Text>
       </Animated.View>
       <Text style={otp.hint}>Enter this code in the verification field below</Text>
-      <TouchableOpacity style={otp.closeBtn} onPress={onClose} activeOpacity={0.85}>
-        <Text style={otp.closeBtnText}>Got it</Text>
-      </TouchableOpacity>
     </Animated.View>
   );
 }
@@ -242,14 +258,11 @@ const otp = StyleSheet.create({
   inlineOverlay: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: "rgba(0,0,0,0.62)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 32,
     zIndex: 50,
     elevation: 50,
   },
   card: {
-    backgroundColor: "#18cf07",
+    backgroundColor: "#fff",
     borderRadius: 28,
     paddingHorizontal: 28,
     paddingTop: 28,
@@ -345,6 +358,7 @@ const otp = StyleSheet.create({
     lineHeight: 18,
   },
   closeBtn: {
+    marginBottom: 14,
     width: "100%",
     backgroundColor: Colors.primary,
     paddingVertical: 15,
@@ -436,6 +450,7 @@ function WrongPasswordModal({
             { opacity: opacityAnim, transform: [{ scale: scaleAnim }] },
           ]}
         >
+          <DialogClose onClose={onClose} />
           <Animated.View
             style={[wm.iconWrap, { transform: [{ translateX: shakeAnim }] }]}
           >
@@ -444,6 +459,22 @@ function WrongPasswordModal({
             </View>
           </Animated.View>
           <Text style={wm.title}>Wrong Password</Text>
+          <TouchableOpacity
+            style={wm.btnPrimary}
+            onPress={onTryAgain}
+            activeOpacity={0.85}
+          >
+            <Ionicons name="arrow-back-outline" size={16} color="#fff" />
+            <Text style={wm.btnPrimaryText}>Try Again</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={wm.btnSecondary}
+            onPress={onForgotPassword}
+            activeOpacity={0.85}
+          >
+            <Ionicons name="key-outline" size={16} color={Colors.primary} />
+            <Text style={wm.btnSecondaryText}>Reset My Password</Text>
+          </TouchableOpacity>
           <Text style={wm.subtitle}>
             The password you entered for{"\n"}
             <Text style={wm.emailText}>{identifier || "your account"}</Text>
@@ -463,25 +494,6 @@ function WrongPasswordModal({
               Make sure you are using the right account
             </Text>
           </View>
-          <TouchableOpacity
-            style={wm.btnPrimary}
-            onPress={onTryAgain}
-            activeOpacity={0.85}
-          >
-            <Ionicons name="arrow-back-outline" size={16} color="#fff" />
-            <Text style={wm.btnPrimaryText}>Try Again</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={wm.btnSecondary}
-            onPress={onForgotPassword}
-            activeOpacity={0.85}
-          >
-            <Ionicons name="key-outline" size={16} color={Colors.primary} />
-            <Text style={wm.btnSecondaryText}>Reset My Password</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={onClose} style={wm.dismiss}>
-            <Text style={wm.dismissText}>Cancel</Text>
-          </TouchableOpacity>
         </Animated.View>
       </View>
     </Modal>
@@ -618,6 +630,7 @@ function ForgotPasswordModal({
       setNewPassword("");
       setConfirmPassword("");
       setVerificationCode("");
+      setOtpPopupVisible(false);
       scaleAnim.setValue(0.88);
       opacityAnim.setValue(0);
       slideAnim.setValue(20);
@@ -683,8 +696,11 @@ function ForgotPasswordModal({
     setLoading(true);
     try {
       const res = await api.forgotPassword(sendTo);
+      setResetCode("");
+      setVerificationCode("");
       if (res.dev_code) {
         setVerificationCode(res.dev_code);
+        Keyboard.dismiss();
         setOtpPopupVisible(true);
       }
       animateStep();
@@ -771,14 +787,18 @@ function ForgotPasswordModal({
 
   return (
     <>
-      <Modal visible={visible} transparent animationType="fade" presentationStyle="overFullScreen" statusBarTranslucent>
-        <View style={fm.overlay}>
+      <Modal visible={visible} transparent animationType="fade" presentationStyle="overFullScreen"
+        onRequestClose={() => otpPopupVisible ? setOtpPopupVisible(false) : onClose()}>
+        <SafeAreaView style={fm.overlay}>
+          <KeyboardAvoidingView style={{ flex: 1, width: "100%" }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 20 }}>
           <Animated.View
             style={[
               fm.card,
               { opacity: opacityAnim, transform: [{ scale: scaleAnim }] },
             ]}
           >
+            <DialogClose onClose={onClose} />
             {step !== "done" && (
               <View style={fm.stepRow}>
                 {(["identifier", "code", "newPassword"] as ForgotStep[]).map(
@@ -839,6 +859,21 @@ function ForgotPasswordModal({
 
               {step === "identifier" && (
                 <>
+                  <TouchableOpacity
+                    style={[fm.btn, { backgroundColor: Colors.primary }]}
+                    onPress={handleSendCode}
+                    activeOpacity={0.85}
+                    disabled={loading}
+                  >
+                    {loading ? (
+                      <Text style={fm.btnText}>Sending...</Text>
+                    ) : (
+                      <>
+                        <Ionicons name="send-outline" size={16} color="#fff" />
+                        <Text style={fm.btnText}>Send Reset Code</Text>
+                      </>
+                    )}
+                  </TouchableOpacity>
                   <View style={fm.inputWrap}>
                     <Ionicons
                       name={isPhone ? "call-outline" : "mail-outline"}
@@ -861,26 +896,22 @@ function ForgotPasswordModal({
                       placeholderTextColor="#9ca3af"
                     />
                   </View>
-                  <TouchableOpacity
-                    style={[fm.btn, { backgroundColor: Colors.primary }]}
-                    onPress={handleSendCode}
-                    activeOpacity={0.85}
-                    disabled={loading}
-                  >
-                    {loading ? (
-                      <Text style={fm.btnText}>Sending...</Text>
-                    ) : (
-                      <>
-                        <Ionicons name="send-outline" size={16} color="#fff" />
-                        <Text style={fm.btnText}>Send Reset Code</Text>
-                      </>
-                    )}
-                  </TouchableOpacity>
                 </>
               )}
 
               {step === "code" && (
                 <>
+                  <TouchableOpacity
+                    style={[fm.btn, { backgroundColor: "#8b5cf6" }]}
+                    onPress={handleVerifyCode}
+                    activeOpacity={0.85}
+                  >
+                    <Ionicons name="checkmark-outline" size={16} color="#fff" />
+                    <Text style={fm.btnText}>Verify Code</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={fm.resend} disabled={loading} onPress={handleSendCode}>
+                    <Text style={fm.resendText}>Resend code</Text>
+                  </TouchableOpacity>
                   {!!verificationCode && (
                     <TouchableOpacity
                       style={fm.viewCodeBtn}
@@ -895,41 +926,31 @@ function ForgotPasswordModal({
                       <Text style={fm.viewCodeBtnText}>View my code</Text>
                     </TouchableOpacity>
                   )}
-                  <View style={fm.inputWrap}>
-                    <Ionicons
-                      name="keypad-outline"
-                      size={18}
-                      color="#9ca3af"
-                      style={fm.inputIcon}
-                    />
-                    <TextInput
-                      style={fm.input}
-                      placeholder="6-digit code"
-                      value={resetCode}
-                      onChangeText={(v) =>
-                        setResetCode(v.replace(/\D/g, "").slice(0, 6))
-                      }
-                      keyboardType="number-pad"
-                      maxLength={6}
-                      placeholderTextColor="#9ca3af"
-                    />
-                  </View>
-                  <TouchableOpacity
-                    style={[fm.btn, { backgroundColor: "#8b5cf6" }]}
-                    onPress={handleVerifyCode}
-                    activeOpacity={0.85}
-                  >
-                    <Ionicons name="checkmark-outline" size={16} color="#fff" />
-                    <Text style={fm.btnText}>Verify Code</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity style={fm.resend} onPress={handleSendCode}>
-                    <Text style={fm.resendText}>Resend code</Text>
-                  </TouchableOpacity>
+                  <OtpBoxes code={resetCode} onChange={setResetCode} busy={loading} />
                 </>
               )}
 
               {step === "newPassword" && (
                 <>
+                  <TouchableOpacity
+                    style={[fm.btn, { backgroundColor: "#22c55e" }]}
+                    onPress={handleResetPassword}
+                    activeOpacity={0.85}
+                    disabled={loading}
+                  >
+                    {loading ? (
+                      <Text style={fm.btnText}>Resetting...</Text>
+                    ) : (
+                      <>
+                        <Ionicons
+                          name="checkmark-circle-outline"
+                          size={16}
+                          color="#fff"
+                        />
+                        <Text style={fm.btnText}>Reset Password</Text>
+                      </>
+                    )}
+                  </TouchableOpacity>
                   <View style={fm.inputWrap}>
                     <Ionicons
                       name="lock-closed-outline"
@@ -978,25 +999,6 @@ function ForgotPasswordModal({
                       />
                     </TouchableOpacity>
                   </View>
-                  <TouchableOpacity
-                    style={[fm.btn, { backgroundColor: "#22c55e" }]}
-                    onPress={handleResetPassword}
-                    activeOpacity={0.85}
-                    disabled={loading}
-                  >
-                    {loading ? (
-                      <Text style={fm.btnText}>Resetting...</Text>
-                    ) : (
-                      <>
-                        <Ionicons
-                          name="checkmark-circle-outline"
-                          size={16}
-                          color="#fff"
-                        />
-                        <Text style={fm.btnText}>Reset Password</Text>
-                      </>
-                    )}
-                  </TouchableOpacity>
                 </>
               )}
 
@@ -1012,35 +1014,33 @@ function ForgotPasswordModal({
               )}
             </Animated.View>
 
-            {step !== "done" && (
-              <TouchableOpacity onPress={onClose} style={fm.cancel}>
-                <Text style={fm.cancelText}>Cancel</Text>
-              </TouchableOpacity>
-            )}
           </Animated.View>
+          </ScrollView>
+          </KeyboardAvoidingView>
           {otpPopupVisible && !!verificationCode && (
-            <View style={otp.inlineOverlay}>
+            <SafeAreaView style={otp.inlineOverlay}>
+            <ScrollView contentContainerStyle={{ padding: 20 }} keyboardShouldPersistTaps="handled">
               <OTPPopupCard
                 code={verificationCode}
                 identifier={fpIdentifier.trim()}
                 onClose={() => setOtpPopupVisible(false)}
               />
-            </View>
+            </ScrollView>
+            </SafeAreaView>
           )}
-        </View>
+        </SafeAreaView>
       </Modal>
     </>
   );
 }
 
 const fm = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.6)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 28,
+  corner: {
+    position: "absolute", right: 8, top: 8, zIndex: 5,
+    width: 44, height: 44, alignItems: "center", justifyContent: "center",
+    backgroundColor: "#F3F4F6", borderRadius: 22,
   },
+  overlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.6)" },
   card: {
     backgroundColor: "#fff",
     borderRadius: 28,
@@ -1120,10 +1120,10 @@ const fm = StyleSheet.create({
     gap: 8,
     paddingVertical: 15,
     borderRadius: 16,
-    marginTop: 4,
+    marginBottom: 14,
   },
   btnText: { fontSize: 15, fontWeight: "800", color: "#fff" },
-  resend: { alignSelf: "center", marginTop: 14 },
+  resend: { alignSelf: "center", marginBottom: 14 },
   resendText: { fontSize: 13, color: Colors.primary, fontWeight: "600" },
   viewCodeBtn: {
     flexDirection: "row",

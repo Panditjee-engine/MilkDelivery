@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import OtpBoxes from "./OtpBoxes";
 import {
   ActivityIndicator,
   Image,
@@ -28,8 +29,6 @@ export default function CustomerPhoneAccess() {
   const [wait, setWait] = useState(0);
   const [error, setError] = useState("");
   const lock = useRef(false);
-  const otpRef = useRef<TextInput>(null);
-  const [otpFocused, setOtpFocused] = useState(false);
   useEffect(() => {
     if (!wait) return;
     const timer = setTimeout(() => setWait(wait - 1), 1000);
@@ -153,53 +152,8 @@ export default function CustomerPhoneAccess() {
             ) : (
               <>
                 <Text style={s.label}>Verification code</Text>
-                <View style={otpStyles.container}>
-                  <View
-                    pointerEvents="none"
-                    accessible={false}
-                    accessibilityElementsHidden
-                    importantForAccessibility="no-hide-descendants"
-                    style={otpStyles.row}
-                  >
-                    {Array.from({ length: 6 }, (_, index) => (
-                      <View
-                        key={index}
-                        style={[
-                          otpStyles.block,
-                          !!code[index] && otpStyles.filled,
-                          otpFocused &&
-                            index === Math.min(code.length, 5) &&
-                            otpStyles.active,
-                          !!error && otpStyles.invalid,
-                        ]}
-                      >
-                        <Text style={otpStyles.digit}>{code[index] || ""}</Text>
-                      </View>
-                    ))}
-                  </View>
-                  {/* One native input preserves full-code paste, autofill and backspace. */}
-                  <TextInput
-                    ref={otpRef}
-                    accessibilityLabel="6-digit verification code"
-                    style={otpStyles.nativeInput}
-                    keyboardType="number-pad"
-                    textContentType="oneTimeCode"
-                    autoComplete="sms-otp"
-                    maxLength={6}
-                    autoFocus
-                    value={code}
-                    onChangeText={(text) => {
-                      setCode(text.replace(/\D/g, "").slice(0, 6));
-                      setError("");
-                    }}
-                    editable={!busy}
-                    caretHidden
-                    underlineColorAndroid="transparent"
-                    selectionColor="transparent"
-                    onFocus={() => setOtpFocused(true)}
-                    onBlur={() => setOtpFocused(false)}
-                  />
-                </View>
+                <OtpBoxes code={code} busy={busy} invalid={!!error} autoFocus
+                  onChange={(value) => { setCode(value); setError(""); }} />
                 <TouchableOpacity
                   disabled={busy}
                   onPress={() => {
@@ -303,32 +257,6 @@ const s = StyleSheet.create({
   buttonText: { color: "white", fontSize: 17, fontWeight: "800" },
   link: { color: "#FF5200", paddingVertical: 8, fontSize: 14 },
   error: { color: "#B42318", fontSize: 14 },
-});
-const otpStyles = StyleSheet.create({
-  container: { height: 58, position: "relative" },
-  row: { flex: 1, flexDirection: "row", gap: 8 },
-  block: {
-    flex: 1,
-    minWidth: 0,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: "#F0EBE8",
-    backgroundColor: "white",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  filled: { backgroundColor: "#FFF3EE", borderColor: "#FFD6C2" },
-  active: { borderColor: "#FF5200", borderWidth: 2 },
-  invalid: { borderColor: "#B42318" },
-  digit: { fontSize: 24, fontWeight: "700", color: "#1C1C1C" },
-  nativeInput: {
-    ...StyleSheet.absoluteFillObject,
-    opacity: 0.011,
-    color: "transparent",
-    backgroundColor: "transparent",
-    fontSize: 24,
-    padding: 0,
-  },
 });
 const theme = StyleSheet.create({
   header: {
